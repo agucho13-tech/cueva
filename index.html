@@ -628,10 +628,12 @@ function setPin(ll,center){PIN={lat:+ll.lat,lng:+ll.lng};if(map){if(!mk){mk=L.ma
 let MAP_OK=null;
 const sinMapa=()=>{MAP_OK=false;$('bMapa').hidden=true;$('mapModal').classList.remove('on');if(!PIN)$('geoMsg').textContent='Si no podés marcar tu ubicación, no pasa nada: el envío te lo confirmamos por WhatsApp.';try{coUpd()}catch(e){}};
 const showAlt=sinMapa;
-(()=>{const im=new Image();const t=setTimeout(()=>{if(MAP_OK===null)sinMapa()},6000);im.onload=()=>{clearTimeout(t);MAP_OK=true};im.onerror=()=>{clearTimeout(t);sinMapa()};im.src='https://tile.openstreetmap.org/14/5402/9934.png';if(typeof L==='undefined')sinMapa()})();
+const TILES=['https://tile.openstreetmap.org/{z}/{x}/{y}.png','https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png'];let TILE=TILES[0];
+(()=>{if(typeof L==='undefined')return sinMapa();let i=0;const t=setTimeout(()=>{if(MAP_OK===null)sinMapa()},8000);
+ const probe=()=>{const im=new Image();im.onload=()=>{clearTimeout(t);TILE=TILES[i];MAP_OK=true};im.onerror=()=>{if(++i<TILES.length)probe();else{clearTimeout(t);sinMapa()}};im.src=TILES[i].replace('{z}','14').replace('{x}','5402').replace('{y}','9934')};probe()})();
 function initMap(){if(map){map.invalidateSize();return}if(mapTry)return;mapTry=true;
  try{map=L.map('mapa',{scrollWheelZoom:false}).setView([CFG.bar.lat,CFG.bar.lng],14);let fl=0,okT=0;
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).on('tileerror',()=>{if(++fl>3&&!okT)showAlt()}).on('tileload',()=>okT++).addTo(map);
+  L.tileLayer(TILE,{maxZoom:19,attribution:'© OpenStreetMap'+(TILE.includes('carto')?' · © CARTO':'')}).on('tileerror',()=>{if(++fl>3&&!okT)showAlt()}).on('tileload',()=>okT++).addTo(map);
   L.marker([CFG.bar.lat,CFG.bar.lng],{icon:L.divIcon({className:'',html:'<div class="barpin" title="Cueva"></div>',iconSize:[20,20]})}).addTo(map);
   map.on('click',e=>setPin(e.latlng));setTimeout(()=>{if(!okT)showAlt()},6000);if(PIN)setPin(PIN,true)}catch(e){map=null;$('mapa').style.display='none';showAlt()}}
 const openMap=()=>{if(MAP_OK===false)return sinMapa();$('mapModal').classList.add('on');setTimeout(()=>{initMap();if(map){map.invalidateSize();if(PIN)map.setView([PIN.lat,PIN.lng],16)}},60)};
