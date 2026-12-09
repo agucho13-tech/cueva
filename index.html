@@ -284,6 +284,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  body{padding-bottom:84px}
 }
 /* reserva */
+.rtipo{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0d0a07;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:4px}
+.rtipo button{all:unset;cursor:pointer;text-align:center;padding:10px 6px;border-radius:10px;font:600 14px Inter;color:var(--mut)}
+.rtipo button.on{background:var(--gold);color:#1a1209}
+.rpl{border:1px dashed rgba(232,177,79,.5);border-radius:12px;padding:10px 12px;font:500 13px Inter;color:#f3e6cc;line-height:1.45}.rpl b{color:var(--gold)}
 .rsv .co{max-width:420px}.rsv .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .co select{height:44px;border-radius:12px;border:1px solid var(--line);background:#0d0a07;color:var(--ink);padding:0 12px;font:500 15px Inter}
 .ghostbtn{background:transparent!important;border:1px solid rgba(250,245,235,.3)!important}@media(max-width:860px){.ghostbtn{display:none!important}}
@@ -443,10 +447,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 </div>
 <div class="tabbar" aria-label="Accesos rápidos"><a href="#top"><span class="i">🍕</span>Pizzas</a><a href="#cervezas"><span class="i">🍺</span>Cervezas</a><button id="rvOpen2" type="button"><span class="i">📅</span>Reservar</button><button class="hot" id="cartBtn2" type="button"><span class="i">🛵</span>Pedir</button></div>
 <div class="mm rsv" id="rv" role="dialog" aria-modal="true" aria-label="Reservar mesa"><div class="mmbox">
- <h3>Reservá tu mesa</h3><p>Te confirmamos por WhatsApp.</p>
+ <h3 id="rTit">Reservá tu mesa</h3><p>Te confirmamos por WhatsApp.</p>
  <div class="co">
+  <div class="rtipo" role="tablist"><button type="button" id="rtM" class="on">🍺 Mesa</button><button type="button" id="rtP">🍕 Pizza libre</button></div>
+  <div class="rpl" id="rPL" hidden>Pizza libre <b>los domingos</b>: todas las variedades, una atrás de otra. <b>$14.000</b> por persona · menores de 12 <b>$7.000</b> · hasta 3 años no pagan.</div>
   <div class="row2"><label>Día<input type="date" id="rDia"></label><label>Hora<select id="rHora"><option>20:00</option><option>20:30</option><option selected>21:00</option><option>21:30</option><option>22:00</option><option>22:30</option></select></label></div>
-  <div class="row2"><label>Personas<select id="rPer"></select></label><label>Nombre<input id="rNom" placeholder="Tu nombre"></label></div>
+  <div class="row2"><label><span id="rPerL">Personas</span><select id="rPer"></select></label><label id="rMenL" hidden>Menores de 12<select id="rMen"></select></label></div>
+  <label>Nombre<input id="rNom" placeholder="Tu nombre"></label>
+  <p class="rpl" id="rTot" hidden></p>
   <label>Comentario (opcional)<input id="rCom" placeholder="Ej.: cumpleaños, mesa afuera"></label>
  </div>
  <p class="coerr" id="rErr"></p>
@@ -654,15 +662,27 @@ const vv=window.visualViewport;const fx=()=>{const tb=document.querySelector('.t
 // ---- reservas
 (()=>{const d=new Date();const iso=x=>new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
  $('rDia').value=iso(d);$('rDia').min=iso(d);$('rPer').innerHTML=Array.from({length:20},(_,i)=>`<option${i==3?' selected':''}>${i+1}</option>`).join('');
- const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+ $('rMen').innerHTML=Array.from({length:11},(_,i)=>`<option>${i}</option>`).join('');
+ const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],PL=14000,PLM=7000,fm=n=>'$'+n.toLocaleString('es-AR');
+ let tipo='m',diaMesa=iso(d);
+ const domingo=()=>{const x=new Date();x.setDate(x.getDate()+((7-x.getDay())%7));return iso(x)};
+ function setTipo(t){tipo=t;const pl=t=='p';$('rtM').classList.toggle('on',!pl);$('rtP').classList.toggle('on',pl);$('rPL').hidden=!pl;$('rMenL').hidden=!pl;$('rTot').hidden=!pl;
+  $('rTit').textContent=pl?'Reservá la pizza libre':'Reservá tu mesa';$('rPerL').textContent=pl?'Adultos':'Personas';
+  if(pl){diaMesa=$('rDia').value||diaMesa;$('rDia').value=domingo();$('rDia').step=7;$('rDia').min=domingo()}else{$('rDia').removeAttribute('step');$('rDia').min=iso(d);$('rDia').value=diaMesa}
+  rUpd()}
  function rUpd(){const nom=$('rNom').value.trim(),dv=$('rDia').value;$('rErr').textContent='';
   const dt=dv?new Date(dv+'T12:00'):null,txt=dt?`${dias[dt.getDay()]} ${dt.getDate()}/${dt.getMonth()+1}`:'';
-  const msg=`¡Hola! Quiero reservar una mesa 🍺\nDía: ${txt}\nHora: ${$('rHora').value} h\nPersonas: ${$('rPer').value}\nNombre: ${nom}`+($('rCom').value.trim()?`\nComentario: ${$('rCom').value.trim()}`:'');
-  $('rvSend').href=nom&&dv?'https://wa.me/5492657715321?text='+encodeURIComponent(msg):'#'}
- ['rDia','rHora','rPer','rNom','rCom'].forEach(i=>$(i).addEventListener('input',rUpd));rUpd();
- $('rvSend').addEventListener('click',e=>{if($('rvSend').getAttribute('href')=='#'){e.preventDefault();$('rErr').textContent=!$('rNom').value.trim()?'Poné tu nombre.':'Elegí el día.'}});
- const op=()=>{$('rv').classList.add('on');$('rNom').focus()},cl_=()=>$('rv').classList.remove('on');
- $('rvOpen').onclick=op;$('rvOpen2').onclick=op;$('rvClose').onclick=cl_;$('rv').addEventListener('click',e=>{if(e.target.id=='rv')cl_()});
+  const ad=+$('rPer').value,mn=tipo=='p'?+$('rMen').value:0,tot=ad*PL+mn*PLM;let okDia=!!dv;
+  if(tipo=='p'){$('rTot').textContent=`Total estimado: ${fm(tot)} (${ad} adulto${ad>1?'s':''}${mn?` + ${mn} menor${mn>1?'es':''}`:''}). Se paga en el bar.`;if(dt&&dt.getDay()!==0){okDia=false;$('rErr').textContent='La pizza libre es solo los domingos: elegí un domingo.'}}
+  const com=$('rCom').value.trim()?`\nComentario: ${$('rCom').value.trim()}`:'';
+  const msg=tipo=='p'?`¡Hola! Quiero reservar para la *PIZZA LIBRE* 🍕\nDía: ${txt}\nHora: ${$('rHora').value} h\nAdultos: ${ad}${mn?`\nMenores de 12: ${mn}`:''}\nTotal estimado: ${fm(tot)}\nNombre: ${nom}${com}`
+   :`¡Hola! Quiero reservar una mesa 🍺\nDía: ${txt}\nHora: ${$('rHora').value} h\nPersonas: ${ad}\nNombre: ${nom}${com}`;
+  $('rvSend').href=nom&&okDia?'https://wa.me/5492657715321?text='+encodeURIComponent(msg):'#'}
+ ['rDia','rHora','rPer','rMen','rNom','rCom'].forEach(i=>$(i).addEventListener('input',rUpd));$('rtM').onclick=()=>setTipo('m');$('rtP').onclick=()=>setTipo('p');rUpd();
+ $('rvSend').addEventListener('click',e=>{if($('rvSend').getAttribute('href')=='#'){e.preventDefault();if(!$('rErr').textContent)$('rErr').textContent=!$('rNom').value.trim()?'Poné tu nombre.':'Elegí el día.'}});
+ const op=(t)=>{setTipo(t=='p'?'p':'m');$('rv').classList.add('on');$('rNom').focus()},cl_=()=>$('rv').classList.remove('on');
+ const plb=document.querySelector('a.btn[href*="pizza%20libre"]');if(plb)plb.addEventListener('click',e=>{e.preventDefault();op('p')});
+ $('rvOpen').onclick=()=>op();$('rvOpen2').onclick=()=>op();$('rvClose').onclick=cl_;$('rv').addEventListener('click',e=>{if(e.target.id=='rv')cl_()});
  addEventListener('keydown',e=>{if(e.key=='Escape')cl_()});
 })();
 $('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;cart[b.dataset.k]=Math.max(0,(cart[b.dataset.k]||0)+ +b.dataset.d);renderCart()};
