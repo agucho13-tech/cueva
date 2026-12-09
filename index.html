@@ -288,7 +288,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 </style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 [hidden]{display:none!important}
-#mapa{height:230px;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:#1b140e;margin-top:4px}
+#mapa{flex:1;min-height:0;background:#1b140e}
+.mapmodal{position:fixed;inset:0;z-index:60;background:var(--bg2);display:none;flex-direction:column}.mapmodal.on{display:flex}
+.mmhead{padding:calc(14px + env(safe-area-inset-top)) 18px 12px;display:grid;gap:2px;border-bottom:1px solid var(--line)}.mmhead b{font:700 17px Inter}.mmhead small{font:500 13px Inter;color:var(--mut)}
+.mmfoot{padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);font:600 14px Inter}
+.mmfoot .btn{min-width:120px}
+.geobtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.geobtns .geo{height:46px}
 .pin{width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e2572c;border:3px solid #fff;box-shadow:0 2px 6px #0008}
 .barpin{width:20px;height:20px;border-radius:6px;background:var(--gold);border:3px solid #140d09}
 .envbox{border-radius:12px;padding:10px 12px;font:600 14px Inter;background:#1b140e;border:1px solid var(--line);color:var(--ink)}
@@ -405,9 +410,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
   <label>Nombre<input id="fNom" autocomplete="name" placeholder="Tu nombre"></label>
   <div id="dirBox" style="display:grid;gap:10px"><label>Dirección<input id="fDir" autocomplete="street-address" placeholder="Calle y número, barrio o manzana"></label>
   <label>Referencias<input id="fRef" placeholder="Timbre, color de la casa, portón…"></label>
-  <label>Marcá tu casa en el mapa<small style="font:500 12px Inter;color:var(--mut)">Tocá el mapa o arrastrá el pin hasta tu puerta. Con eso calculamos el envío.</small></label>
-  <div id="mapa"></div>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="geo" id="bGeo" type="button">📍 Usar mi ubicación</button><small id="geoMsg" style="font:500 12px Inter;color:var(--mut)"></small></div>
+  <label style="margin-bottom:-4px">Ubicación para calcular el envío</label>
+  <div class="geobtns"><button class="geo" id="bGeo" type="button">📍 Usar mi ubicación</button><button class="geo" id="bMapa" type="button">🗺️ Marcar en el mapa</button></div>
+  <small id="geoMsg" style="font:500 12px Inter;color:var(--mut)"></small>
   <label id="alt" hidden>Pegá tu ubicación<input id="fUbi" placeholder="Ej.: -33.6641, -65.4611"><small style="font:500 12px Inter;color:var(--mut)">El mapa no cargó. En Google Maps mantené apretado tu casa, copiá los números que aparecen y pegalos acá.</small></label>
   <div class="envbox" id="envBox"></div></div>
   <div class="seg2" role="radiogroup" aria-label="Pago"><button data-p="Transferencia" class="on" type="button">📲 Transferencia</button><button data-p="Efectivo" type="button">💵 Efectivo</button></div>
@@ -429,6 +434,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  <div class="mmbtns"><button class="btn ghost" id="mmClose">Cancelar</button><button class="btn" id="mmAdd">Agregar al pedido</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
+<div class="mapmodal" id="mapModal" role="dialog" aria-modal="true" aria-label="Marcar mi casa en el mapa">
+ <div class="mmhead"><b>Tocá tu casa en el mapa</b><small>Podés arrastrar el pin hasta tu puerta.</small></div>
+ <div id="mapa"></div>
+ <div class="mmfoot"><span id="mapEnv"></span><button class="btn" id="mapOk" type="button">Listo</button></div>
+</div>
 <div class="tabbar" aria-label="Accesos rápidos"><a href="#top"><span class="i">🍕</span>Pizzas</a><a href="#cervezas"><span class="i">🍺</span>Cervezas</a><button id="rvOpen2" type="button"><span class="i">📅</span>Reservar</button><button class="hot" id="cartBtn2" type="button"><span class="i">🛵</span>Pedir</button></div>
 <div class="mm rsv" id="rv" role="dialog" aria-modal="true" aria-label="Reservar mesa"><div class="mmbox">
  <h3>Reservá tu mesa</h3><p>Te confirmamos por WhatsApp.</p>
@@ -596,10 +606,9 @@ function lineas(){const L=[],emp={},BB=[];
  return L.concat(BB)}
 function coUpd(){document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e==CO.e));document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p==CO.p));
  const del=CO.e=='delivery';$('dirBox').style.display=del?'grid':'none';$('vueltoBox').style.display=CO.p=='Efectivo'?'':'none';
- if(del)setTimeout(initMap,50);
  const L=lineas(),sub=L.reduce((a,x)=>a+x.m,0),Ev=envio(PIN);CO.tot=sub;$('total').textContent=ar(sub);
  const envTxt={sinpin:'Envío: a confirmar. Marcá tu casa en el mapa y te lo calculamos al toque.',lejos:`El pin quedó a ${kmTxt(Ev.km)} km del bar. Revisá que esté en tu casa.`,confirmar:'Envío: a confirmar (más de 5 km). Te lo pasamos por WhatsApp.',ok:`Envío (hasta ${kmTxt(Ev.tramo)} km): ${ar(Ev.precio)}`}[Ev.estado];
- $('envBox').textContent=envTxt;
+ $('envBox').textContent=envTxt;$('mapEnv').textContent=PIN?envTxt:'';$('bMapa').textContent=PIN?'🗺️ Ver / mover pin':'🗺️ Marcar en el mapa';
  const conEnv=del&&Ev.estado==='ok';
  $('envNote').textContent=del?(conEnv?`Total con envío: ${ar(sub+Ev.precio)}`:'Total: subtotal + envío a confirmar'):'Retirás en Balcarce 1578. Te avisamos cuando esté listo.';
  const ab=abierto();$('cerrado').hidden=ab;$('cerrado').textContent=CFG.pausado?'Ahora no estamos tomando pedidos de delivery. Te esperamos de miércoles a domingo desde las 20 h 🍕':'Ahora no estamos tomando pedidos de delivery. Te esperamos de miércoles a domingo desde las 20 h 🍕';
@@ -616,14 +625,16 @@ function coUpd(){document.querySelectorAll('[data-e]').forEach(b=>b.classList.to
 // mapa
 let map=null,mk=null,mapTry=false;
 function setPin(ll,center){PIN={lat:+ll.lat,lng:+ll.lng};if(map){if(!mk){mk=L.marker(ll,{draggable:true,icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[24,24],iconAnchor:[4,24]})}).addTo(map);mk.on('dragend',()=>setPin(mk.getLatLng()))}else mk.setLatLng(ll);if(center)map.setView(ll,16)}coUpd()}
-const showAlt=()=>{$('alt').hidden=false};
-function initMap(){if(map){map.invalidateSize();return}if(mapTry||!document.body.classList.contains('open'))return;mapTry=true;
+const showAlt=()=>{$('alt').hidden=false;$('mapEnv').textContent='El mapa no cargó: cerrá y pegá tu ubicación abajo.'};
+function initMap(){if(map){map.invalidateSize();return}if(mapTry)return;mapTry=true;
  try{map=L.map('mapa',{scrollWheelZoom:false}).setView([CFG.bar.lat,CFG.bar.lng],14);let fl=0,okT=0;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).on('tileerror',()=>{if(++fl>3&&!okT)showAlt()}).on('tileload',()=>okT++).addTo(map);
   L.marker([CFG.bar.lat,CFG.bar.lng],{icon:L.divIcon({className:'',html:'<div class="barpin" title="Cueva"></div>',iconSize:[20,20]})}).addTo(map);
   map.on('click',e=>setPin(e.latlng));setTimeout(()=>{if(!okT)showAlt()},6000);if(PIN)setPin(PIN,true)}catch(e){map=null;$('mapa').style.display='none';showAlt()}}
-$('bGeo').onclick=()=>{const m=$('geoMsg');if(!navigator.geolocation){m.textContent='Tu navegador no comparte la ubicación. Marcala en el mapa.';showAlt();return}
- m.textContent='Buscando…';navigator.geolocation.getCurrentPosition(p=>{m.textContent='Listo. Si no es tu puerta, mové el pin.';setPin({lat:p.coords.latitude,lng:p.coords.longitude},true)},()=>{m.textContent='No pudimos leer tu ubicación. Marcala en el mapa.';showAlt()},{enableHighAccuracy:true,timeout:10000})};
+const openMap=()=>{$('mapModal').classList.add('on');setTimeout(()=>{initMap();if(map){map.invalidateSize();if(PIN)map.setView([PIN.lat,PIN.lng],16)}},60)};
+$('bMapa').onclick=openMap;$('mapOk').onclick=()=>$('mapModal').classList.remove('on');
+$('bGeo').onclick=()=>{const m=$('geoMsg');if(!navigator.geolocation){m.textContent='Tu navegador no comparte la ubicación. Tocá "Marcar en el mapa".';return}
+ m.textContent='Buscando…';navigator.geolocation.getCurrentPosition(p=>{m.textContent='✓ Ubicación tomada. Si querés revisarla, tocá "Ver / mover pin".';setPin({lat:p.coords.latitude,lng:p.coords.longitude},true)},()=>{m.textContent='No pudimos leer tu ubicación. Tocá "Marcar en el mapa".'},{enableHighAccuracy:true,timeout:10000})};
 $('fUbi').oninput=()=>{const v=$('fUbi').value,m=v.match(/(-?\d{1,2}\.\d{3,})\s*[, ]+\s*(-?\d{1,3}\.\d{3,})/)||v.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||v.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);if(m)setPin({lat:+m[1],lng:+m[2]},true);else{PIN=null;coUpd()}};
 window.__cueva={envio,lineas,cart,CO,setPin,renderCart:()=>renderCart(),abierto,nroPedido};
 $('send').addEventListener('click',e=>{if($('send').getAttribute('aria-disabled')=='true'){e.preventDefault();if(!CO.ks.length)toast('Agregá algo al pedido');else if(!abierto())toast('Ahora no estamos tomando pedidos');else{CO.tried=true;coUpd();(CO.e=='delivery'&&!$('fDir').value.trim()?$('fDir'):$('fNom')).focus()}}else setTimeout(()=>{NRO=nroPedido();coUpd()},1500)});
@@ -648,7 +659,7 @@ $('cartBtn2').onclick=openCart;
 $('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;cart[b.dataset.k]=Math.max(0,(cart[b.dataset.k]||0)+ +b.dataset.d);renderCart()};
 $('add').onclick=()=>{lastUser=Date.now();addItem('pz'+HW.cur)};
 $('eadd').onclick=()=>{lastUser=Date.now();addItem('em'+EW.cur+(emode=='d'?'-d':''))};
-function openCart(){document.body.classList.add('open');$('close').focus();setTimeout(()=>{if(CO.e=='delivery')initMap()},450)}function closeCart(){document.body.classList.remove('open')}
+function openCart(){document.body.classList.add('open');$('close').focus()}function closeCart(){document.body.classList.remove('open')}
 $('cartBtn').onclick=openCart;$('openCart2').onclick=openCart;$('close').onclick=closeCart;$('scrim').onclick=closeCart;
 
 // mitad y mitad (precio por mitad = mitad del precio + $500, como en Fudo)
