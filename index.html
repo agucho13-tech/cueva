@@ -275,10 +275,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 /* barra inferior celu */
 .tabbar{display:none}
 @media(max-width:860px){
- .tabbar{display:grid;transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1);grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:25;background:rgba(20,16,9,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;padding:6px}
+ .tabbar{display:grid;transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1);grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:calc(18px + env(safe-area-inset-bottom) + var(--vvb,0px));z-index:25;background:rgba(20,16,9,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;padding:6px}
  .tabbar a,.tabbar button{all:unset;cursor:pointer;display:grid;place-items:center;gap:2px;height:48px;border-radius:16px;font:600 11px Inter;color:var(--mut);text-align:center}
  .tabbar .i{font-size:19px;line-height:1}.tabbar .hot{background:var(--ember);color:#fff}
  .tabbar.show{transform:none}
+ html.inapp .tabbar{--extra:44px;bottom:calc(18px + var(--extra) + env(safe-area-inset-bottom) + var(--vvb,0px))}
  body{padding-bottom:84px}
 }
 /* reserva */
@@ -646,6 +647,8 @@ $('send').addEventListener('click',e=>{if($('send').getAttribute('aria-disabled'
 const saved=ls.get('cueva_cart');if(saved)Object.entries(saved).forEach(([k,v])=>{try{if(v>0&&info(k).x)cart[k]=v}catch(e){}});
 renderCart();
 $('cartBtn2').onclick=openCart;
+{const ua=navigator.userAgent||'';if(/musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|FB_IAB|Line\//i.test(ua))document.documentElement.classList.add('inapp');
+const vv=window.visualViewport;const fx=()=>{if(!vv)return;const d=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));document.documentElement.style.setProperty('--vvb',(d<200?d:0)+'px')};if(vv){vv.addEventListener('resize',fx);vv.addEventListener('scroll',fx)}fx()}
 {const tb=document.querySelector('.tabbar');const f=()=>tb.classList.toggle('show',scrollY>innerHeight*.6);addEventListener('scroll',f,{passive:true});f()}
 // ---- reservas
 (()=>{const d=new Date();const iso=x=>new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
