@@ -3,8 +3,8 @@
 <title>Cueva Craft Beer · Cervecería y pizzas en Villa Mercedes</title>
 <meta name="description" content="Cervecería artesanal en Villa Mercedes, San Luis. Pizzas estilo napolitano, empanadas, 10 canillas de cerveza MINGA y tragos de autor. Pedí delivery por WhatsApp.">
 <meta property="og:title" content="Cueva Craft Beer · Villa Mercedes"><meta property="og:description" content="Pizzas, empanadas, cerveza tirada y tragos. Armá tu pedido y te llega por WhatsApp.">
-<meta property="og:image" content="img/01_especial.webp"><meta property="og:type" content="restaurant"><meta name="theme-color" content="#090705">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Cueva Craft Beer","servesCuisine":["Pizza","Cerveza artesanal"],"telephone":"+5492657715321","address":{"@type":"PostalAddress","streetAddress":"Balcarce 1578","addressLocality":"Villa Mercedes","addressRegion":"San Luis","addressCountry":"AR"},"sameAs":["https://www.instagram.com/cuevacraftbeer/"]}</script>
+<meta property="og:image" content="https://cuevacraftbeer.pages.dev/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://cuevacraftbeer.pages.dev/"><link rel="canonical" href="https://cuevacraftbeer.pages.dev/"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="img/icon.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="restaurant"><meta name="theme-color" content="#090705">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Cueva Craft Beer","servesCuisine":["Pizza","Cerveza artesanal"],"telephone":"+5492657715321","address":{"@type":"PostalAddress","streetAddress":"Balcarce 1578","addressLocality":"Villa Mercedes","addressRegion":"San Luis","addressCountry":"AR"},"sameAs":["https://www.instagram.com/cuevacraftbeer/"],"url":"https://cuevacraftbeer.pages.dev/","image":"https://cuevacraftbeer.pages.dev/img/og.jpg","openingHours":"We-Su 20:00-23:59","geo":{"@type":"GeoCoordinates","latitude":-33.6641927,"longitude":-65.4611108},"acceptsReservations":true}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -220,6 +220,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .frame img.on{opacity:1;transform:scale(1)}
 .frame .ph0{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:radial-gradient(60% 50% at 50% 55%,var(--bc2,#000),#050302 75%);opacity:0;transition:opacity .9s}
 .frame .ph0.on{opacity:1}
+.pint{display:block;width:110px;height:200px;margin:0 auto 18px;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);background:linear-gradient(180deg,var(--pf,#fbf4e2) 0 13%,var(--pc,#e8b04a) 15% 100%);box-shadow:inset 0 0 30px rgba(0,0,0,.25);opacity:.92}
 .frame .ph0 b{font:900 clamp(34px,4vw,54px)/1 "Playfair Display",serif;color:rgba(250,245,235,.9)}
 .frame .ph0 small{display:block;margin-top:10px;color:var(--mut);font-size:13px}
 /* la luz: barrido cálido + brillo que sube y baja con el scroll */
@@ -250,9 +251,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  .tapg{display:block;padding:0}
  .frame{position:absolute;inset:0;height:auto;width:auto;justify-self:stretch;align-self:stretch;aspect-ratio:auto;border-radius:0;box-shadow:none}
  .frame img{height:70%;top:56px;bottom:auto;object-position:45% 58%}
- .frame .ph0 div{display:none}
+ .frame .ph0 b,.frame .ph0 small{display:none}.pint{width:120px;height:220px}
  .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,3,2,.55),transparent 18%,transparent 48%,rgba(5,3,2,.85) 66%,#050302 80%)}
- .frame .ph0{place-items:start center;padding-top:22svh}
+ .frame .ph0{place-items:start center;padding-top:13svh}
  .taptx{position:absolute;left:0;right:0;bottom:56px;padding:0 20px;z-index:1}
  .taptx h2{font-size:38px}
  .taptx .minga{font-size:19px;margin-bottom:12px}
@@ -260,6 +261,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  .meters{margin-bottom:12px}
  .rail{top:auto;bottom:16px;left:0;right:0;transform:none;flex-direction:row;justify-content:center;gap:2px}
  .rail button{width:24px;justify-content:center;font-size:0}
+ .tap.mob .tapst{position:relative;height:min(100svh,760px);touch-action:pan-y}
+ .tap.mob+.tapend{display:none}
+ .tapnav{position:absolute;top:44%;left:0;right:0;display:flex;justify-content:space-between;padding:0 8px;z-index:3;pointer-events:none}
+ .tapnav button{all:unset;pointer-events:auto;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(5,3,2,.55);border:1px solid rgba(250,245,235,.25);color:#fff;font-size:20px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+ .taphint{position:absolute;top:70px;left:0;right:0;text-align:center;font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:rgba(250,245,235,.75);z-index:3;transition:opacity .5s}
+}
+@media(min-width:821px){.tapnav,.taphint{display:none}
 }
 .tapend{padding:60px 0 90px;text-align:center}
 .tapend p{color:var(--mut);margin:0 0 20px}
@@ -359,7 +367,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  <div class="tapst">
   <div class="tapbg" id="tapbg"></div>
   <div class="wrap tapg">
-   <div class="frame" id="frame"><div class="ph0" id="ph0"><div><b id="ph0n"></b><small>Preguntá por ella en la barra</small></div></div><div class="lightf"><div class="glow"></div><div class="sweep"></div></div><div class="dim"></div></div>
+   <div class="frame" id="frame"><div class="ph0" id="ph0"><div><i class="pint" id="pint"></i><b id="ph0n"></b><small>Preguntá por ella en la barra</small></div></div><div class="lightf"><div class="glow"></div><div class="sweep"></div></div><div class="dim"></div></div>
    <div class="taptx" id="taptx">
     <p class="kick">Nuestras canillas <i id="tapn">01 / 10</i></p>
     <h2 id="tapname"></h2>
@@ -370,6 +378,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
    </div>
   </div>
   <div class="rail" id="rail" role="tablist" aria-label="Estilos"></div>
+  <div class="tapnav"><button type="button" id="tapprev" aria-label="Estilo anterior">‹</button><button type="button" id="tapnext" aria-label="Estilo siguiente">›</button></div>
+  <p class="taphint" id="taphint">Deslizá ← → para ver los estilos</p>
  </div>
 </section>
 <div class="tapend wrap"><p>10 canillas que van rotando. ¿No sabés cuál? Pedí una probadita en la barra.</p><button class="btn ghost" id="tapagain">↑ Volver a la primera</button></div>
@@ -385,7 +395,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 </div></section>
 
 <section id="libre" class="libre"><div class="wrap">
- <div class="rv"><p class="kick">Para ir con ganas</p><h2>Pizza libre</h2><div class="big">$14.000</div><p class="lead">por persona. Todas las variedades, una atrás de otra, recién salidas del horno. Los días los anunciamos en Instagram.</p>
+ <div class="rv"><p class="kick">Para ir con ganas</p><h2>Pizza libre</h2><div class="big">$14.000</div><p class="lead">por persona. Todas las variedades, una atrás de otra, recién salidas del horno. Todos los domingos.</p>
  <a class="btn" href="https://wa.me/5492657715321?text=%C2%A1Hola%21%20Quiero%20reservar%20para%20la%20pizza%20libre%20%F0%9F%8D%95" target="_blank" rel="noopener">Reservá tu mesa</a></div>
  <div class="orbit rv"><div class="c" id="orbit"></div><div class="mid">9 variedades</div></div>
 </div></section>
@@ -399,7 +409,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  <h2 class="rv">Dónde estamos</h2>
  <div class="info rv">
   <div><h3>Dirección</h3><p>Balcarce 1578, Villa Mercedes, San Luis</p><p><a href="https://www.google.com/maps/search/?api=1&query=Cueva%20Craft%20Beer%20Balcarce%201578%20Villa%20Mercedes" target="_blank" rel="noopener">Abrir en Google Maps →</a></p></div>
-  <div><h3>Horario</h3><p>Jueves a domingo desde las 20 h</p></div>
+  <div><h3>Horario</h3><p>Miércoles a domingo desde las 20 h</p></div>
   <div><h3>WhatsApp</h3><p>2657 715321</p><p><a href="https://wa.me/5492657715321" target="_blank" rel="noopener">Escribinos →</a></p></div>
   <div><h3>Instagram</h3><p><a href="https://www.instagram.com/cuevacraftbeer/" target="_blank" rel="noopener">@cuevacraftbeer</a></p></div>
  </div>
@@ -465,7 +475,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 <script>
 {
 /* ===== DELIVERY: configuración (precios = carta de Fudo; actualizar el mismo día que cambien) ===== */
-const CFG={actualizado:'09/12/2026',pausado:false,whatsapp:'5492657715321',
+const CFG={reservasURL:'',actualizado:'09/12/2026',pausado:false,whatsapp:'5492657715321',
  bar:{lat:-33.6641927,lng:-65.4611108},tarifas:[[1.5,2500],[2.5,3000],[3.5,3500],[5,4000]],
  dias:[3,4,5,6,0],apertura:20*60,corte:30};  // miércoles a domingo desde 20 h · corte interno 00:30 (no se muestra)
 const P=[
@@ -677,10 +687,13 @@ const vv=window.visualViewport;const fx=()=>{const tb=document.querySelector('.t
   const com=$('rCom').value.trim()?`\nComentario: ${$('rCom').value.trim()}`:'';
   const msg=tipo=='p'?`¡Hola! Quiero reservar para la *PIZZA LIBRE* 🍕\nDía: ${txt}\nHora: ${$('rHora').value} h\nAdultos: ${ad}${mn?`\nMenores de 12: ${mn}`:''}\nTotal estimado: ${fm(tot)}\nNombre: ${nom}${com}`
    :`¡Hola! Quiero reservar una mesa 🍺\nDía: ${txt}\nHora: ${$('rHora').value} h\nPersonas: ${ad}\nNombre: ${nom}${com}`;
-  $('rvSend').href=nom&&okDia?'https://wa.me/5492657715321?text='+encodeURIComponent(msg):'#'}
- ['rDia','rHora','rPer','rMen','rNom','rCom'].forEach(i=>$(i).addEventListener('input',rUpd));$('rtM').onclick=()=>setTipo('m');$('rtP').onclick=()=>setTipo('p');rUpd();
- $('rvSend').addEventListener('click',e=>{if($('rvSend').getAttribute('href')=='#'){e.preventDefault();if(!$('rErr').textContent)$('rErr').textContent=!$('rNom').value.trim()?'Poné tu nombre.':'Elegí el día.'}});
- const op=(t)=>{setTipo(t=='p'?'p':'m');$('rv').classList.add('on');$('rNom').focus()},cl_=()=>$('rv').classList.remove('on');
+  if(CUPO&&CUPO.dia==dv&&(CUPO.cerrado||CUPO.libres<ad+mn)){okDia=false;$('rErr').textContent=CUPO.cerrado||CUPO.libres<=0?'Esa noche ya está completa 😕 Probá otro día o escribinos por WhatsApp.':`Para esa noche quedan lugares para ${CUPO.libres} personas.`}
+  $('rvSend').href=nom&&okDia?'https://wa.me/5492657715321?text='+encodeURIComponent(msg):'#';$('rvSend').dataset.q=new URLSearchParams({a:'reservar',dia:dv,hora:$('rHora').value,tipo:tipo=='p'?'pizzalibre':'mesa',ad,men:mn,nom,com:$('rCom').value.trim(),tot:tipo=='p'?tot:0}).toString()}
+ let CUPO=null;function cupo(){const dv=$('rDia').value;if(!CFG.reservasURL||!dv)return;fetch(CFG.reservasURL+'?a=cupo&dia='+dv).then(r=>r.json()).then(j=>{CUPO=j;rUpd()}).catch(()=>{})}
+ $('rDia').addEventListener('change',cupo);
+ ['rDia','rHora','rPer','rMen','rNom','rCom'].forEach(i=>$(i).addEventListener('input',rUpd));$('rtM').onclick=()=>{setTipo('m');cupo()};$('rtP').onclick=()=>{setTipo('p');cupo()};rUpd();
+ $('rvSend').addEventListener('click',e=>{if($('rvSend').getAttribute('href')!='#'&&CFG.reservasURL){try{fetch(CFG.reservasURL+'?'+$('rvSend').dataset.q,{keepalive:true,mode:'no-cors'})}catch(x){}}if($('rvSend').getAttribute('href')=='#'){e.preventDefault();if(!$('rErr').textContent)$('rErr').textContent=!$('rNom').value.trim()?'Poné tu nombre.':'Elegí el día.'}});
+ const op=(t)=>{setTipo(t=='p'?'p':'m');cupo();$('rv').classList.add('on');$('rNom').focus()},cl_=()=>$('rv').classList.remove('on');
  const plb=document.querySelector('a.btn[href*="pizza%20libre"]');if(plb)plb.addEventListener('click',e=>{e.preventDefault();op('p')});
  $('rvOpen').onclick=()=>op();$('rvOpen2').onclick=()=>op();$('rvClose').onclick=cl_;$('rv').addEventListener('click',e=>{if(e.target.id=='rv')cl_()});
  addEventListener('keydown',e=>{if(e.key=='Escape')cl_()});
@@ -709,14 +722,14 @@ renderCart();
 const B=[
  {n:'Light Lager',m:'Viernes',a:4.5,i:12,t:'Clásica',c:'#f3d36a',f:'#fdf8ea',d:'Rubia, liviana y muy refrescante, casi sin amargor. La puerta de entrada a la artesanal.',p:'papas, empanadas y cualquier pizza',img:'b_light'},
  {n:'German Pils',m:'La Sherman',a:5,i:30,t:'Clásica',c:'#efc23f',f:'#fdf8ea',d:'Rubia alemana, limpia y seca, con aroma floral a lúpulo y un amargor rico al final.',p:'muzzarella, napolitana y fugazzeta'},
- {n:'Session IPA',m:'Easy 5',a:5,i:20,t:'Lupulada',c:'#eeb43c',f:'#fbf4e2',d:'Una IPA fácil: aroma a frutas tropicales, liviana y fresca, con amargor suave.',p:'mediterránea y serrana'},
+ {n:'Session IPA',m:'Easy 5',a:5,i:20,t:'Lupulada',c:'#eeb43c',f:'#fbf4e2',d:'Una IPA fácil: aroma a frutas tropicales, liviana y fresca, con amargor suave.',p:'mediterránea y serrana',img:'b_session'},
  {n:'Hazy IPA',m:'Juicy Lite IPA',a:5,i:20,t:'Lupulada',c:'#f2a733',f:'#fbf4e2',d:'Turbia y sin filtrar: sabe a jugo de frutas tropicales y cítricos, casi sin amargor.',p:'serrana, Pizza Cueva y empanada caprese',img:'b_hazy'},
- {n:'Honey',m:'Oh Honey!',a:5.5,i:12,t:'Clásica',c:'#e09a2a',f:'#fbf1db',d:'Hecha con miel multifloral: cuerpo medio, dulce y suave. Para el que no quiere nada amargo.',p:'pizza 4 quesos y papas cheddar'},
+ {n:'Honey',m:'Oh Honey!',a:5.5,i:12,t:'Clásica',c:'#e09a2a',f:'#fbf1db',d:'Hecha con miel multifloral: cuerpo medio, dulce y suave. Para el que no quiere nada amargo.',p:'pizza 4 quesos y papas cheddar',img:'b_honey'},
  {n:'American IPA',m:'#NONSTOP',a:7,i:65,t:'Lupulada',c:'#de8f2c',f:'#fbf1db',d:'La IPA de verdad: cítrica y tropical, con más alcohol y un amargor bien marcado.',p:'calabresa y papas cheddar y panceta',img:'b_aipa'},
  {n:'APA',m:'2Bondis',a:5.7,i:40,t:'Lupulada',c:'#cf7a24',f:'#f8ecd4',d:'Pale ale americana: frutal, cítrica y resinosa, amargor medio y final seco.',p:'especial y empanadas de carne',img:'b_apa'},
  {n:'Amber Lager',m:'Círculo Rojo',a:5,i:20,t:'Clásica',c:'#8e3414',f:'#efdcbc',d:'Cobriza y liviana, con notas a caramelo y un toque tostado. La que pedís cuando decís "roja".',p:'calabresa, especial y empanadas de carne',img:'b_amber'},
  {n:'Barleywine',m:'Máquina',a:10,i:40,t:'Fuerte',c:'#6e1f0c',f:'#e8d2ae',d:'Inglesa, fuerte y con mucho cuerpo: caramelo oscuro, nueces y alcohol cálido. Para tomar despacio.',p:'una charla larga',img:'b_barley'},
- {n:'Imperial Stout',m:'La Muerte 3.0',a:null,i:null,t:'Fuerte',c:'#1b0d06',f:'#c9a07a',d:'Negra e intensa: café, chocolate, frutas secas y dulce de leche. Una muerte dulce para tomar despacio.',p:'el postre'}
+ {n:'Imperial Stout',m:'La Muerte 3.0',a:null,i:null,t:'Fuerte',c:'#1b0d06',f:'#c9a07a',d:'Negra e intensa: café, chocolate, frutas secas y dulce de leche. Una muerte dulce para tomar despacio.',p:'el postre',img:'b_stout'}
 ];
 const N=B.length,sec=document.getElementById('cervezas'),bg=document.getElementById('tapbg'),tx=document.getElementById('taptx'),rail=document.getElementById('rail'),fr=document.getElementById('frame');
 const g=id=>document.getElementById(id);
@@ -735,11 +748,11 @@ function show(k){if(k===cur)return;cur=k;const b=B[k];
   tx.classList.remove('sw')},220);
  g('tapn').textContent=String(k+1).padStart(2,'0')+' / '+N;
  Object.entries(imgs).forEach(([n,im])=>{im.classList.toggle('on',n===b.img);bks[n].classList.toggle('on',n===b.img)});
- g('ph0').classList.toggle('on',!b.img);g('ph0n').textContent=b.n;fr.style.setProperty('--bc2',b.c+'99');
+ g('ph0').classList.toggle('on',!b.img);g('pint').style.setProperty('--pc',b.c);g('pint').style.setProperty('--pf',b.f);g('ph0n').textContent=b.n;fr.style.setProperty('--bc2',b.c+'99');
  bg.style.setProperty('--bc',b.c+'40');
  [...rail.children].forEach((x,j)=>{x.classList.toggle('on',j===k);x.setAttribute('aria-selected',j===k)});
 }
-function go(k){const r=sec.getBoundingClientRect(),top=scrollY+r.top,span=sec.offsetHeight-innerHeight;scrollTo({top:top+span*(k+.5)/N,behavior:'smooth'})}
+let go=function(k){const r=sec.getBoundingClientRect(),top=scrollY+r.top,span=sec.offsetHeight-innerHeight;scrollTo({top:top+span*(k+.5)/N,behavior:'smooth'})}
 const cl=v=>Math.min(Math.max(v,0),1);
 function upd(){const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;let p=Math.min(Math.max(-r.top/span,0),.9999);
  const k=Math.floor(p*N),l=p*N-k;show(k);
@@ -749,7 +762,16 @@ function upd(){const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHe
  fr.style.setProperty('--sx',(-130+cl((l-.08)/.5)*330).toFixed(1)+'%');
  fr.style.setProperty('--go',(Math.sin(Math.PI*cl((l-.15)/.7))*.9).toFixed(3));
  fr.style.setProperty('--gx',(25+l*50).toFixed(1)+'%')}
-addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+const MQ=matchMedia('(max-width:820px)');let MOB=false,anim=0;
+function light(l){const on=cl(l/.3);fr.style.setProperty('--dm',(.65*(1-on)).toFixed(3));fr.style.setProperty('--sx',(-130+cl((l-.08)/.5)*330).toFixed(1)+'%');fr.style.setProperty('--go',(Math.sin(Math.PI*cl((l-.15)/.7))*.9).toFixed(3));fr.style.setProperty('--gx',(25+l*50).toFixed(1)+'%')}
+function play(){cancelAnimationFrame(anim);const t0=performance.now();const st=t=>{const u=Math.min((t-t0)/1400,1);light(u*.62);if(u<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+function mgo(k){k=(k+N)%N;show(k);play();g('taphint').style.opacity=0}
+function mode(){MOB=MQ.matches;sec.classList.toggle('mob',MOB);if(MOB){sec.style.height='auto';if(cur<0)show(0);light(.62)}else{sec.style.height=`calc(${N*45}svh + 100svh)`;upd()}}
+const _go=go;go=k=>MOB?mgo(k):_go(k);
+g('tapprev').onclick=()=>mgo(cur-1);g('tapnext').onclick=()=>mgo(cur+1);
+{let x0=null,y0=0;const st=sec.querySelector('.tapst');st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ st.addEventListener('touchend',e=>{if(x0===null||!MOB)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)mgo(cur+(dx<0?1:-1))},{passive:true})}
+addEventListener('scroll',()=>{if(!MOB)upd()},{passive:true});addEventListener('resize',()=>{if(!MOB)upd()});MQ.addEventListener?MQ.addEventListener('change',mode):MQ.addListener(mode);mode();
 g('tapagain').onclick=()=>go(0);
 })();
 </script></body></html>
