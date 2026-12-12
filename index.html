@@ -247,6 +247,64 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .rail button.on{color:var(--ink)}.rail button.on::after{transform:scale(1.5)}
 .rail button:hover{color:var(--mut)}
 .rail button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---- cerveza para llevar ---- */
+#llevar{padding:70px 0 70px;background:radial-gradient(120% 70% at 50% 0,#2a1a0b 0,#0d0906 60%),#0d0906;border-top:1px solid var(--line);scroll-margin-top:70px}
+#llevar .kick{color:var(--gold);font:700 13px Inter;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
+#llevar h2{font:900 clamp(40px,6vw,64px)/1 "Playfair Display",serif;margin:0 0 12px}
+#llevar .lead{color:var(--mut);font-size:17px;max-width:620px;margin:0 0 22px;line-height:1.5}
+.cvbadges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
+.cvbadges span{font:600 13px Inter;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#140f09;color:#efe4d0}
+.cvh3{font:900 26px "Playfair Display",serif;margin:30px 0 14px;display:flex;align-items:baseline;gap:12px}
+.cvh3 small{font:600 13px Inter;color:var(--mut)}
+.promos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.promo{position:relative;background:linear-gradient(180deg,#1d140b,#120d08);border:1px solid #4b3720;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.promo .im{aspect-ratio:16/10;overflow:hidden;position:relative}
+.promo .im img{width:100%;height:100%;object-fit:cover}
+.promo .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#120d08)}
+.promo .save{position:absolute;top:12px;left:12px;z-index:2;background:var(--ember);color:#fff;font:800 12px Inter;letter-spacing:.04em;padding:6px 10px;border-radius:999px}
+.promo .bd{padding:4px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.promo h4{margin:0;font:800 19px/1.2 Inter}
+.promo .pp{display:flex;align-items:baseline;gap:10px}
+.promo .pp b{font:900 30px "Playfair Display",serif;color:var(--gold)}
+.promo .pp s{color:var(--mut);font:500 14px Inter}
+.promo label{display:grid;gap:4px;font:600 12px Inter;color:var(--mut)}
+.promo select{appearance:none;background:#0d0906 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2b24a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);color:var(--ink);font:600 15px Inter;padding:11px 34px 11px 12px;border-radius:12px;width:100%}
+.promo .btn{margin-top:auto;width:100%;justify-content:center}
+.cvlist{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cv{display:grid;grid-template-columns:86px 1fr auto;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px 14px 10px 10px}
+.cv .ph{width:86px;height:86px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2b2014,#120e09);display:grid;place-items:center}
+.cv .ph img{width:100%;height:100%;object-fit:cover}
+.cv .ph i{display:block;width:34px;height:60px;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);background:linear-gradient(180deg,#fbf4e2 0 14%,var(--c) 16%)}
+.cv h4{margin:0 0 3px;font:700 17px Inter}
+.cv .ds{margin:0;color:var(--mut);font:500 13px/1.35 Inter}
+.cv .tg{display:inline-block;margin-top:5px;font:600 11px Inter;color:#d9c9ae;border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.cv .rt{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.cv .pr{font:900 21px "Playfair Display",serif;color:var(--gold);white-space:nowrap}
+.cv .pr small{display:block;text-align:right;font:500 11px Inter;color:var(--mut)}
+.cv .plus{white-space:nowrap}
+.cvhow{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cvhow div{border:1px dashed #4b3720;border-radius:16px;padding:16px;font:500 14px/1.45 Inter;color:#e6dac5}
+.cvhow b{display:block;font:800 15px Inter;color:var(--gold);margin-bottom:4px}
+.cvlegal{margin-top:16px;color:var(--mut);font:500 12px Inter}
+.upsell{margin:12px 0 2px;border:1px solid #4b3720;background:#1a120a;border-radius:14px;padding:12px;display:grid;gap:8px}
+.upsell p{margin:0;font:600 14px Inter}
+.upsell .ub{display:flex;gap:8px;flex-wrap:wrap}
+.upsell button{all:unset;cursor:pointer;font:700 13px Inter;padding:9px 12px;border-radius:10px;background:var(--gold);color:#1a1209}
+.upsell button.g{background:transparent;color:var(--gold);border:1px solid #4b3720}
+.age{display:flex!important;gap:10px;align-items:flex-start;font:600 13px/1.4 Inter!important;color:#f0e4cf!important;border:1px solid #4b3720;border-radius:12px;padding:10px 12px;background:#1a120a}
+.age input{width:20px;height:20px;margin:0;accent-color:var(--gold);flex:0 0 auto}
+@media(max-width:820px){
+ #llevar{padding:70px 0 60px}
+ .promos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+ .promos::-webkit-scrollbar{display:none}
+ .promo{flex:0 0 84%;scroll-snap-align:center}
+ .cvlist{grid-template-columns:1fr}
+ .cv{grid-template-columns:70px 1fr auto;gap:12px}.cv .ph{width:70px;height:70px}
+ .cv .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .cvhow{grid-template-columns:1fr}
+}
+
 @media(max-width:820px){
  .tapg{display:block;padding:0}
  .frame{position:absolute;inset:0;height:auto;width:auto;justify-self:stretch;align-self:stretch;aspect-ratio:auto;border-radius:0;box-shadow:none}
@@ -318,7 +376,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 </head><body>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#top"><img src="img/logo.png" alt="Cueva Craft Beer"></a>
-<div class="links"><a href="#top">Pizzas</a><a href="#empanadas">Empanadas</a><a href="#carta">Bebidas</a><a href="#horno">El horno</a><a href="#cervezas">Cervezas</a><a href="#tragos">Tragos</a><a href="#libre">Pizza libre</a><a href="#donde">Dónde estamos</a></div>
+<div class="links"><a href="#top">Pizzas</a><a href="#empanadas">Empanadas</a><a href="#llevar" id="navLlevar" hidden>Cerveza para llevar</a><a href="#carta">Bebidas</a><a href="#horno">El horno</a><a href="#cervezas">Cervezas</a><a href="#tragos">Tragos</a><a href="#libre">Pizza libre</a><a href="#donde">Dónde estamos</a></div>
 <button class="cartbtn ghostbtn" id="rvOpen" type="button" style="margin-right:8px">Reservar</button><button class="cartbtn" id="cartBtn">Tu pedido<b id="badge">0</b></button>
 </div></nav>
 
@@ -349,6 +407,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
   <div class="buy"><span class="price" id="eprice"></span><button class="btn" id="eadd">Agregar al pedido</button></div>
   <div class="ctrl"><button class="arrow" id="eprev" aria-label="Empanada anterior">←</button><div class="dots" id="edots"></div><button class="arrow" id="enext" aria-label="Empanada siguiente">→</button></div>
  </div>
+</div></section>
+<section id="llevar" hidden><div class="wrap">
+ <p class="kick">Cerveza tirada en botella</p>
+ <h2>Para llevar 🍺</h2>
+ <p class="lead">Llenamos tu botella de 1 litro en el momento, directo de nuestras canillas y bien fría. Te la llevamos con el pedido y la botella te queda para recargar en el bar.</p>
+ <div class="cvbadges"><span>🍺 Botella de 1 L incluida</span><span>❄️ Llenada en el momento</span><span>♻️ Recargala en el bar</span><span>🔞 Solo mayores de 18</span></div>
+ <h3 class="cvh3">Promos <small>pizza, empanadas y cerveza</small></h3>
+ <div class="promos" id="promos"></div>
+ <div id="cvgroups"></div>
+ <div class="cvhow">
+  <div><b>1 · Elegí tu cerveza</b>Sumala al pedido junto con la comida. Llega con el delivery o la retirás en el local.</div>
+  <div><b>2 · Tomala fresca</b>Guardala en la heladera y tomala dentro de las 72 h, que es cuando mejor está.</div>
+  <div><b>3 · Volvé a recargar</b>Traé tu botella al bar y te la llenamos al precio de recarga: clásicas $8.000 el litro.</div>
+ </div>
+ <p class="cvlegal">Prohibida la venta de bebidas alcohólicas a menores de 18 años. Al entregar pedimos DNI. Beber con moderación.</p>
 </div></section>
 <section id="carta"><div class="wrap">
  <h2 class="rv">Bebidas</h2><p class="lead rv">Para sumar al pedido.</p>
@@ -433,6 +506,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
   <div class="envbox" id="envBox"></div></div>
   <div class="seg2" role="radiogroup" aria-label="Pago"><button data-p="Transferencia" class="on" type="button">📲 Transferencia</button><button data-p="Efectivo" type="button">💵 Efectivo</button></div>
   <label id="vueltoBox">¿Con cuánto pagás? (para el vuelto)<input id="fVuelto" inputmode="numeric" placeholder="Ej.: 20000"></label>
+  <label class="age" id="ageBox" hidden><input type="checkbox" id="f18"><span>Confirmo que soy mayor de 18 años. Al entregar la cerveza pedimos DNI.</span></label>
   <label>Aclaraciones<input id="fNota" placeholder="Ej.: sin aceitunas, tocar timbre"></label>
  </div>
  <div class="tot"><span>Subtotal</span><span id="total">$0</span></div>
@@ -579,6 +653,34 @@ const M=[
   {id:'bb3',n:'Aquarius 500 ml',d:'Manzana, pomelo, limonada, pera o naranja (aclaralo en el pedido).',p:3500},
   {id:'bb4',n:'Agua Bonaqua 500 ml',d:'Sin gas.',p:2500},{id:'bb5',n:'Soda Bonaqua 500 ml',d:'Con gas.',p:2500}]}];
 M.forEach(c=>c.it.forEach(x=>ALL[x.id]=x));
+// ---- cerveza para llevar (botella PET 1 L). Precio = recarga de Fudo + CV.envase
+const CV={activo:false,envase:500,img:'img/',
+ estilos:[
+  {n:'Light Lager',t:'Clásica',r:8000,img:'b_light',c:'#f3d36a',a:4.5,d:'Rubia, liviana y muy refrescante.',hay:true},
+  {n:'German Pils',t:'Clásica',r:8000,img:null,c:'#efc23f',a:5,d:'Rubia alemana, limpia y seca, con aroma floral.',hay:true},
+  {n:'Honey',t:'Clásica',r:8000,img:'b_honey',c:'#e09a2a',a:5.5,d:'Con miel: dulce y suave, nada amarga.',hay:true},
+  {n:'Amber Lager',t:'Clásica',r:8000,img:'b_amber',c:'#8e3414',a:5,d:'Roja y liviana, con notas a caramelo.',hay:true},
+  {n:'Session IPA',t:'Lupulada',r:10000,img:'b_session',c:'#eeb43c',a:5,d:'Tropical, liviana y fresca, amargor suave.',hay:true},
+  {n:'APA',t:'Lupulada',r:10000,img:'b_apa',c:'#cf7a24',a:5.7,d:'Frutal y cítrica, amargor medio y final seco.',hay:true},
+  {n:'Hazy IPA',t:'Lupulada',r:11000,img:'b_hazy',c:'#f2a733',a:5,d:'Turbia, sabe a jugo de frutas tropicales.',hay:true},
+  {n:'American IPA',t:'Lupulada',r:11000,img:'b_aipa',c:'#de8f2c',a:7,d:'Cítrica y tropical, con amargor bien marcado.',hay:true},
+  {n:'Barleywine',t:'Fuerte',r:11000,img:'b_barley',c:'#6e1f0c',a:10,d:'Fuerte y con cuerpo: caramelo y nueces.',hay:true},
+  {n:'Imperial Stout',t:'Fuerte',r:12000,img:'b_stout',c:'#1b0d06',a:null,d:'Negra e intensa: café, chocolate y dulce de leche.',hay:true}
+ ],
+ // ahorro de cada promo sobre la suma de los productos sueltos
+ promos:{pz:1500,l2:1000,em:2500}
+};
+const CVON=CV.activo||['#cerveza','#prueba'].includes(location.hash);
+const cvP=x=>x.r+CV.envase;
+const cvImg=x=>x.img?CV.img+x.img+'.webp':null;
+CV.estilos.forEach((x,k)=>ALL['cv'+k]={n:`${x.n} · 1 L (botella incluida)`,p:cvP(x),i:cvImg(x),cv:1});
+const MUZ=P.findIndex(x=>/muzzarella/i.test(x.n));
+const clas=()=>CV.estilos.map((x,k)=>({x,k})).filter(o=>o.x.t==='Clásica'&&o.x.hay);
+function cpInfo(key){const a=key.split('-'),tp=a[0];
+ if(tp==='cp1'){const b=CV.estilos[+a[1]],pz=P[MUZ];return{x:{i:pz.i},n:`Promo pizza ${pz.n.toLowerCase()} + 1 L ${b.n}`,p:pz.p+cvP(b)-CV.promos.pz}}
+ if(tp==='cp2'){const b1=CV.estilos[+a[1]],b2=CV.estilos[+a[2]];return{x:{i:cvImg(b1)},n:`Promo 2 L: ${b1.n}${a[1]===a[2]?' x2':' + '+b2.n}`,p:cvP(b1)+cvP(b2)-CV.promos.l2}}
+ if(tp==='cp3'){const e=E[+a[1]],b=CV.estilos[+a[2]];return{x:{i:e.i},n:`Promo docena de empanadas de ${e.n.toLowerCase()} + 1 L ${b.n}`,p:e.doc+cvP(b)-CV.promos.em}}}
+
 const mode={};
 function card(x){const em=x.doc!=null,m=mode[x.id]||'d',price=em&&m=='d'?x.doc:x.p;
  return `<article class="item" data-id="${x.id}">${x.i?`<div class="im"><img src="${x.i}" alt="${x.n}" loading="lazy"></div>`:(String(x.id).startsWith('bb')?'':`<div class="im">${PH}</div>`)}<div class="bd"><h4>${x.n}</h4><p class="ds">${x.d}</p>
@@ -586,15 +688,39 @@ function card(x){const em=x.doc!=null,m=mode[x.id]||'d',price=em&&m=='d'?x.doc:x
  <div class="row"><span class="pr">${price?fmt(price):'<small>Consultá el precio</small>'}</span>${price?`<button class="plus" data-add="${x.id}">+ Agregar</button>`:''}</div></div></article>`}
 function renderMenu(){$('cats').innerHTML=M.map(c=>`<div class="cat" id="cat-${c.id}"><h3>${c.t}</h3><div class="grid">${c.it.map(card).join('')}</div></div>`).join('')}
 renderMenu();
+
+// ---- render cerveza para llevar
+function cvOpts(list,sel){return list.map(o=>`<option value="${o.k}"${o.k==sel?' selected':''}>${o.x.n}</option>`).join('')}
+function renderCV(){if(!CVON)return;$('llevar').hidden=false;$('navLlevar').hidden=false;
+ const C=clas(),c0=(C.find(o=>/amber/i.test(o.x.n))||C[0]||{k:0}).k,pz=P[MUZ];
+ const empOpts=E.map((e,k)=>`<option value="${k}">${e.n}${e.doc!==16000?' (+'+ar(e.doc-16000)+')':''}</option>`).join('');
+ const base1=pz.p+cvP(CV.estilos[c0]),base2=cvP(CV.estilos[c0])*2,base3=E[0].doc+cvP(CV.estilos[c0]);
+ $('promos').innerHTML=[
+  {id:'cp1',img:pz.i,t:`Pizza ${pz.n.toLowerCase()} + 1 L de cerveza clásica`,b:base1,a:CV.promos.pz,sel:`<label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`},
+  {id:'cp3',img:E[0].i,t:'Docena de empanadas + 1 L de cerveza clásica',b:base3,a:CV.promos.em,sel:`<label>Empanadas<select data-s="e">${empOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`},
+  {id:'cp2',img:cvImg(CV.estilos[c0]),t:'2 litros de cerveza clásica',b:base2,a:CV.promos.l2,sel:`<label>1° litro<select data-s="b">${cvOpts(C,c0)}</select></label><label>2° litro<select data-s="b2">${cvOpts(C,c0)}</select></label>`}
+ ].map(o=>`<article class="promo" data-p="${o.id}"><div class="im"><span class="save">AHORRÁS ${ar(o.a)}</span><img src="${o.img}" alt="" loading="lazy"></div><div class="bd"><h4>${o.t}</h4><div class="pp"><b data-pp>${ar(o.b-o.a)}</b><s data-ps>${ar(o.b)}</s></div>${o.sel}<button class="btn" data-addp>Agregar promo</button></div></article>`).join('');
+ const G=[['Clásica','Clásicas','livianas y fáciles de tomar'],['Lupulada','Lupuladas','con aroma a lúpulo, frutales y amargas'],['Fuerte','Fuertes','con más cuerpo y alcohol']];
+ $('cvgroups').innerHTML=G.map(([t,h,sub])=>{const it=CV.estilos.map((x,k)=>({x,k})).filter(o=>o.x.t===t&&o.x.hay);if(!it.length)return'';
+  return `<h3 class="cvh3">${h} <small>${sub}</small></h3><div class="cvlist">${it.map(({x,k})=>`<article class="cv"><div class="ph">${x.img?`<img src="${cvImg(x)}" alt="${x.n}" loading="lazy">`:`<i style="--c:${x.c}"></i>`}</div><div><h4>${x.n}</h4><p class="ds">${x.d}</p>${x.a?`<span class="tg">${String(x.a).replace('.',',')}% alc.</span>`:''}</div><div class="rt"><span class="pr">${ar(cvP(x))}<small>1 L · botella incluida</small></span><button class="plus" data-add="cv${k}">+ Agregar</button></div></article>`).join('')}</div>`}).join('')}
+function promoKey(card){const id=card.dataset.p,v=n=>card.querySelector(`[data-s="${n}"]`).value;
+ return id==='cp1'?`cp1-${v('b')}`:id==='cp2'?`cp2-${v('b')}-${v('b2')}`:`cp3-${v('e')}-${v('b')}`}
+function cvInit(){if(!CVON)return;renderCV();
+ $('llevar').addEventListener('change',e=>{const c=e.target.closest('.promo');if(!c)return;const o=info(promoKey(c)),id=c.dataset.p,ah=id==='cp1'?CV.promos.pz:id==='cp2'?CV.promos.l2:CV.promos.em;c.querySelector('[data-pp]').textContent=ar(o.p);c.querySelector('[data-ps]').textContent=ar(o.p+ah)});
+ $('llevar').addEventListener('click',e=>{const a=e.target.closest('[data-addp]');if(a){addItem(promoKey(a.closest('.promo')));return}const b=e.target.closest('[data-add]');if(b)addItem(b.dataset.add)})}
+function cvUpsell(ks){if(!CVON||!ks.length)return'';const food=ks.some(k=>/^(pz|mm|em)/.test(k)),beer=ks.some(k=>/^(cv|cp)/.test(k));if(!food||beer)return'';
+ const C=clas(),o=C.find(o=>/amber/i.test(o.x.n))||C[0];if(!o)return'';
+ return `<div class="upsell"><p>🍺 ¿Le sumás cerveza tirada? 1 L de ${o.x.n} con botella incluida.</p><div class="ub"><button type="button" data-up="cv${o.k}">Sumar 1 L · ${ar(cvP(o.x))}</button><button type="button" class="g" data-upgo>Ver todas</button></div></div>`}
 $('cats').addEventListener('click',e=>{const sg=e.target.closest('.seg button');if(sg){const it=sg.closest('.item');mode[it.dataset.id]=sg.dataset.m;it.outerHTML=card(ALL[it.dataset.id]);return}
  const b=e.target.closest('[data-add]');if(b){const x=ALL[b.dataset.add],d=x.doc!=null&&(mode[x.id]||'d')=='d';addItem(x.id+(d?'-d':''))}});
 // pedido
 const cart={};let tt;
-function info(key){if(key.startsWith('mm')){const[,a,b]=key.split('-').map(Number);return{x:P[a],n:`Pizza mitad ${P[a].n} / mitad ${P[b].n}`,p:half(P[a])+half(P[b])}}const d=key.endsWith('-d'),x=ALL[key.replace('-d','')];return{x,n:d?x.n.replace('Empanada de','Docena de empanadas de'):x.n,p:d?x.doc:x.p}}
+function info(key){if(key.startsWith('cp'))return cpInfo(key);if(key.startsWith('mm')){const[,a,b]=key.split('-').map(Number);return{x:P[a],n:`Pizza mitad ${P[a].n} / mitad ${P[b].n}`,p:half(P[a])+half(P[b])}}const d=key.endsWith('-d'),x=ALL[key.replace('-d','')];return{x,n:d?x.n.replace('Empanada de','Docena de empanadas de'):x.n,p:d?x.doc:x.p}}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
 function addItem(key){cart[key]=(cart[key]||0)+1;renderCart();toast(info(key).n+' agregada al pedido')}
 function renderCart(){const ks=Object.keys(cart).filter(k=>cart[k]>0);let tot=0,cnt=0,tbd=false;
  $('items').innerHTML=ks.length?ks.map(k=>{const o=info(k);if(!o.p)tbd=true;tot+=o.p*cart[k];cnt+=cart[k];return `<div class="it">${o.x.i?`<img src="${o.x.i}" alt="">`:'<span style="width:54px;height:54px;border-radius:50%;background:#2b2014"></span>'}<div><div class="n">${o.n}</div><div class="p">${o.p?fmt(o.p)+' c/u':'Precio a confirmar'}</div></div><div class="q"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><span>${cart[k]}</span><button data-k="${k}" data-d="1" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<p class="empty">Todavía no agregaste nada. Elegí algo de la carta y tocá "+ Agregar".</p>';
+ $('items').insertAdjacentHTML('beforeend',cvUpsell(ks));
  const b=$('badge');b.textContent=cnt;b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),250);
  CO.tot=tot;CO.ks=ks;saveCart();coUpd()}
 
@@ -620,7 +746,7 @@ let PIN=null,NRO=nroPedido();
 // líneas del pedido: empanadas agrupadas por gusto (cada 12 del mismo gusto = docena)
 function lineas(){const L=[],emp={},BB=[];
  for(const k of CO.ks){const q=cart[k];if(k.startsWith('em')){const i=+k.replace('em','').replace('-d','');emp[i]=(emp[i]||0)+q*(k.endsWith('-d')?12:1);continue}
-  const o=info(k);(k.startsWith('bb')?BB:L).push({t:k.startsWith('mm')?`${q} × Pizza mitad y mitad (½ ${P[+k.split('-')[1]].n} + ½ ${P[+k.split('-')[2]].n})`:`${q} × ${o.n}`,m:q*o.p})}
+  const o=info(k);(k.startsWith('bb')||k.startsWith('cv')?BB:L).push({t:k.startsWith('mm')?`${q} × Pizza mitad y mitad (½ ${P[+k.split('-')[1]].n} + ½ ${P[+k.split('-')[2]].n})`:`${q} × ${o.n}`,m:q*o.p})}
  for(const i of Object.keys(emp).map(Number).sort((a,b)=>a-b)){const x=E[i],n=emp[i],d=Math.floor(n/12),r=n%12,nm='Empanada de '+x.n.toLowerCase();
   if(d)L.push({t:`${d*12} × ${nm} (${d>1?d+' docenas':'docena'})`,m:d*x.doc});if(r)L.push({t:`${r} × ${nm}`,m:r*x.p})}
  return L.concat(BB)}
@@ -632,15 +758,16 @@ function coUpd(){document.querySelectorAll('[data-e]').forEach(b=>b.classList.to
  const conEnv=del&&Ev.estado==='ok';
  $('envNote').textContent=del?(conEnv?`Total con envío: ${ar(sub+Ev.precio)}`:'Total: subtotal + envío a confirmar'):'Retirás en Balcarce 1578. Te avisamos cuando esté listo.';
  const ab=abierto();$('cerrado').hidden=ab;$('cerrado').textContent=CFG.pausado?'Ahora no estamos tomando pedidos de delivery. Te esperamos de miércoles a domingo desde las 20 h 🍕':'Ahora no estamos tomando pedidos de delivery. Te esperamos de miércoles a domingo desde las 20 h 🍕';
+ const conCv=CO.ks.some(k=>k.startsWith('cv')||k.startsWith('cp'));$('ageBox').hidden=!conCv;
  const ks=CO.ks,nom=$('fNom').value.trim(),dir=$('fDir').value.trim(),v=$('fVuelto').value.replace(/\D/g,'');
- let err='';if(!ks.length)err='';else if(!nom)err='Poné tu nombre.';else if(del&&!dir)err='Poné la dirección de entrega.';else if(del&&Ev.estado==='lejos')err='Revisá el pin del mapa.';else if(CO.p=='Efectivo'&&!v)err='Decinos con cuánto pagás.';
+ let err='';if(!ks.length)err='';else if(!nom)err='Poné tu nombre.';else if(del&&!dir)err='Poné la dirección de entrega.';else if(del&&Ev.estado==='lejos')err='Revisá el pin del mapa.';else if(CO.p=='Efectivo'&&!v)err='Decinos con cuánto pagás.';else if(conCv&&!$('f18').checked)err='Confirmá que sos mayor de 18 para pedir cerveza.';
  $('coErr').textContent=CO.tried?err:'';$('nro').textContent=ks.length?'Pedido '+NRO:'';
  const dirL=dir+($('fRef').value.trim()?' — '+$('fRef').value.trim():'');
  const pg=CO.p=='Efectivo'?`Efectivo · paga con ${v?ar(+v):'a confirmar'}`:'Transferencia';
  const envL=Ev.estado==='ok'?`Envío (hasta ${kmTxt(Ev.tramo)} km): ${ar(Ev.precio)}`:Ev.estado==='sinpin'?'Envío: a confirmar (sin ubicación en el mapa)':'Envío: a confirmar (más de 5 km)';
  const msg=del?[`🛵 *PEDIDO DELIVERY · ${NRO}*`,'','*Productos*',...L.map(x=>`• ${x.t} — ${ar(x.m)}`),'',`Subtotal: ${ar(sub)}`,envL,conEnv?`*TOTAL: ${ar(sub+Ev.precio)}*`:`*TOTAL: ${ar(sub)} + envío*`,'',
-   `📍 Dirección: ${dirL}`,PIN?`🗺️ Ubicación: https://maps.google.com/?q=${PIN.lat.toFixed(6)},${PIN.lng.toFixed(6)}`:'🗺️ Ubicación: sin marcar',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n')
-  :[`🏃 *PEDIDO PARA RETIRAR · ${NRO}*`,'','*Productos*',...L.map(x=>`• ${x.t} — ${ar(x.m)}`),'',`*TOTAL: ${ar(sub)}*`,'',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n');
+   `📍 Dirección: ${dirL}`,PIN?`🗺️ Ubicación: https://maps.google.com/?q=${PIN.lat.toFixed(6)},${PIN.lng.toFixed(6)}`:'🗺️ Ubicación: sin marcar',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...(conCv?['🔞 Lleva cerveza: el cliente confirmó ser mayor de 18 (pedir DNI)']:[]),...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n')
+  :[`🏃 *PEDIDO PARA RETIRAR · ${NRO}*`,'','*Productos*',...L.map(x=>`• ${x.t} — ${ar(x.m)}`),'',`*TOTAL: ${ar(sub)}*`,'',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...(conCv?['🔞 Lleva cerveza: el cliente confirmó ser mayor de 18 (pedir DNI)']:[]),...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n');
  const ok=ks.length&&!err&&ab,s=$('send');s.href=ok?'https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(msg):'#';s.setAttribute('aria-disabled',ok?'false':'true')}
 // mapa
 let map=null,mk=null,mapTry=false;
@@ -664,6 +791,7 @@ $('fUbi').oninput=()=>{const v=$('fUbi').value,m=v.match(/(-?\d{1,2}\.\d{3,})\s*
 window.__cueva={envio,lineas,cart,CO,setPin,renderCart:()=>renderCart(),abierto,nroPedido};
 $('send').addEventListener('click',e=>{if($('send').getAttribute('aria-disabled')=='true'){e.preventDefault();if(!CO.ks.length)toast('Agregá algo al pedido');else if(!abierto())toast('Ahora no estamos tomando pedidos');else{CO.tried=true;coUpd();(CO.e=='delivery'&&!$('fDir').value.trim()?$('fDir'):$('fNom')).focus()}}else setTimeout(()=>{NRO=nroPedido();coUpd()},1500)});
 const saved=ls.get('cueva_cart');if(saved)Object.entries(saved).forEach(([k,v])=>{try{if(v>0&&info(k).x)cart[k]=v}catch(e){}});
+cvInit();$('f18').addEventListener('change',coUpd);
 renderCart();
 $('cartBtn2').onclick=openCart;
 {const ua=navigator.userAgent||'';if(/musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|FB_IAB|Line\//i.test(ua))document.documentElement.classList.add('inapp');
@@ -698,7 +826,7 @@ const vv=window.visualViewport;const fx=()=>{const tb=document.querySelector('.t
  $('rvOpen').onclick=()=>op();$('rvOpen2').onclick=()=>op();$('rvClose').onclick=cl_;$('rv').addEventListener('click',e=>{if(e.target.id=='rv')cl_()});
  addEventListener('keydown',e=>{if(e.key=='Escape')cl_()});
 })();
-$('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;cart[b.dataset.k]=Math.max(0,(cart[b.dataset.k]||0)+ +b.dataset.d);renderCart()};
+$('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.up){addItem(b.dataset.up);return}if(b.dataset.upgo!==undefined){document.body.classList.remove('open');$('llevar').scrollIntoView({behavior:'smooth'});return}cart[b.dataset.k]=Math.max(0,(cart[b.dataset.k]||0)+ +b.dataset.d);renderCart()};
 $('add').onclick=()=>{lastUser=Date.now();addItem('pz'+HW.cur)};
 $('eadd').onclick=()=>{lastUser=Date.now();addItem('em'+EW.cur+(emode=='d'?'-d':''))};
 function openCart(){document.body.classList.add('open');$('close').focus()}function closeCart(){document.body.classList.remove('open')}
