@@ -345,7 +345,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
   <p class="kick">Empanadas al horno de barro</p>
   <h2 class="ename" id="ename" aria-live="polite"></h2>
   <p class="desc" id="edesc"></p>
-  <div class="seg big2" id="eseg"><button data-m="u" class="on">Unidad</button><button data-m="d">Docena</button></div>
+  <div class="seg big2" id="eseg"><button data-m="d" class="on">Docena</button><button data-m="u">Unidad</button></div>
   <div class="buy"><span class="price" id="eprice"></span><button class="btn" id="eadd">Agregar al pedido</button></div>
   <div class="ctrl"><button class="arrow" id="eprev" aria-label="Empanada anterior">←</button><div class="dots" id="edots"></div><button class="arrow" id="enext" aria-label="Empanada siguiente">→</button></div>
  </div>
@@ -536,7 +536,7 @@ function Wheel(pf,items,o){const N=items.length,STEP=360/N,ring=$(pf+'ring'),st=
 $('bgs').innerHTML=P.map(x=>`<img src="${x.i}" alt="">`).join('');const bgs=[...$('bgs').children];
 const HW=Wheel('',P,{label:'Pizza',sizer:OV.sizer,onChange:OV.burst,onShow:(k,x)=>{bgs.forEach((el,j)=>el.classList.toggle('on',j==k));$('price').textContent=fmt(x.p)}});
 
-let emode='u';
+let emode='d';
 const EW=(()=>{const N=E.length,st=$('estage'),r6=$('ring6'),cen=$('ecenter'),tones=['#2a1a10','#2b1712','#2a1d0f','#26190f','#2b1b14','#241812'];let cur=0,rot=0;
  r6.innerHTML=E.map((x,k)=>{const a=(k/N)*Math.PI*2-Math.PI/2;return `<div class="it6" data-k="${k}" style="left:${50+45*Math.cos(a)}%;top:${50+45*Math.sin(a)}%"><img src="${x.i}" alt="Empanada ${x.n}"></div>`}).join('');
  const FO={"em_carne": "62% 68%", "em_caprese": "52% 60%", "em_fugazzeta": "55% 45%", "em_jyq": "62% 52%", "em_pollo": "62% 4%", "em_osobuco": "74% 86%"};cen.innerHTML=E.map(x=>`<img src="${x.i}" alt="" style="transform-origin:${FO[x.i.split('/').pop().split('.')[0]]||'50% 50%'}">`).join('');$('ebg').innerHTML=E.map(x=>`<img src="${x.i}" alt="">`).join('');const ebs=[...$('ebg').children];
@@ -580,14 +580,14 @@ const M=[
   {id:'bb4',n:'Agua Bonaqua 500 ml',d:'Sin gas.',p:2500},{id:'bb5',n:'Soda Bonaqua 500 ml',d:'Con gas.',p:2500}]}];
 M.forEach(c=>c.it.forEach(x=>ALL[x.id]=x));
 const mode={};
-function card(x){const em=x.doc!=null,m=mode[x.id]||'u',price=em&&m=='d'?x.doc:x.p;
+function card(x){const em=x.doc!=null,m=mode[x.id]||'d',price=em&&m=='d'?x.doc:x.p;
  return `<article class="item" data-id="${x.id}">${x.i?`<div class="im"><img src="${x.i}" alt="${x.n}" loading="lazy"></div>`:(String(x.id).startsWith('bb')?'':`<div class="im">${PH}</div>`)}<div class="bd"><h4>${x.n}</h4><p class="ds">${x.d}</p>
- ${em?`<div class="seg"><button data-m="u" class="${m=='u'?'on':''}">Unidad</button><button data-m="d" class="${m=='d'?'on':''}">Docena</button></div>`:''}
+ ${em?`<div class="seg"><button data-m="d" class="${m=='d'?'on':''}">Docena</button><button data-m="u" class="${m=='u'?'on':''}">Unidad</button></div>`:''}
  <div class="row"><span class="pr">${price?fmt(price):'<small>Consultá el precio</small>'}</span>${price?`<button class="plus" data-add="${x.id}">+ Agregar</button>`:''}</div></div></article>`}
 function renderMenu(){$('cats').innerHTML=M.map(c=>`<div class="cat" id="cat-${c.id}"><h3>${c.t}</h3><div class="grid">${c.it.map(card).join('')}</div></div>`).join('')}
 renderMenu();
 $('cats').addEventListener('click',e=>{const sg=e.target.closest('.seg button');if(sg){const it=sg.closest('.item');mode[it.dataset.id]=sg.dataset.m;it.outerHTML=card(ALL[it.dataset.id]);return}
- const b=e.target.closest('[data-add]');if(b){const x=ALL[b.dataset.add],d=x.doc!=null&&mode[x.id]=='d';addItem(x.id+(d?'-d':''))}});
+ const b=e.target.closest('[data-add]');if(b){const x=ALL[b.dataset.add],d=x.doc!=null&&(mode[x.id]||'d')=='d';addItem(x.id+(d?'-d':''))}});
 // pedido
 const cart={};let tt;
 function info(key){if(key.startsWith('mm')){const[,a,b]=key.split('-').map(Number);return{x:P[a],n:`Pizza mitad ${P[a].n} / mitad ${P[b].n}`,p:half(P[a])+half(P[b])}}const d=key.endsWith('-d'),x=ALL[key.replace('-d','')];return{x,n:d?x.n.replace('Empanada de','Docena de empanadas de'):x.n,p:d?x.doc:x.p}}
