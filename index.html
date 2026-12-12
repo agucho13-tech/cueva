@@ -497,9 +497,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  <div class="co">
   <div class="seg2" role="radiogroup" aria-label="Entrega"><button data-e="delivery" class="on" type="button">🛵 Delivery</button><button data-e="retiro" type="button">🏃 Retiro en el local</button></div>
   <label>Nombre<input id="fNom" autocomplete="name" placeholder="Tu nombre"></label>
-  <div id="dirBox" style="display:grid;gap:10px"><label>Dirección<input id="fDir" autocomplete="street-address" placeholder="Calle y número, barrio o manzana"></label>
+  <div id="dirBox" style="display:grid;gap:10px"><label>Dirección<input id="fDir" autocomplete="street-address" placeholder="Calle y número, barrio o manzana (obligatorio)"></label>
   <label>Referencias<input id="fRef" placeholder="Timbre, color de la casa, portón…"></label>
-  <label style="margin-bottom:-4px">Ubicación para calcular el envío</label>
+  <label style="margin-bottom:-4px">Marcá tu casa en el mapa <small style="font:600 12px Inter;color:var(--gold)">· obligatorio</small></label>
   <div class="geobtns"><button class="geo" id="bGeo" type="button">📍 Usar mi ubicación</button><button class="geo" id="bMapa" type="button">🗺️ Marcar en el mapa</button></div>
   <small id="geoMsg" style="font:500 12px Inter;color:var(--mut)"></small>
   <details id="alt" style="font:500 13px Inter;color:var(--mut)"><summary style="cursor:pointer">¿Tenés tu ubicación de Google Maps? Pegala acá</summary><label style="margin-top:8px">Ubicación<input id="fUbi" placeholder="Ej.: -33.6641, -65.4611"><small style="font:500 12px Inter;color:var(--mut)">En Google Maps mantené apretado tu casa y copiá los números que aparecen.</small></label></details>
@@ -760,7 +760,7 @@ function coUpd(){document.querySelectorAll('[data-e]').forEach(b=>b.classList.to
  const ab=abierto();$('cerrado').hidden=ab;$('cerrado').textContent=CFG.pausado?'Ahora no estamos tomando pedidos de delivery. Te esperamos de miércoles a domingo desde las 20 h 🍕':'Ahora no estamos tomando pedidos de delivery. Te esperamos de miércoles a domingo desde las 20 h 🍕';
  const conCv=CO.ks.some(k=>k.startsWith('cv')||k.startsWith('cp'));$('ageBox').hidden=!conCv;
  const ks=CO.ks,nom=$('fNom').value.trim(),dir=$('fDir').value.trim(),v=$('fVuelto').value.replace(/\D/g,'');
- let err='';if(!ks.length)err='';else if(!nom)err='Poné tu nombre.';else if(del&&!dir)err='Poné la dirección de entrega.';else if(del&&Ev.estado==='lejos')err='Revisá el pin del mapa.';else if(CO.p=='Efectivo'&&!v)err='Decinos con cuánto pagás.';else if(conCv&&!$('f18').checked)err='Confirmá que sos mayor de 18 para pedir cerveza.';
+ let err='';if(!ks.length)err='';else if(!nom)err='Poné tu nombre.';else if(del&&!dir)err='Escribí la dirección de entrega (calle y número).';else if(del&&!PIN&&MAP_OK!==false)err='Marcá tu casa en el mapa o tocá "Usar mi ubicación". Así el repartidor llega directo.';else if(del&&Ev.estado==='lejos')err='Revisá el pin del mapa.';else if(CO.p=='Efectivo'&&!v)err='Decinos con cuánto pagás.';else if(conCv&&!$('f18').checked)err='Confirmá que sos mayor de 18 para pedir cerveza.';
  $('coErr').textContent=CO.tried?err:'';$('nro').textContent=ks.length?'Pedido '+NRO:'';
  const dirL=dir+($('fRef').value.trim()?' — '+$('fRef').value.trim():'');
  const pg=CO.p=='Efectivo'?`Efectivo · paga con ${v?ar(+v):'a confirmar'}`:'Transferencia';
