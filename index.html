@@ -257,10 +257,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .cvbadges span{font:600 13px Inter;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#140f09;color:#efe4d0}
 .cvh3{font:900 26px "Playfair Display",serif;margin:30px 0 14px;display:flex;align-items:baseline;gap:12px}
 .cvh3 small{font:600 13px Inter;color:var(--mut)}
-.promos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.promos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:860px}
 .promo{position:relative;background:linear-gradient(180deg,#1d140b,#120d08);border:1px solid #4b3720;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.promo .im{aspect-ratio:16/10;overflow:hidden;position:relative}
-.promo .im img{width:100%;height:100%;object-fit:cover}
+.promo .im{aspect-ratio:4/3;overflow:hidden;position:relative}
+.promo .im img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.promo .ds{margin:0;color:var(--mut);font:500 14px/1.4 Inter}
 .promo .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#120d08)}
 .promo .save{position:absolute;top:12px;left:12px;z-index:2;background:var(--ember);color:#fff;font:800 12px Inter;letter-spacing:.04em;padding:6px 10px;border-radius:999px}
 .promo .bd{padding:4px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -376,7 +377,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 </head><body>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#top"><img src="img/logo.png" alt="Cueva Craft Beer"></a>
-<div class="links"><a href="#top">Pizzas</a><a href="#empanadas">Empanadas</a><a href="#llevar" id="navLlevar" hidden>Cerveza para llevar</a><a href="#carta">Bebidas</a><a href="#horno">El horno</a><a href="#cervezas">Cervezas</a><a href="#tragos">Tragos</a><a href="#libre">Pizza libre</a><a href="#donde">Dónde estamos</a></div>
+<div class="links"><a href="#top">Pizzas</a><a href="#empanadas">Empanadas</a><a href="#llevar" id="navLlevar" hidden>Combos</a><a href="#carta">Bebidas</a><a href="#horno">El horno</a><a href="#cervezas">Cervezas</a><a href="#tragos">Tragos</a><a href="#libre">Pizza libre</a><a href="#donde">Dónde estamos</a></div>
 <button class="cartbtn ghostbtn" id="rvOpen" type="button" style="margin-right:8px">Reservar</button><button class="cartbtn" id="cartBtn">Tu pedido<b id="badge">0</b></button>
 </div></nav>
 
@@ -409,15 +410,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  </div>
 </div></section>
 <section id="llevar" hidden><div class="wrap">
- <p class="kick">Cerveza tirada en botella</p>
- <h2>Para llevar 🍺</h2>
- <p class="lead">Llenamos tu botella de 1 litro en el momento, directo de nuestras canillas y bien fría. Te la llevamos con el pedido y la botella te queda para recargar en el bar.</p>
- <div class="cvbadges"><span>🍺 Botella de 1 L incluida</span><span>❄️ Llenada en el momento</span><span>♻️ Recargala en el bar</span><span>🔞 Solo mayores de 18</span></div>
- <h3 class="cvh3">Promos <small>pizza, empanadas y cerveza</small></h3>
- <div class="promos" id="promos"></div>
+ <p class="kick">Para llevar o delivery</p>
+ <h2>Combos con cerveza 🍺</h2>
+ <p class="lead">Pizza o empanadas con una botella de 1 litro de cerveza tirada, llenada en el momento y bien fría. La botella te queda para recargar en el bar.</p>
+ <div class="cvbadges"><span>🍺 Botella de 1 L incluida</span><span>❄️ Llenada en el momento</span><span>♻️ Recargala en el bar</span></div>
+  <div class="promos" id="promos"></div>
  <div id="cvgroups"></div>
  <div class="cvhow">
-  <div><b>1 · Elegí tu cerveza</b>Sumala al pedido junto con la comida. Llega con el delivery o la retirás en el local.</div>
+  <div><b>1 · Elegí tu combo</b>Sumalo al pedido. Llega con el delivery o lo retirás en el local.</div>
   <div><b>2 · Tomala fresca</b>Guardala en la heladera y tomala dentro de las 72 h, que es cuando mejor está.</div>
   <div><b>3 · Volvé a recargar</b>Traé tu botella al bar y te la llenamos al precio de recarga: clásicas $8.000 el litro.</div>
  </div>
@@ -654,21 +654,22 @@ const M=[
   {id:'bb4',n:'Agua Bonaqua 500 ml',d:'Sin gas.',p:2500},{id:'bb5',n:'Soda Bonaqua 500 ml',d:'Con gas.',p:2500}]}];
 M.forEach(c=>c.it.forEach(x=>ALL[x.id]=x));
 // ---- cerveza para llevar (botella PET 1 L). Precio = recarga de Fudo + CV.envase
-const CV={activo:false,envase:500,img:'img/',
+const CV={activo:true,envase:500,img:'img/',
  estilos:[
   {n:'Light Lager',t:'Clásica',r:8000,img:'b_light',c:'#f3d36a',a:4.5,d:'Rubia, liviana y muy refrescante.',hay:true},
-  {n:'German Pils',t:'Clásica',r:8000,img:null,c:'#efc23f',a:5,d:'Rubia alemana, limpia y seca, con aroma floral.',hay:true},
-  {n:'Honey',t:'Clásica',r:8000,img:'b_honey',c:'#e09a2a',a:5.5,d:'Con miel: dulce y suave, nada amarga.',hay:true},
+  {n:'German Pils',t:'Clásica',r:8000,img:null,c:'#efc23f',a:5,d:'Rubia alemana, limpia y seca, con aroma floral.',hay:false},
+  {n:'Honey',t:'Clásica',r:8000,img:'b_honey',c:'#e09a2a',a:5.5,d:'Con miel: dulce y suave, nada amarga.',hay:false},
   {n:'Amber Lager',t:'Clásica',r:8000,img:'b_amber',c:'#8e3414',a:5,d:'Roja y liviana, con notas a caramelo.',hay:true},
   {n:'Session IPA',t:'Lupulada',r:10000,img:'b_session',c:'#eeb43c',a:5,d:'Tropical, liviana y fresca, amargor suave.',hay:true},
-  {n:'APA',t:'Lupulada',r:10000,img:'b_apa',c:'#cf7a24',a:5.7,d:'Frutal y cítrica, amargor medio y final seco.',hay:true},
-  {n:'Hazy IPA',t:'Lupulada',r:11000,img:'b_hazy',c:'#f2a733',a:5,d:'Turbia, sabe a jugo de frutas tropicales.',hay:true},
+  {n:'Mosaic APA',t:'Lupulada',r:10000,img:'b_apa',c:'#cf7a24',a:5.7,d:'Frutal y cítrica, amargor medio y final seco.',hay:true},
+  {n:'Hazy IPA',t:'Lupulada',r:11000,img:'b_hazy',c:'#f2a733',a:5,d:'Turbia, sabe a jugo de frutas tropicales.',hay:false},
   {n:'American IPA',t:'Lupulada',r:11000,img:'b_aipa',c:'#de8f2c',a:7,d:'Cítrica y tropical, con amargor bien marcado.',hay:true},
   {n:'Barleywine',t:'Fuerte',r:11000,img:'b_barley',c:'#6e1f0c',a:10,d:'Fuerte y con cuerpo: caramelo y nueces.',hay:true},
   {n:'Imperial Stout',t:'Fuerte',r:12000,img:'b_stout',c:'#1b0d06',a:null,d:'Negra e intensa: café, chocolate y dulce de leche.',hay:true}
  ],
  // ahorro de cada promo sobre la suma de los productos sueltos
- promos:{pz:1500,l2:1000,em:2500}
+ promos:{pz:1500,l2:1000,em:2500},
+ combo:{pz:22000,em:23000}
 };
 const CVON=CV.activo||['#cerveza','#prueba'].includes(location.hash);
 const cvP=x=>x.r+CV.envase;
@@ -677,9 +678,9 @@ CV.estilos.forEach((x,k)=>ALL['cv'+k]={n:`${x.n} · 1 L (botella incluida)`,p:cv
 const MUZ=P.findIndex(x=>/muzzarella/i.test(x.n));
 const clas=()=>CV.estilos.map((x,k)=>({x,k})).filter(o=>o.x.t==='Clásica'&&o.x.hay);
 function cpInfo(key){const a=key.split('-'),tp=a[0];
- if(tp==='cp1'){const b=CV.estilos[+a[1]],pz=P[MUZ];return{x:{i:pz.i},n:`Promo pizza ${pz.n.toLowerCase()} + 1 L ${b.n}`,p:pz.p+cvP(b)-CV.promos.pz}}
+ if(tp==='cp1'){const b=CV.estilos[+a[2]],pz=P[+a[1]];return{x:{i:'img/combo_pizza.webp'},n:`Combo pizza ${pz.n.toLowerCase()} + 1 L ${b.n}`,p:CV.combo.pz}}
  if(tp==='cp2'){const b1=CV.estilos[+a[1]],b2=CV.estilos[+a[2]];return{x:{i:cvImg(b1)},n:`Promo 2 L: ${b1.n}${a[1]===a[2]?' x2':' + '+b2.n}`,p:cvP(b1)+cvP(b2)-CV.promos.l2}}
- if(tp==='cp3'){const e=E[+a[1]],b=CV.estilos[+a[2]];return{x:{i:e.i},n:`Promo docena de empanadas de ${e.n.toLowerCase()} + 1 L ${b.n}`,p:e.doc+cvP(b)-CV.promos.em}}}
+ if(tp==='cp3'){const e=E[+a[1]],b=CV.estilos[+a[2]];return{x:{i:'img/combo_empanadas.webp'},n:`Combo docena de empanadas de ${e.n.toLowerCase()} + 1 L ${b.n}`,p:CV.combo.em}}}
 
 const mode={};
 function card(x){const em=x.doc!=null,m=mode[x.id]||'d',price=em&&m=='d'?x.doc:x.p;
@@ -693,24 +694,24 @@ renderMenu();
 function cvOpts(list,sel){return list.map(o=>`<option value="${o.k}"${o.k==sel?' selected':''}>${o.x.n}</option>`).join('')}
 function renderCV(){if(!CVON)return;$('llevar').hidden=false;$('navLlevar').hidden=false;
  const C=clas(),c0=(C.find(o=>/amber/i.test(o.x.n))||C[0]||{k:0}).k,pz=P[MUZ];
- const empOpts=E.map((e,k)=>`<option value="${k}">${e.n}${e.doc!==16000?' (+'+ar(e.doc-16000)+')':''}</option>`).join('');
- const base1=pz.p+cvP(CV.estilos[c0]),base2=cvP(CV.estilos[c0])*2,base3=E[0].doc+cvP(CV.estilos[c0]);
+ const NAP=P.findIndex(x=>/napolitana/i.test(x.n));
+ const pzOpts=[MUZ,NAP].map(k=>`<option value="${k}">${P[k].n}</option>`).join('');
+ const empOpts=E.map((e,k)=>({e,k})).filter(o=>!/osobuco/i.test(o.e.n)).map(o=>`<option value="${o.k}">${o.e.n}</option>`).join('');
  $('promos').innerHTML=[
-  {id:'cp1',img:pz.i,t:`Pizza ${pz.n.toLowerCase()} + 1 L de cerveza clásica`,b:base1,a:CV.promos.pz,sel:`<label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`},
-  {id:'cp3',img:E[0].i,t:'Docena de empanadas + 1 L de cerveza clásica',b:base3,a:CV.promos.em,sel:`<label>Empanadas<select data-s="e">${empOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`},
-  {id:'cp2',img:cvImg(CV.estilos[c0]),t:'2 litros de cerveza clásica',b:base2,a:CV.promos.l2,sel:`<label>1° litro<select data-s="b">${cvOpts(C,c0)}</select></label><label>2° litro<select data-s="b2">${cvOpts(C,c0)}</select></label>`}
- ].map(o=>`<article class="promo" data-p="${o.id}"><div class="im"><span class="save">AHORRÁS ${ar(o.a)}</span><img src="${o.img}" alt="" loading="lazy"></div><div class="bd"><h4>${o.t}</h4><div class="pp"><b data-pp>${ar(o.b-o.a)}</b><s data-ps>${ar(o.b)}</s></div>${o.sel}<button class="btn" data-addp>Agregar promo</button></div></article>`).join('');
+  {id:'cp1',img:'img/combo_pizza.webp',t:'Pizza + 1 L de cerveza clásica',d:'Muzzarella o napolitana + botella de 1 L de Light Lager o Amber Lager.',p:CV.combo.pz,sel:`<label>Pizza<select data-s="p">${pzOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`},
+  {id:'cp3',img:'img/combo_empanadas.webp',t:'Docena de empanadas + 1 L de cerveza clásica',d:'12 empanadas del mismo gusto + botella de 1 L de Light Lager o Amber Lager.',p:CV.combo.em,sel:`<label>Empanadas<select data-s="e">${empOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`}
+ ].map(o=>`<article class="promo" data-p="${o.id}"><div class="im"><img src="${o.img}" alt="${o.t}" loading="lazy"></div><div class="bd"><h4>${o.t}</h4><p class="ds">${o.d}</p><div class="pp"><b data-pp>${ar(o.p)}</b></div>${o.sel}<button class="btn" data-addp>Agregar combo</button></div></article>`).join('');
+ return;
  const G=[['Clásica','Clásicas','livianas y fáciles de tomar'],['Lupulada','Lupuladas','con aroma a lúpulo, frutales y amargas'],['Fuerte','Fuertes','con más cuerpo y alcohol']];
  $('cvgroups').innerHTML=G.map(([t,h,sub])=>{const it=CV.estilos.map((x,k)=>({x,k})).filter(o=>o.x.t===t&&o.x.hay);if(!it.length)return'';
   return `<h3 class="cvh3">${h} <small>${sub}</small></h3><div class="cvlist">${it.map(({x,k})=>`<article class="cv"><div class="ph">${x.img?`<img src="${cvImg(x)}" alt="${x.n}" loading="lazy">`:`<i style="--c:${x.c}"></i>`}</div><div><h4>${x.n}</h4><p class="ds">${x.d}</p>${x.a?`<span class="tg">${String(x.a).replace('.',',')}% alc.</span>`:''}</div><div class="rt"><span class="pr">${ar(cvP(x))}<small>1 L · botella incluida</small></span><button class="plus" data-add="cv${k}">+ Agregar</button></div></article>`).join('')}</div>`}).join('')}
 function promoKey(card){const id=card.dataset.p,v=n=>card.querySelector(`[data-s="${n}"]`).value;
- return id==='cp1'?`cp1-${v('b')}`:id==='cp2'?`cp2-${v('b')}-${v('b2')}`:`cp3-${v('e')}-${v('b')}`}
+ return id==='cp1'?`cp1-${v('p')}-${v('b')}`:id==='cp2'?`cp2-${v('b')}-${v('b2')}`:`cp3-${v('e')}-${v('b')}`}
 function cvInit(){if(!CVON)return;renderCV();
- $('llevar').addEventListener('change',e=>{const c=e.target.closest('.promo');if(!c)return;const o=info(promoKey(c)),id=c.dataset.p,ah=id==='cp1'?CV.promos.pz:id==='cp2'?CV.promos.l2:CV.promos.em;c.querySelector('[data-pp]').textContent=ar(o.p);c.querySelector('[data-ps]').textContent=ar(o.p+ah)});
- $('llevar').addEventListener('click',e=>{const a=e.target.closest('[data-addp]');if(a){addItem(promoKey(a.closest('.promo')));return}const b=e.target.closest('[data-add]');if(b)addItem(b.dataset.add)})}
+  $('llevar').addEventListener('click',e=>{const a=e.target.closest('[data-addp]');if(a){addItem(promoKey(a.closest('.promo')));return}const b=e.target.closest('[data-add]');if(b)addItem(b.dataset.add)})}
 function cvUpsell(ks){if(!CVON||!ks.length)return'';const food=ks.some(k=>/^(pz|mm|em)/.test(k)),beer=ks.some(k=>/^(cv|cp)/.test(k));if(!food||beer)return'';
  const C=clas(),o=C.find(o=>/amber/i.test(o.x.n))||C[0];if(!o)return'';
- return `<div class="upsell"><p>🍺 ¿Le sumás cerveza tirada? 1 L de ${o.x.n} con botella incluida.</p><div class="ub"><button type="button" data-up="cv${o.k}">Sumar 1 L · ${ar(cvP(o.x))}</button><button type="button" class="g" data-upgo>Ver todas</button></div></div>`}
+ return `<div class="upsell"><p>🍺 ¿Le sumás cerveza? Mirá los combos con 1 L de cerveza clásica.</p><div class="ub"><button type="button" class="g" data-upgo>Ver combos</button></div></div>`}
 $('cats').addEventListener('click',e=>{const sg=e.target.closest('.seg button');if(sg){const it=sg.closest('.item');mode[it.dataset.id]=sg.dataset.m;it.outerHTML=card(ALL[it.dataset.id]);return}
  const b=e.target.closest('[data-add]');if(b){const x=ALL[b.dataset.add],d=x.doc!=null&&(mode[x.id]||'d')=='d';addItem(x.id+(d?'-d':''))}});
 // pedido
@@ -758,16 +759,16 @@ function coUpd(){document.querySelectorAll('[data-e]').forEach(b=>b.classList.to
  const conEnv=del&&Ev.estado==='ok';
  $('envNote').textContent=del?(conEnv?`Total con envío: ${ar(sub+Ev.precio)}`:'Total: subtotal + envío a confirmar'):'Retirás en Balcarce 1578. Te avisamos cuando esté listo.';
  const ab=abierto();$('cerrado').hidden=ab;$('cerrado').textContent=CFG.pausado?'Ahora no estamos tomando pedidos de delivery. Te esperamos de miércoles a domingo desde las 20 h 🍕':'Ahora no estamos tomando pedidos de delivery. Te esperamos de miércoles a domingo desde las 20 h 🍕';
- const conCv=CO.ks.some(k=>k.startsWith('cv')||k.startsWith('cp'));$('ageBox').hidden=!conCv;
+ const conCv=CO.ks.some(k=>k.startsWith('cv')||k.startsWith('cp'));$('ageBox').hidden=true;
  const ks=CO.ks,nom=$('fNom').value.trim(),dir=$('fDir').value.trim(),v=$('fVuelto').value.replace(/\D/g,'');
- let err='';if(!ks.length)err='';else if(!nom)err='Poné tu nombre.';else if(del&&!dir)err='Escribí la dirección de entrega (calle y número).';else if(del&&!PIN&&MAP_OK!==false)err='Marcá tu casa en el mapa o tocá "Usar mi ubicación". Así el repartidor llega directo.';else if(del&&Ev.estado==='lejos')err='Revisá el pin del mapa.';else if(CO.p=='Efectivo'&&!v)err='Decinos con cuánto pagás.';else if(conCv&&!$('f18').checked)err='Confirmá que sos mayor de 18 para pedir cerveza.';
+ let err='';if(!ks.length)err='';else if(!nom)err='Poné tu nombre.';else if(del&&!dir)err='Escribí la dirección de entrega (calle y número).';else if(del&&!PIN&&MAP_OK!==false)err='Marcá tu casa en el mapa o tocá "Usar mi ubicación". Así el repartidor llega directo.';else if(del&&Ev.estado==='lejos')err='Revisá el pin del mapa.';else if(CO.p=='Efectivo'&&!v)err='Decinos con cuánto pagás.';
  $('coErr').textContent=CO.tried?err:'';$('nro').textContent=ks.length?'Pedido '+NRO:'';
  const dirL=dir+($('fRef').value.trim()?' — '+$('fRef').value.trim():'');
  const pg=CO.p=='Efectivo'?`Efectivo · paga con ${v?ar(+v):'a confirmar'}`:'Transferencia';
  const envL=Ev.estado==='ok'?`Envío (hasta ${kmTxt(Ev.tramo)} km): ${ar(Ev.precio)}`:Ev.estado==='sinpin'?'Envío: a confirmar (sin ubicación en el mapa)':'Envío: a confirmar (más de 5 km)';
  const msg=del?[`🛵 *PEDIDO DELIVERY · ${NRO}*`,'','*Productos*',...L.map(x=>`• ${x.t} — ${ar(x.m)}`),'',`Subtotal: ${ar(sub)}`,envL,conEnv?`*TOTAL: ${ar(sub+Ev.precio)}*`:`*TOTAL: ${ar(sub)} + envío*`,'',
-   `📍 Dirección: ${dirL}`,PIN?`🗺️ Ubicación: https://maps.google.com/?q=${PIN.lat.toFixed(6)},${PIN.lng.toFixed(6)}`:'🗺️ Ubicación: sin marcar',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...(conCv?['🔞 Lleva cerveza: el cliente confirmó ser mayor de 18 (pedir DNI)']:[]),...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n')
-  :[`🏃 *PEDIDO PARA RETIRAR · ${NRO}*`,'','*Productos*',...L.map(x=>`• ${x.t} — ${ar(x.m)}`),'',`*TOTAL: ${ar(sub)}*`,'',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...(conCv?['🔞 Lleva cerveza: el cliente confirmó ser mayor de 18 (pedir DNI)']:[]),...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n');
+   `📍 Dirección: ${dirL}`,PIN?`🗺️ Ubicación: https://maps.google.com/?q=${PIN.lat.toFixed(6)},${PIN.lng.toFixed(6)}`:'🗺️ Ubicación: sin marcar',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...(conCv?['🍺 Lleva cerveza (pedir DNI al entregar)']:[]),...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n')
+  :[`🏃 *PEDIDO PARA RETIRAR · ${NRO}*`,'','*Productos*',...L.map(x=>`• ${x.t} — ${ar(x.m)}`),'',`*TOTAL: ${ar(sub)}*`,'',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...(conCv?['🍺 Lleva cerveza (pedir DNI al entregar)']:[]),...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n');
  const ok=ks.length&&!err&&ab,s=$('send');s.href=ok?'https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(msg):'#';s.setAttribute('aria-disabled',ok?'false':'true')}
 // mapa
 let map=null,mk=null,mapTry=false;
