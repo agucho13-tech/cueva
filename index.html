@@ -373,11 +373,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .geo{height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px Inter;padding:0 12px;cursor:pointer}
 .cerr{background:#3a1f14;color:#ffd9c7;border-radius:12px;padding:10px 12px;font:600 14px Inter;margin-bottom:10px}
 .nro{font:600 12px Inter;color:var(--mut)}
+/* franja delivery */
+.dstrip{background:linear-gradient(120deg,#f2b24a,#e8933a);color:#1a1208;padding:12px 0}
+.dstrip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.dstrip p{margin:0;font:600 14px/1.4 Inter}.dstrip p b{font-weight:800}
+.dstrip .st{display:inline-flex;align-items:center;gap:6px;font:800 13px Inter;background:#090705;color:#faf5eb;border-radius:14px;padding:4px 10px;margin-right:8px}
+.dstrip .st i{width:8px;height:8px;border-radius:50%;background:#e2502f}.dstrip .st.on i{background:#4ade80;box-shadow:0 0 0 3px #4ade8040}
+.dstrip button{height:40px;padding:0 18px;border-radius:20px;border:0;background:#090705;color:#fff;font:700 14px Inter;cursor:pointer;white-space:nowrap}
+@media(max-width:600px){.dstrip p{font-size:13px}.dstrip button{width:100%}}
+/* todas las pizzas */
+#todas{padding:clamp(40px,6vw,70px) 0;scroll-margin-top:70px}
+#todas h2{margin:0 0 6px}.allbtn{margin-left:14px}
+@media(max-width:860px){.mmlink.allbtn{margin:10px auto 0}}
+/* alias */
+.alias{border-radius:12px;padding:10px 12px;background:#1b140e;border:1px dashed var(--gold);font:500 13px/1.4 Inter;color:var(--mut);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.alias b{color:var(--ink);font:800 15px Inter;letter-spacing:.5px}
+.alias button{flex-shrink:0;height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 12px Inter;cursor:pointer;white-space:nowrap}
+.minwarn{font:600 13px Inter;color:#ffd9c7}
 </style>
 </head><body>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#top"><img src="img/logo.png" alt="Cueva Craft Beer"></a>
-<div class="links"><a href="#top">Pizzas</a><a href="#empanadas">Empanadas</a><a href="#llevar" id="navLlevar" hidden>Combos</a><a href="#carta">Bebidas</a><a href="#horno">El horno</a><a href="#cervezas">Cervezas</a><a href="#tragos">Tragos</a><a href="#libre">Pizza libre</a><a href="#donde">Dónde estamos</a></div>
+<div class="links"><a href="#top">Pizzas</a><a href="#llevar" id="navLlevar" hidden>Combos</a><a href="#empanadas">Empanadas</a><a href="#carta">Bebidas</a><a href="#cervezas">Cervezas</a><a href="#tragos">Tragos</a><a href="#libre">Pizza libre</a><a href="#horno">El horno</a><a href="#donde">Dónde estamos</a></div>
 <button class="cartbtn ghostbtn" id="rvOpen" type="button" style="margin-right:8px">Reservar</button><button class="cartbtn" id="cartBtn">Tu pedido<b id="badge">0</b></button>
 </div></nav>
 
@@ -388,7 +405,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
   <h1 id="name" aria-live="polite"></h1>
   <p class="desc" id="desc"></p>
   <div class="buy"><span class="price" id="price"></span><button class="btn" id="add">Agregar al pedido</button></div>
-  <button class="mmlink" id="mmOpen">½ + ½ Armar pizza mitad y mitad</button>
+  <button class="mmlink" id="mmOpen">½ + ½ Armar pizza mitad y mitad</button><button class="mmlink allbtn" id="allOpen" type="button" aria-controls="todas" aria-expanded="false">🍕 Ver todas las pizzas</button>
   <div class="ctrl"><button class="arrow" id="prev" aria-label="Pizza anterior">←</button><div class="dots" id="dots"></div><button class="arrow" id="next" aria-label="Pizza siguiente">→</button></div>
  </div>
  <div class="stage" id="stage"><div class="glow" id="glow"></div>
@@ -396,19 +413,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 <div class="ring" id="ring"></div></div>
 </div><div class="scroll-hint">Bajá para ver más</div></header>
 
+<div class="dstrip" id="dstrip"><div class="wrap">
+ <p><span class="st" id="dsSt"><i></i><span id="dsStT">Delivery</span></span><span id="dsTx">Miércoles a domingo desde las 20 h · envío desde <b>$2.500</b> · pedido mínimo <b>$13.000</b></span></p>
+ <button type="button" id="dsBtn">🛵 Pedir delivery</button>
+</div></div>
+<section id="todas" hidden><div class="wrap">
+ <p class="kick">Horno de barro · masa de 24–48 h</p><h2>Todas las pizzas</h2><p class="lead">Ordenadas por precio. Tocá "+ Agregar" y se suma a tu pedido.</p>
+ <div class="grid" id="allGrid"></div>
+</div></section>
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
 
-<section id="empanadas" class="emp bg4"><div class="ebg" id="ebg" aria-hidden="true"></div><div class="wrap">
- <div class="plat" id="estage"><div class="eword" id="eword" aria-hidden="true"></div><div class="tabla" id="tabla"><div class="ring6" id="ring6"></div><div class="center" id="ecenter"></div></div></div>
- <div class="txt">
-  <p class="kick">Empanadas al horno de barro</p>
-  <h2 class="ename" id="ename" aria-live="polite"></h2>
-  <p class="desc" id="edesc"></p>
-  <div class="seg big2" id="eseg"><button data-m="d" class="on">Docena</button><button data-m="u">Unidad</button></div>
-  <div class="buy"><span class="price" id="eprice"></span><button class="btn" id="eadd">Agregar al pedido</button></div>
-  <div class="ctrl"><button class="arrow" id="eprev" aria-label="Empanada anterior">←</button><div class="dots" id="edots"></div><button class="arrow" id="enext" aria-label="Empanada siguiente">→</button></div>
- </div>
-</div></section>
 <section id="llevar" hidden><div class="wrap">
  <p class="kick">Para llevar o delivery</p>
  <h2>Combos y cerveza 🍺</h2>
@@ -423,19 +437,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  </div>
  <p class="cvlegal">Beber con moderación. Prohibida su venta a menores de 18 años.</p>
 </div></section>
+<section id="empanadas" class="emp bg4"><div class="ebg" id="ebg" aria-hidden="true"></div><div class="wrap">
+ <div class="plat" id="estage"><div class="eword" id="eword" aria-hidden="true"></div><div class="tabla" id="tabla"><div class="ring6" id="ring6"></div><div class="center" id="ecenter"></div></div></div>
+ <div class="txt">
+  <p class="kick">Empanadas al horno de barro</p>
+  <h2 class="ename" id="ename" aria-live="polite"></h2>
+  <p class="desc" id="edesc"></p>
+  <div class="seg big2" id="eseg"><button data-m="d" class="on">Docena</button><button data-m="u">Unidad</button></div>
+  <div class="buy"><span class="price" id="eprice"></span><button class="btn" id="eadd">Agregar al pedido</button></div>
+  <div class="ctrl"><button class="arrow" id="eprev" aria-label="Empanada anterior">←</button><div class="dots" id="edots"></div><button class="arrow" id="enext" aria-label="Empanada siguiente">→</button></div>
+ </div>
+</div></section>
 <section id="carta"><div class="wrap">
  <h2 class="rv">Bebidas</h2><p class="lead rv">Para sumar al pedido.</p>
  <div id="cats"></div>
  <p class="note" style="margin-top:26px"><a href="https://menu.fu.do/cuevacraftbeer/qr-menu" target="_blank" rel="noopener">Tragos, cervezas y precios actualizados en la carta QR →</a></p>
 </div></section>
-<section id="horno" style="padding-top:0"><div class="wrap horno">
- <div class="ph rv"><img src="img/jarra.webp" alt="Pizza napolitana y jarra de cerveza en Cueva" loading="lazy"></div>
- <div class="rv"><h2>Del horno de barro a tu mesa</h2><p class="lead">Harina de fuerza, masa que madura con tiempo y un horno a leña que la cocina en un minuto y medio. Por eso el borde sale inflado y con puntitos quemados.</p>
-  <div class="facts"><div class="fact"><b>24–48 h</b><p>de maduración de la masa: más liviana y fácil de digerir.</p></div>
-  <div class="fact"><b>A mano</b><p>cada bollo se estira a mano, sin palo, para que el aire quede en el borde.</p></div>
-  <div class="fact"><b>60–90 s</b><p>en el horno de barro a leña. Sale y va directo a la mesa.</p></div></div></div>
-</div></section>
-
 <section id="cervezas" class="tap" aria-label="Nuestras canillas">
  <div class="tapst">
   <div class="tapbg" id="tapbg"></div>
@@ -473,6 +490,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  <div class="orbit rv"><div class="c" id="orbit"></div><div class="mid">9 variedades</div></div>
 </div></section>
 
+<section id="horno"><div class="wrap horno">
+ <div class="ph rv"><img src="img/jarra.webp" alt="Pizza napolitana y jarra de cerveza en Cueva" loading="lazy"></div>
+ <div class="rv"><h2>Del horno de barro a tu mesa</h2><p class="lead">Harina de fuerza, masa que madura con tiempo y un horno a leña que la cocina en un minuto y medio. Por eso el borde sale inflado y con puntitos quemados.</p>
+  <div class="facts"><div class="fact"><b>24–48 h</b><p>de maduración de la masa: más liviana y fácil de digerir.</p></div>
+  <div class="fact"><b>A mano</b><p>cada bollo se estira a mano, sin palo, para que el aire quede en el borde.</p></div>
+  <div class="fact"><b>60–90 s</b><p>en el horno de barro a leña. Sale y va directo a la mesa.</p></div></div></div>
+</div></section>
+
 <section id="delivery" class="deli"><div class="wrap">
  <div><h2>Delivery</h2><p class="lead">Armá tu pedido, marcá tu casa en el mapa y te mostramos el total con el envío. Te llega listo a nuestro WhatsApp.</p></div>
  <div class="buy"><button class="btn" id="openCart2">Armar mi pedido</button><a class="btn" href="https://wa.me/5492657715321?text=%C2%A1Hola%21%20Quiero%20hacer%20un%20pedido%20para%20delivery%20%F0%9F%9B%B5" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
@@ -481,13 +506,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 <section id="donde"><div class="wrap">
  <h2 class="rv">Dónde estamos</h2>
  <div class="info rv">
-  <div><h3>Dirección</h3><p>Balcarce 1578, Villa Mercedes, San Luis</p><p><a href="https://www.google.com/maps/search/?api=1&query=Cueva%20Craft%20Beer%20Balcarce%201578%20Villa%20Mercedes" target="_blank" rel="noopener">Abrir en Google Maps →</a></p></div>
+  <div><h3>Dirección</h3><p>Balcarce 1578, Villa Mercedes, San Luis</p><p><a href="https://g.page/r/Ca1c9yyf7Dr5EAE" target="_blank" rel="noopener">Ver en Google Maps →</a></p><p><a href="https://www.google.com/maps/dir/?api=1&destination=-33.6641927,-65.4611108" target="_blank" rel="noopener">Cómo llegar →</a></p></div>
   <div><h3>Horario</h3><p>Miércoles a domingo desde las 20 h</p></div>
   <div><h3>WhatsApp</h3><p>2657 715321</p><p><a href="https://wa.me/5492657715321" target="_blank" rel="noopener">Escribinos →</a></p></div>
   <div><h3>Instagram</h3><p><a href="https://www.instagram.com/cuevacraftbeer/" target="_blank" rel="noopener">@cuevacraftbeer</a></p></div>
  </div>
 </div></section>
-<footer><div class="wrap"><img src="img/logo.png" alt=""><span>Cueva Craft Beer · Balcarce 1578 · Villa Mercedes, San Luis</span></div></footer>
+<footer><div class="wrap"><img src="img/logo.png" alt=""><span>Cueva Craft Beer · <a href="https://g.page/r/Ca1c9yyf7Dr5EAE" target="_blank" rel="noopener" style="color:inherit">Balcarce 1578</a> · Villa Mercedes, San Luis</span></div></footer>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" aria-label="Tu pedido"><div class="dh"><h2>Tu pedido</h2><button class="arrow" id="close" aria-label="Cerrar">✕</button></div>
@@ -505,6 +530,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
   <details id="alt" style="font:500 13px Inter;color:var(--mut)"><summary style="cursor:pointer">¿Tenés tu ubicación de Google Maps? Pegala acá</summary><label style="margin-top:8px">Ubicación<input id="fUbi" placeholder="Ej.: -33.6641, -65.4611"><small style="font:500 12px Inter;color:var(--mut)">En Google Maps mantené apretado tu casa y copiá los números que aparecen.</small></label></details>
   <div class="envbox" id="envBox"></div></div>
   <div class="seg2" role="radiogroup" aria-label="Pago"><button data-p="Transferencia" class="on" type="button">📲 Transferencia</button><button data-p="Efectivo" type="button">💵 Efectivo</button></div>
+  <div class="alias" id="aliasBox"><span>Cuando te confirmemos el total, transferí al alias <b id="aliasTx">CUEVACB.NX</b><br>a nombre de Martín Leandro Rodríguez</span><button type="button" id="aliasCp">Copiar</button></div>
   <label id="vueltoBox">¿Con cuánto pagás? (para el vuelto)<input id="fVuelto" inputmode="numeric" placeholder="Ej.: 20000"></label>
   <label class="age" id="ageBox" hidden><input type="checkbox" id="f18"><span></span></label>
   <label>Aclaraciones<input id="fNota" placeholder="Ej.: sin aceitunas, tocar timbre"></label>
@@ -549,9 +575,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 <script>
 {
 /* ===== DELIVERY: configuración (precios = carta de Fudo; actualizar el mismo día que cambien) ===== */
-const CFG={reservasURL:'',actualizado:'09/12/2026',pausado:false,whatsapp:'5492657715321',
+const CFG={reservasURL:'',actualizado:'16/12/2026',pausado:false,whatsapp:'5492657715321',
  bar:{lat:-33.6641927,lng:-65.4611108},tarifas:[[1.5,2500],[2.5,3000],[3.5,3500],[5,4000]],
- dias:[3,4,5,6,0],apertura:20*60,corte:30};  // miércoles a domingo desde 20 h · corte interno 00:30 (no se muestra)
+ dias:[3,4,5,6,0],apertura:20*60,corte:30,
+ minimo:13000,  // pedido mínimo de delivery (sin envío). 0 = sin mínimo
+ alias:'CUEVACB.NX',titular:'Martín Leandro Rodríguez',
+ maps:'https://g.page/r/Ca1c9yyf7Dr5EAE'};  // miércoles a domingo desde 20 h · corte interno 00:30 (no se muestra)
 const P=[
 ['Especial','Muzzarella, jamón cocido, morrón, aceitunas y orégano.',16000,'01_especial'],
 ['Fugazzeta','Muzzarella, cebolla caramelizada y orégano.',15000,'02_fugazzeta'],
@@ -562,7 +591,7 @@ const P=[
 ['Huevo','Muzzarella, huevo, orégano y aceitunas.',13500,'07_huevo'],
 ['4 quesos','Muzzarella, roquefort, sardo y queso tybo.',17000,'08_4quesos'],
 ['Cueva','Muzzarella, mortadela, pistachos y salsa verde. La de la casa.',18000,'09_pizza_cueva'],
-['Muzzarella','Muzzarella y lluvia de orégano.',13000,'10_muzzarella']].map(a=>({n:a[0],d:a[1],p:a[2],i:'img/'+a[3]+'.webp'}));
+['Muzzarella','Muzzarella y lluvia de orégano.',14000,'10_muzzarella']].map(a=>({n:a[0],d:a[1],p:a[2],i:'img/'+a[3]+'.webp'}));
 const $=id=>document.getElementById(id),fmt=n=>'$'+n.toLocaleString('es-AR'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const E=[['Carne','Picadillo de carne, aceitunas y huevo.',1600,16000,'em_carne'],['Caprese','Muzzarella, tomate en cubos y albahaca.',1600,16000,'em_caprese'],
  ['Fugazzeta','Cebolla caramelizada, muzzarella y orégano.',1600,16000,'em_fugazzeta'],['Jamón y queso','Jamón cocido y queso.',1600,16000,'em_jyq'],['Pollo al verdeo','Pollo, cebolla, cebolla de verdeo y morrón.',1600,16000,'em_pollo'],['Osobuco','Osobuco braseado y cortado a cuchillo.',2300,23000,'em_osobuco']]
@@ -751,19 +780,19 @@ function lineas(){const L=[],emp={},BB=[];
   if(d)L.push({t:`${d*12} × ${nm} (${d>1?d+' docenas':'docena'})`,m:d*x.doc});if(r)L.push({t:`${r} × ${nm}`,m:r*x.p})}
  return L.concat(BB)}
 function coUpd(){document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e==CO.e));document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p==CO.p));
- const del=CO.e=='delivery';$('dirBox').style.display=del?'grid':'none';$('vueltoBox').style.display=CO.p=='Efectivo'?'':'none';
+ const del=CO.e=='delivery';$('dirBox').style.display=del?'grid':'none';$('vueltoBox').style.display=CO.p=='Efectivo'?'':'none';$('aliasBox').style.display=CO.p=='Transferencia'?'':'none';
  const L=lineas(),sub=L.reduce((a,x)=>a+x.m,0),Ev=envio(PIN);CO.tot=sub;$('total').textContent=ar(sub);
  const envTxt={sinpin:MAP_OK===false?'Envío: a confirmar por WhatsApp.':'Envío: a confirmar. Marcá tu ubicación y te lo calculamos al toque.',lejos:`El pin quedó a ${kmTxt(Ev.km)} km del bar. Revisá que esté en tu casa.`,confirmar:'Envío: a confirmar (más de 5 km). Te lo pasamos por WhatsApp.',ok:`Envío (hasta ${kmTxt(Ev.tramo)} km): ${ar(Ev.precio)}`}[Ev.estado];
  $('envBox').textContent=envTxt;$('mapEnv').textContent=PIN?envTxt:'';$('bMapa').textContent=PIN?'🗺️ Ver / mover pin':'🗺️ Marcar en el mapa';
  const conEnv=del&&Ev.estado==='ok';
- $('envNote').textContent=del?(conEnv?`Total con envío: ${ar(sub+Ev.precio)}`:'Total: subtotal + envío a confirmar'):'Retirás en Balcarce 1578. Te avisamos cuando esté listo.';
+ if(del)$('envNote').textContent=conEnv?`Total con envío: ${ar(sub+Ev.precio)}`:'Total: subtotal + envío a confirmar';else $('envNote').innerHTML=`Retirás en <a href="${CFG.maps}" target="_blank" rel="noopener" style="color:var(--gold)">Balcarce 1578</a>. Te avisamos cuando esté listo.`;
  const ab=abierto();$('cerrado').hidden=ab;$('cerrado').textContent=CFG.pausado?'Ahora no estamos tomando pedidos de delivery. Te esperamos de miércoles a domingo desde las 20 h 🍕':'Ahora no estamos tomando pedidos de delivery. Te esperamos de miércoles a domingo desde las 20 h 🍕';
  const conCv=CO.ks.some(k=>k.startsWith('cv')||k.startsWith('cp'));$('ageBox').hidden=true;
  const ks=CO.ks,nom=$('fNom').value.trim(),dir=$('fDir').value.trim(),v=$('fVuelto').value.replace(/\D/g,'');
- let err='';if(!ks.length)err='';else if(!nom)err='Poné tu nombre.';else if(del&&!dir)err='Escribí la dirección de entrega (calle y número).';else if(del&&!PIN&&MAP_OK!==false)err='Marcá tu casa en el mapa o tocá "Usar mi ubicación". Así el repartidor llega directo.';else if(del&&Ev.estado==='lejos')err='Revisá el pin del mapa.';else if(CO.p=='Efectivo'&&!v)err='Decinos con cuánto pagás.';
- $('coErr').textContent=CO.tried?err:'';$('nro').textContent=ks.length?'Pedido '+NRO:'';
+ let err='';if(!ks.length)err='';else if(!nom)err='Poné tu nombre.';else if(del&&CFG.minimo&&sub<CFG.minimo)err=`El pedido mínimo para delivery es ${ar(CFG.minimo)} (sin contar el envío). Te faltan ${ar(CFG.minimo-sub)}.`;else if(del&&!dir)err='Escribí la dirección de entrega (calle y número).';else if(del&&!PIN&&MAP_OK!==false)err='Marcá tu casa en el mapa o tocá "Usar mi ubicación". Así el repartidor llega directo.';else if(del&&Ev.estado==='lejos')err='Revisá el pin del mapa.';else if(CO.p=='Efectivo'&&!v)err='Decinos con cuánto pagás.';
+ $('coErr').textContent=CO.tried||(del&&ks.length&&CFG.minimo&&sub<CFG.minimo)?err:'';$('nro').textContent=ks.length?'Pedido '+NRO:'';
  const dirL=dir+($('fRef').value.trim()?' — '+$('fRef').value.trim():'');
- const pg=CO.p=='Efectivo'?`Efectivo · paga con ${v?ar(+v):'a confirmar'}`:'Transferencia';
+ const pg=CO.p=='Efectivo'?`Efectivo · paga con ${v?ar(+v):'a confirmar'}`:`Transferencia al alias ${CFG.alias} (mando el comprobante cuando me confirmen el total)`;
  const envL=Ev.estado==='ok'?`Envío (hasta ${kmTxt(Ev.tramo)} km): ${ar(Ev.precio)}`:Ev.estado==='sinpin'?'Envío: a confirmar (sin ubicación en el mapa)':'Envío: a confirmar (más de 5 km)';
  const msg=del?[`🛵 *PEDIDO DELIVERY · ${NRO}*`,'','*Productos*',...L.map(x=>`• ${x.t} — ${ar(x.m)}`),'',`Subtotal: ${ar(sub)}`,envL,conEnv?`*TOTAL: ${ar(sub+Ev.precio)}*`:`*TOTAL: ${ar(sub)} + envío*`,'',
    `📍 Dirección: ${dirL}`,PIN?`🗺️ Ubicación: https://maps.google.com/?q=${PIN.lat.toFixed(6)},${PIN.lng.toFixed(6)}`:'🗺️ Ubicación: sin marcar',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n')
@@ -842,6 +871,22 @@ $('mmOpen').onclick=()=>{lastUser=Date.now();$('mmS1').value=HW.cur;$('mmS2').va
 const mmClose=()=>$('mm').classList.remove('on');$('mmClose').onclick=mmClose;$('mm').onclick=e=>{if(e.target.id==='mm')mmClose()};
 $('mmAdd').onclick=()=>{const a=+$('mmS1').value,b=+$('mmS2').value;if(a===b)return;const k='mm-'+Math.min(a,b)+'-'+Math.max(a,b);cart[k]=(cart[k]||0)+1;renderCart();mmClose();toast('Pizza mitad y mitad agregada')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')mmClose()});
+
+// ---- todas las pizzas (grilla, de menor a mayor precio)
+$('allGrid').innerHTML=P.map((x,k)=>({x,k})).sort((a,b)=>a.x.p-b.x.p).map(({x,k})=>`<article class="item"><div class="im"><img src="${x.i}" alt="Pizza ${x.n}" loading="lazy"></div><div class="bd"><h4>${x.n}</h4><p class="ds">${x.d}</p><div class="row"><span class="pr">${fmt(x.p)}</span><button class="plus" data-pz="${k}">+ Agregar</button></div></div></article>`).join('');
+$('allGrid').onclick=e=>{const b=e.target.closest('[data-pz]');if(b)addItem('pz'+b.dataset.pz)};
+$('allOpen').onclick=()=>{lastUser=Date.now();const t=$('todas');t.hidden=false;$('allOpen').setAttribute('aria-expanded','true');t.scrollIntoView({behavior:reduce?'auto':'smooth'})};
+if(location.hash==='#todas'){$('todas').hidden=false}
+
+// ---- franja de delivery
+function dsUpd(){const ab=abierto()&&!CFG.pausado;$('dsSt').classList.toggle('on',ab);$('dsStT').textContent=ab?'Abierto ahora':'Delivery';
+ $('dsTx').innerHTML=(ab?'Estamos tomando pedidos':'Miércoles a domingo desde las 20 h')+` · envío desde <b>${ar(CFG.tarifas[0][1])}</b>`+(CFG.minimo?` · pedido mínimo <b>${ar(CFG.minimo)}</b>`:'')}
+dsUpd();setInterval(dsUpd,60000);$('dsBtn').onclick=openCart;
+
+// ---- copiar alias
+$('aliasTx').textContent=CFG.alias;
+$('aliasCp').onclick=()=>{const ok=()=>{$('aliasCp').textContent='¡Copiado!';setTimeout(()=>$('aliasCp').textContent='Copiar',1800)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(CFG.alias).then(ok,()=>toast('Alias: '+CFG.alias));else toast('Alias: '+CFG.alias)};
 renderCart();
 }
 
