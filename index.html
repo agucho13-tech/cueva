@@ -862,11 +862,15 @@ async function nomiS(calle,num){const u='https://nominatim.openstreetmap.org/sea
 async function photon(q){const r=await fetch('https://photon.komoot.io/api/?limit=1&lang=default&bbox=-65.56,-33.75,-65.36,-33.58&q='+encodeURIComponent(q));if(!r.ok)throw 0;const f=(await r.json()).features||[];
  return f[0]?{lat:f[0].geometry.coordinates[1],lon:f[0].geometry.coordinates[0],address:{house_number:f[0].properties.housenumber,road:f[0].properties.street||f[0].properties.name}}:null}
 const sinAc=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function rxCalle(n){n=sinAc(n).replace(/^(av(enida)?\.?|calle|pje\.?|pasaje|bv\.?|boulevard)\s+/i,'').replace(/[^\w\s]/g,'').trim();
+function rxCalle_(n){n=sinAc(n).replace(/^(av(enida)?\.?|calle|pje\.?|pasaje|bv\.?|boulevard)\s+/i,'').replace(/[^\w\s]/g,'').trim();
  return n.replace(/[aeiou]/gi,c=>({a:'[aá]',e:'[eé]',i:'[ií]',o:'[oó]',u:'[uú]'})[c.toLowerCase()]).replace(/\s+/g,'.*')}
-async function esquina(a,b){const bb='(-33.75,-65.56,-33.58,-65.36)';
- const q=`[out:json][timeout:12];way["highway"]["name"~"${rxCalle(a)}",i]${bb}->.a;way["highway"]["name"~"${rxCalle(b)}",i]${bb}->.b;node(w.a)(w.b);out 1;`;
- const r=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q));if(!r.ok)throw 0;const j=await r.json();const n=(j.elements||[])[0];return n?{lat:n.lat,lon:n.lon}:null}
+async function tramos(n){n=n.replace(/^(av(enida)?\.?|calle|pje\.?|pasaje|bv\.?)\s+/i,'').trim();
+ const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=40&dedupe=0&polygon_geojson=1&countrycodes=ar&bounded=1&viewbox='+VB+'&city=Villa%20Mercedes&state=San%20Luis&street='+encodeURIComponent(n);
+ const r=await fetch(u,{headers:{'Accept':'application/json'}});if(!r.ok)throw 0;
+ return (await r.json()).filter(x=>x.geojson&&/Line/.test(x.geojson.type)).flatMap(x=>x.geojson.type==='LineString'?x.geojson.coordinates:x.geojson.coordinates.flat())}
+async function esquina(a,b){const A=await tramos(a);if(!A.length)return null;const B=await tramos(b);if(!B.length)return null;
+ let best=[1e9];for(const p of A)for(const q of B){const d=Math.hypot((p[0]-q[0])*93000,(p[1]-q[1])*111000);if(d<best[0])best=[d,p,q]}
+ return best[0]<40?{lat:(best[1][1]+best[2][1])/2,lon:(best[1][0]+best[2][0])/2}:null}
 async function geoBuscar(){const raw=$('fDir').value.trim();if(raw.length<4||raw===GEO.q)return;if(GEO.busy){GEO.again=true;return}
  if(PIN&&PIN.src==='gps')return; // la ubicación del GPS es más precisa que la dirección escrita
  GEO.q=raw;GEO.busy=true;GEO.again=false;const m=$('geoMsg');m.textContent='Buscando tu dirección en el mapa…';
