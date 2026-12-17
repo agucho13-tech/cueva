@@ -837,7 +837,7 @@ const TILES=['https://tile.openstreetmap.org/{z}/{x}/{y}.png','https://a.basemap
 (()=>{if(typeof L==='undefined')return sinMapa();let i=0;const t=setTimeout(()=>{if(MAP_OK===null)sinMapa()},8000);
  const probe=()=>{const im=new Image();im.onload=()=>{clearTimeout(t);TILE=TILES[i];MAP_OK=true};im.onerror=()=>{if(++i<TILES.length)probe();else{clearTimeout(t);sinMapa()}};im.src=TILES[i].replace('{z}','14').replace('{x}','5402').replace('{y}','9934')};probe()})();
 function initMap(){if(map){map.invalidateSize();return}if(mapTry)return;mapTry=true;
- try{map=L.map('mapa',{scrollWheelZoom:'center',touchZoom:'center',doubleClickZoom:'center',zoomControl:true}).setView(PIN?[PIN.lat,PIN.lng]:[CFG.bar.lat,CFG.bar.lng],PIN?16:15);let fl=0,okT=0;
+ try{map=L.map('mapa',{scrollWheelZoom:'center',touchZoom:'center',doubleClickZoom:'center',zoomControl:true,inertia:false}).setView(PIN?[PIN.lat,PIN.lng]:[CFG.bar.lat,CFG.bar.lng],PIN?16:15);let fl=0,okT=0;
   L.tileLayer(TILE,{maxZoom:19,attribution:'© OpenStreetMap'+(TILE.includes('carto')?' · © CARTO':'')}).on('tileerror',()=>{if(++fl>3&&!okT)showAlt()}).on('tileload',()=>okT++).addTo(map);
   L.marker([CFG.bar.lat,CFG.bar.lng],{interactive:false,icon:L.divIcon({className:'',html:'<div class="barpin" title="Cueva"></div>',iconSize:[20,20]})}).addTo(map);
   const box=document.querySelector('.mapbox');
