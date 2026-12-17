@@ -413,6 +413,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .mapbox #mapa{position:absolute;inset:0;z-index:0}
 .cpin{position:absolute;left:50%;top:50%;width:30px;height:42px;transform:translate(-50%,-100%);z-index:500;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 42'%3E%3Cpath d='M15 1C7.3 1 1 7.2 1 14.9 1 25.3 15 41 15 41s14-15.7 14-26.1C29 7.2 22.7 1 15 1z' fill='%23e2502f' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='15' cy='15' r='5.5' fill='%23fff'/%3E%3C/svg%3E");filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 .mapbox.mv .cpin{transform:translate(-50%,-115%)}
+/* revisión 17/12: navegación y listas en celu */
+.catbar{display:none}
+.elist{display:none}
+.cvhowd summary{cursor:pointer;margin-top:26px;font:700 15px Inter;color:var(--gold);list-style:none}.cvhowd summary::-webkit-details-marker{display:none}.cvhowd summary:after{content:" ▾"}.cvhowd[open] summary:after{content:" ▴"}.cvhowd .cvhow{margin-top:14px}
+.toast{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(90vw,420px)}
+#todas .lead .lnk{font-size:inherit;margin-left:6px}
+.erow{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.erow img{width:62px;height:62px;border-radius:50%;object-fit:cover}
+.erow h4{margin:0;font:700 16px Inter}.erow p{margin:2px 0 8px;color:var(--mut);font-size:13px;line-height:1.35}
+.erow .eb{display:flex;gap:8px;flex-wrap:wrap}
+.erow .eb button{all:unset;cursor:pointer;border:1px solid var(--gold);color:var(--gold);border-radius:12px;padding:8px 12px;font:700 13px Inter}
+.erow .eb button.d{background:var(--gold);color:#1a1208}
+@media(max-width:860px){
+ .catbar{display:flex;gap:8px;position:fixed;left:0;right:0;top:var(--navh,68px);z-index:19;overflow-x:auto;scrollbar-width:none;padding:8px 14px;background:rgba(12,9,6,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateY(-120%);opacity:0;transition:transform .3s,opacity .3s}
+ .catbar::-webkit-scrollbar{display:none}
+ .catbar.on{transform:none;opacity:1}
+ .catbar a{flex:none;color:var(--ink);text-decoration:none;font:600 14px Inter;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#1a130c}
+ .catbar a.act{background:var(--gold);color:#1a1208;border-color:var(--gold)}
+ section,#todas,#cvgroups,#carta{scroll-margin-top:122px}
+ #empanadas .plat,#empanadas .txt{display:none}
+ #empanadas .elist{display:block;position:relative;z-index:2}
+ #empanadas .ebg{display:none}
+ #empanadas{background:var(--bg)!important}
+ #empanadas:before,#empanadas:after{display:none!important}
+ #empanadas{min-height:0!important;padding-top:48px;padding-bottom:40px}
+ .allbtn{display:none}
+ .promo .im{aspect-ratio:16/9}
+ .promo .bd{gap:8px}
+ .cv{padding:8px 12px 8px 8px}
+ .cv .ds{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+ .cvbadges{display:none}
+}
 </style>
 </head><body>
 <nav id="nav"><div class="wrap">
@@ -420,6 +452,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 <div class="links"><a href="#top">Pizzas</a><a href="#llevar" id="navLlevar" hidden>Combos</a><a href="#empanadas">Empanadas</a><a href="#carta">Bebidas</a><a href="#cervezas">Cervezas</a><a href="#tragos">Tragos</a><a href="#libre">Pizza libre</a><a href="#horno">El horno</a><a href="#donde">Dónde estamos</a></div>
 <button class="cartbtn ghostbtn" id="rvOpen" type="button" style="margin-right:8px">Reservar</button><button class="cartbtn" id="cartBtn">Tu pedido<b id="badge">0</b></button>
 </div></nav>
+<div class="catbar" id="catbar" aria-label="Ir a"><a href="#todas" data-c="todas">🍕 Pizzas</a><a href="#llevar" data-c="llevar">🍺 Combos</a><a href="#empanadas" data-c="empanadas">🥟 Empanadas</a><a href="#carta" data-c="carta">🥤 Bebidas</a><a href="#cvgroups" data-c="cvgroups">🍻 Cerveza 1 L</a></div>
 
 <header class="hero" id="top"><div class="bgs" id="bgs"></div><canvas id="embers"></canvas>
 <div class="wrap">
@@ -428,7 +461,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
   <h1 id="name" aria-live="polite"></h1>
   <p class="desc" id="desc"></p>
   <div class="buy"><span class="price" id="price"></span><button class="btn" id="add">Agregar al pedido</button></div>
-  <button class="mmlink" id="mmOpen">½ + ½ Armar pizza mitad y mitad</button><button class="mmlink allbtn" id="allOpen" type="button" aria-controls="todas" aria-expanded="false">🍕 Ver todas las pizzas</button>
+  <button class="mmlink" id="mmOpen">½ + ½ Armar pizza mitad y mitad</button><button class="mmlink allbtn" id="allOpen" type="button" aria-controls="todas">🍕 Ver todas las pizzas</button>
   <div class="ctrl"><button class="arrow" id="prev" aria-label="Pizza anterior">←</button><div class="dots" id="dots"></div><button class="arrow" id="next" aria-label="Pizza siguiente">→</button></div>
  </div>
  <div class="stage" id="stage"><div class="glow" id="glow"></div>
@@ -440,8 +473,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  <p><span class="st" id="dsSt"><i></i><span id="dsStT">Delivery</span></span><span id="dsTx">Martes a domingo desde las 20 h · envío desde <b>$2.500</b> · pedido mínimo <b>$13.000</b></span></p>
  <button type="button" id="dsBtn">🛵 Pedir delivery</button>
 </div></div>
-<section id="todas" hidden><div class="wrap">
- <p class="kick">Horno napolitano · masa de 24–48 h</p><h2>Todas las pizzas</h2><p class="lead">Ordenadas por precio. Tocá "+ Agregar" y se suma a tu pedido.</p>
+<section id="todas"><div class="wrap">
+ <p class="kick">Horno napolitano · masa de 24–48 h</p><h2>Pizzas</h2><p class="lead">Ordenadas por precio. Tocá "+ Agregar" y se suma a tu pedido. <button class="lnk" type="button" id="mmOpen2">½ + ½ Armar mitad y mitad</button></p>
  <div class="grid" id="allGrid"></div>
 </div></section>
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
@@ -449,15 +482,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 <section id="llevar" hidden><div class="wrap">
  <p class="kick">Para llevar o delivery</p>
  <h2>Combos y cerveza 🍺</h2>
- <p class="lead">Pizza o empanadas con una botella de 1 litro de cerveza tirada, llenada en el momento y bien fría. También podés pedir la cerveza sola. La botella te queda para recargar en el bar.</p>
+ <p class="lead">Pizza o empanadas con 1 litro de cerveza tirada, llenada en el momento. También podés pedir la cerveza sola.</p>
  <div class="cvbadges"><span>🍺 Botella de 1 L incluida</span><span>❄️ Llenada en el momento</span><span>♻️ Recargala en el bar</span></div>
   <div class="promos" id="promos"></div>
  <div id="cvgroups"></div>
- <div class="cvhow">
+ <details class="cvhowd"><summary>¿Cómo funciona la botella?</summary><div class="cvhow">
   <div><b>1 · Elegí tu combo</b>Sumalo al pedido. Llega con el delivery o lo retirás en el local.</div>
   <div><b>2 · Tomala fresca</b>Guardala en la heladera y tomala dentro de las 72 h, que es cuando mejor está.</div>
   <div><b>3 · Volvé a recargar</b>Traé tu botella al bar y te la llenamos al precio de recarga: clásicas $8.000 el litro.</div>
- </div>
+ </div></details>
  <p class="cvlegal">Beber con moderación. Prohibida su venta a menores de 18 años.</p>
 </div></section>
 <section id="empanadas" class="emp bg4"><div class="ebg" id="ebg" aria-hidden="true"></div><div class="wrap">
@@ -470,6 +503,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
   <div class="buy"><span class="price" id="eprice"></span><button class="btn" id="eadd">Agregar al pedido</button></div>
   <div class="ctrl"><button class="arrow" id="eprev" aria-label="Empanada anterior">←</button><div class="dots" id="edots"></div><button class="arrow" id="enext" aria-label="Empanada siguiente">→</button></div>
  </div>
+ <div class="elist"><p class="kick">Empanadas al horno napolitano</p><h2>Empanadas</h2><p class="lead">Por unidad, o por docena del mismo gusto.</p><div id="elist"></div></div>
 </div></section>
 <section id="carta"><div class="wrap">
  <h2 class="rv">Bebidas</h2><p class="lead rv">Para sumar al pedido.</p>
@@ -582,7 +616,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  <div class="mmbtns"><button class="btn ghost" id="mmClose">Cancelar</button><button class="btn" id="mmAdd">Agregar al pedido</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
-<div class="tabbar" aria-label="Accesos rápidos"><a href="#top"><span class="i">🍕</span>Pizzas</a><a href="#cervezas"><span class="i">🍺</span>Cervezas</a><button id="rvOpen2" type="button"><span class="i">📅</span>Reservar</button><button class="hot" id="cartBtn2" type="button"><span class="i">🛵</span>Pedir</button></div>
+<div class="tabbar" aria-label="Accesos rápidos"><a href="#top"><span class="i">🍕</span>Pizzas</a><a href="#cvgroups"><span class="i">🍺</span>Cerveza</a><button id="rvOpen2" type="button"><span class="i">📅</span>Reservar</button><button class="hot" id="cartBtn2" type="button"><span class="i">🛵</span>Pedir</button></div>
 <div class="mm rsv" id="rv" role="dialog" aria-modal="true" aria-label="Reservar mesa"><div class="mmbox">
  <h3 id="rTit">Reservá tu mesa</h3><p>Te confirmamos por WhatsApp.</p>
  <div class="co">
@@ -782,7 +816,7 @@ $('cats').addEventListener('click',e=>{const sg=e.target.closest('.seg button');
 const cart={};let tt;
 function info(key){if(key.startsWith('cp'))return cpInfo(key);if(key.startsWith('mm')){const[,a,b]=key.split('-').map(Number);return{x:P[a],n:`Pizza mitad ${P[a].n} / mitad ${P[b].n}`,p:half(P[a])+half(P[b])}}const d=key.endsWith('-d'),x=ALL[key.replace('-d','')];return{x,n:d?x.n.replace('Empanada de','Docena de empanadas de'):x.n,p:d?x.doc:x.p}}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
-function addItem(key){cart[key]=(cart[key]||0)+1;renderCart();toast(info(key).n+' agregada al pedido')}
+function addItem(key){cart[key]=(cart[key]||0)+1;renderCart();toast('✓ '+info(key).n)}
 function renderCart(){const ks=Object.keys(cart).filter(k=>cart[k]>0);let tot=0,cnt=0,tbd=false;
  $('items').innerHTML=ks.length?ks.map(k=>{const o=info(k);if(!o.p)tbd=true;tot+=o.p*cart[k];cnt+=cart[k];return `<div class="it">${o.x.i?`<img src="${o.x.i}" alt="">`:'<span style="width:54px;height:54px;border-radius:50%;background:#2b2014"></span>'}<div><div class="n">${o.n}</div><div class="p">${o.p?fmt(o.p)+' c/u':'Precio a confirmar'}</div></div><div class="q"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><span>${cart[k]}</span><button data-k="${k}" data-d="1" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<p class="empty">Todavía no agregaste nada. Elegí algo de la carta y tocá "+ Agregar".</p>';
  $('items').insertAdjacentHTML('beforeend',cvUpsell(ks));
@@ -962,7 +996,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')mmClose()});
 // ---- todas las pizzas (grilla, de menor a mayor precio)
 $('allGrid').innerHTML=P.map((x,k)=>({x,k})).sort((a,b)=>a.x.p-b.x.p).map(({x,k})=>`<article class="item"><div class="im"><img src="${x.i}" alt="Pizza ${x.n}" loading="lazy"></div><div class="bd"><h4>${x.n}</h4><p class="ds">${x.d}</p><div class="row"><span class="pr">${fmt(x.p)}</span><button class="plus" data-pz="${k}">+ Agregar</button></div></div></article>`).join('');
 $('allGrid').onclick=e=>{const b=e.target.closest('[data-pz]');if(b)addItem('pz'+b.dataset.pz)};
-$('allOpen').onclick=()=>{lastUser=Date.now();const t=$('todas');t.hidden=false;$('allOpen').setAttribute('aria-expanded','true');t.scrollIntoView({behavior:reduce?'auto':'smooth'})};
+$('allOpen').onclick=()=>{lastUser=Date.now();$('todas').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+$('mmOpen2').onclick=()=>$('mmOpen').click();
+// revisión 17/12: lista de empanadas, barra de categorías, muzza primero
+$('elist').innerHTML=E.map((x,k)=>`<div class="erow"><img src="${x.i}" alt="Empanada ${x.n}" loading="lazy"><div><h4>${x.n}</h4><p>${x.d}</p><div class="eb"><button type="button" data-eu="${k}">+ 1 unidad · ${fmt(x.p)}</button><button type="button" class="d" data-ed="${k}">+ Docena · ${fmt(x.doc)}</button></div></div></div>`).join('');
+$('elist').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.eu!=null)addItem('em'+b.dataset.eu);else if(b.dataset.ed!=null)addItem('em'+b.dataset.ed+'-d')};
+(()=>{const cb=$('catbar'),nav=$('nav');const setH=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');setH();addEventListener('resize',setH);
+ const hero=$('top');const onS=()=>cb.classList.toggle('on',scrollY>hero.offsetHeight*0.6);addEventListener('scroll',onS,{passive:true});onS();
+ const links=[...cb.querySelectorAll('a')],ids=links.map(a=>a.dataset.c);
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('act',a.dataset.c===en.target.id));const a=links.find(a=>a.dataset.c===en.target.id);if(a&&cb.classList.contains('on'))cb.scrollTo({left:a.offsetLeft-14,behavior:'smooth'})}})},{rootMargin:'-45% 0px -50% 0px'});
+ ids.forEach(id=>{const el=$(id);if(el)io.observe(el)})})();
+try{const mz=P.findIndex(x=>/muzzarella/i.test(x.n));if(mz>=0)HW.show(mz)}catch(e){}
+
 if(location.hash==='#todas'){$('todas').hidden=false}
 
 // ---- franja de delivery
