@@ -199,6 +199,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .df{padding:18px 20px;border-top:1px solid var(--line)}.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:700;margin-bottom:6px}
 .df small{display:block;color:var(--mut);margin-bottom:14px}.df .btn{width:100%}.df .btn[aria-disabled=true]{opacity:.4;pointer-events:none}
 .toast{opacity:0;position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#111;padding:11px 20px;border-radius:22px;font-weight:600;font-size:14px;z-index:40;transition:.35s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast{pointer-events:none}body.open .toast{bottom:auto;top:calc(78px + env(safe-area-inset-top))}body.open .toast:not(.show){transform:translate(-50%,-160px)}
 .note{font-size:13px;color:var(--mut)}
 @media(max-width:860px){
  .links{display:none}.cartbtn{margin-left:auto}
@@ -332,9 +333,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .tapend p{color:var(--mut);margin:0 0 20px}
 .btn.ghost{background:transparent;border:1px solid rgba(250,245,235,.3);box-shadow:none}
 
-.drawer .df{max-height:70vh;overflow:auto}
+
 .co{display:grid;gap:10px;margin:0 0 14px}.co label{display:grid;gap:5px;font:600 12px Inter;color:var(--mut)}
-.co input{height:44px;border-radius:12px;border:1px solid var(--line);background:#0d0a07;color:var(--ink);padding:0 14px;font:500 15px Inter}
+.co input{height:48px;border-radius:12px;border:1px solid var(--line);background:#0d0a07;color:var(--ink);padding:0 14px;font:500 16px Inter}
 .co input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg2 button{height:42px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 13px Inter;cursor:pointer}
 .seg2 button.on{background:var(--gold);color:#1a1208;border-color:var(--gold)}
@@ -361,7 +362,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 </style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 [hidden]{display:none!important}
-.mapin{display:grid;gap:8px}.mapin #mapa{height:260px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#1b140e;z-index:0}@media(max-height:700px){.mapin #mapa{height:210px}}.maphint{font:500 12px/1.4 Inter;color:var(--mut)}
+.maphint{font:500 12px/1.4 Inter;color:var(--mut)}
 .mapmodal{position:fixed;inset:0;z-index:60;background:var(--bg2);display:none;flex-direction:column}.mapmodal.on{display:flex}
 .mmhead{padding:calc(14px + env(safe-area-inset-top)) 18px 12px;display:grid;gap:2px;border-bottom:1px solid var(--line)}.mmhead b{font:700 17px Inter}.mmhead small{font:500 13px Inter;color:var(--mut)}
 .mmfoot{padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);font:600 14px Inter}
@@ -393,30 +394,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .alias button{flex-shrink:0;height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 12px Inter;cursor:pointer;white-space:nowrap}
 .minwarn{font:600 13px Inter;color:#ffd9c7}
 
-/* ---- portada animada con scroll (prueba) ---- */
-#intro{position:relative;background:#090705;padding:0!important}
-#intro .stick{position:relative;min-height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px;max-width:1240px;margin:0 auto;padding:68px 28px 0}
-#intro .itx{position:relative;z-index:2}
-#intro h1{font:900 clamp(40px,5.4vw,76px)/1.02 "Playfair Display",serif;margin:0 0 16px;color:var(--ink)}
-#intro h1 em{color:var(--gold);font-style:italic}
-#intro .ilead{color:var(--mut);font-size:17px;line-height:1.55;max-width:440px;margin:0 0 26px}
-#intro .ibtns{display:flex;gap:12px;flex-wrap:wrap}
-#intro .ghost{background:transparent;border:1px solid rgba(250,245,235,.35);box-shadow:none}
-#intro .cvw{position:relative;width:100%;max-width:min(640px,calc(100svh - 130px));aspect-ratio:1;justify-self:center;border-radius:28px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(242,178,74,.12)}
-#intro video{width:100%;height:100%;display:block;object-fit:cover;transition:opacity .6s}#intro video.fade{opacity:0}
-#intro .cap{position:absolute;left:18px;bottom:16px;background:rgba(9,7,5,.72);backdrop-filter:blur(6px);border:1px solid rgba(242,178,74,.25);border-radius:14px;padding:10px 14px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;font-size:14px}
-#intro .cap b{display:block;font:900 20px "Playfair Display",serif;color:var(--gold)}
-#intro .cap.on{opacity:1;transform:none}
-#intro .ihint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:opacity .3s}
-#intro .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:0}
-@media(max-width:860px){
- #intro .stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:14px;padding:84px 18px 0;text-align:center}
- #intro h1{font-size:clamp(34px,9.5vw,46px);margin-bottom:10px}
- #intro .ilead{font-size:15px;margin:0 auto 16px}
- #intro .ibtns{justify-content:center}
- #intro .btn{height:46px;padding:0 20px}
- #intro .cvw{max-width:min(94vw,52svh);align-self:start}
-}
+/* carrito en celular: un solo scroll y pie fijo */
+.dbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 20px 18px}
+.dbody .items{flex:none;overflow:visible;padding:6px 0}
+.dfoot{padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg2);box-shadow:0 -10px 24px rgba(0,0,0,.35)}
+.dfoot .tot{margin-bottom:2px}.dfoot #envNote{display:block;font:500 13px Inter;color:var(--mut);margin-bottom:10px}.dfoot .btn{width:100%;justify-content:center}.dfoot .coerr:empty{display:none}.dfoot .coerr{margin:0 0 8px;font:600 14px/1.35 Inter}
+.dfoot .btn[aria-disabled=true]{opacity:.55}
+.cot{margin:10px 0 -2px;font:700 15px Inter;color:var(--ink)}
+.co label .opt{font-weight:500;color:var(--mut)}
+.co label{font-size:13px}
+.dirbox{display:grid;gap:10px}
+.geolinks{display:flex;gap:18px;flex-wrap:wrap;margin-top:-2px}
+.lnk{all:unset;cursor:pointer;font:600 14px Inter;color:var(--gold);padding:6px 0}
+.geomsg{font:500 13px/1.4 Inter;color:var(--mut)}.geomsg:empty{display:none}
+.mapin{display:grid;gap:8px}
+.maphint{margin:0;font:600 14px/1.4 Inter;color:var(--ink)}
+.mapbox{position:relative;height:min(250px,36svh);border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#1b140e}
+.mapbox #mapa{position:absolute;inset:0;z-index:0}
+.cpin{position:absolute;left:50%;top:50%;width:30px;height:42px;transform:translate(-50%,-100%);z-index:500;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 42'%3E%3Cpath d='M15 1C7.3 1 1 7.2 1 14.9 1 25.3 15 41 15 41s14-15.7 14-26.1C29 7.2 22.7 1 15 1z' fill='%23e2502f' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='15' cy='15' r='5.5' fill='%23fff'/%3E%3C/svg%3E");filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.mapbox.mv .cpin{transform:translate(-50%,-115%)}
 </style>
 </head><body>
 <nav id="nav"><div class="wrap">
@@ -425,16 +421,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 <button class="cartbtn ghostbtn" id="rvOpen" type="button" style="margin-right:8px">Reservar</button><button class="cartbtn" id="cartBtn">Tu pedido<b id="badge">0</b></button>
 </div></nav>
 
-<section id="intro" aria-label="Pizza serrana armándose"><div class="stick">
- <div class="itx">
-  <p class="kick">Horno napolitano · Villa Mercedes</p>
-  <h1>Pizza al estilo <em>napolitano</em></h1>
-  <p class="ilead">Masa de 24–48 h, horno napolitano y lo mejor arriba. Pedila por delivery o vení a la Cueva.</p>
-  <div class="ibtns"><button class="btn" type="button" id="iDeli">🛵 Pedir delivery</button><a class="btn ghost" href="#top">Ver las pizzas</a></div>
- </div>
- <div class="cvw"><video id="ivid" src="img/hero_serrana.mp4" poster="img/hero_f001.webp" muted autoplay playsinline preload="auto"></video><div class="cap" id="icap"><b>Serrana</b>Jamón crudo, rúcula, sardo y cherry</div></div>
- 
-</div></section>
 <header class="hero" id="top"><div class="bgs" id="bgs"></div><canvas id="embers"></canvas>
 <div class="wrap">
  <div class="txt">
@@ -553,30 +539,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" aria-label="Tu pedido"><div class="dh"><h2>Tu pedido</h2><button class="arrow" id="close" aria-label="Cerrar">✕</button></div>
+<div class="dbody" id="dbody">
 <div class="items" id="items"></div>
-<div class="df">
- <div class="cerr" id="cerrado" hidden></div>
- <div class="co">
-  <div class="seg2" role="radiogroup" aria-label="Entrega"><button data-e="delivery" class="on" type="button">🛵 Delivery</button><button data-e="retiro" type="button">🏃 Retiro en el local</button></div>
-  <label>Nombre<input id="fNom" autocomplete="name" placeholder="Tu nombre"></label>
-  <div id="dirBox" style="display:grid;gap:10px"><label>Dirección<input id="fDir" autocomplete="street-address" placeholder="Calle y número, o esquina (ej.: Belgrano y Pringles)" enterkeyhint="search"></label>
-  <label>Referencias<input id="fRef" placeholder="Timbre, color de la casa, portón…"></label>
-  <label style="margin-bottom:-4px">Tu casa en el mapa <small style="font:600 12px Inter;color:var(--mut)">· se marca sola con la dirección</small></label>
-  <div class="geobtns"><button class="geo" id="bGeo" type="button">📍 Usar mi ubicación</button><button class="geo" id="bMapa" type="button">🗺️ Marcar en el mapa</button></div>
-  <div class="mapin" id="mapWrap" hidden><div class="dirok" id="dirOk" hidden><span id="dirOkTx"></span><button type="button" class="si" id="dirSi">Sí, es acá</button></div><div id="mapa"></div><small class="maphint" id="mapHint">Tocá tu casa en el mapa o arrastrá el pin.</small></div>
-  <small id="geoMsg" style="font:500 12px Inter;color:var(--mut)"></small>
-  <details id="alt" style="font:500 13px Inter;color:var(--mut)"><summary style="cursor:pointer">¿Tenés tu ubicación de Google Maps? Pegala acá</summary><label style="margin-top:8px">Ubicación<input id="fUbi" placeholder="Ej.: -33.6641, -65.4611"><small style="font:500 12px Inter;color:var(--mut)">En Google Maps mantené apretado tu casa y copiá los números que aparecen.</small></label></details>
-  <div class="envbox" id="envBox"></div></div>
-  <div class="seg2" role="radiogroup" aria-label="Pago"><button data-p="Transferencia" class="on" type="button">📲 Transferencia</button><button data-p="Efectivo" type="button">💵 Efectivo</button></div>
-  <div class="alias" id="aliasBox"><span>Cuando te confirmemos el total, transferí al alias <b id="aliasTx">CUEVACB.NX</b><br>a nombre de Martín Leandro Rodríguez</span><button type="button" id="aliasCp">Copiar</button></div>
-  <label id="vueltoBox">¿Con cuánto pagás? (para el vuelto)<input id="fVuelto" inputmode="numeric" placeholder="Ej.: 20000"></label>
-  <label class="age" id="ageBox" hidden><input type="checkbox" id="f18"><span></span></label>
-  <label>Aclaraciones<input id="fNota" placeholder="Ej.: sin aceitunas, tocar timbre"></label>
+<div class="cerr" id="cerrado" hidden></div>
+<div class="co">
+ <p class="cot">¿Cómo lo querés?</p>
+ <div class="seg2" role="radiogroup" aria-label="Entrega"><button data-e="delivery" class="on" type="button">🛵 Delivery</button><button data-e="retiro" type="button">🏃 Retiro en el local</button></div>
+ <div id="dirBox" class="dirbox">
+  <label>Dirección<input id="fDir" autocomplete="street-address" placeholder="Ej.: Belgrano 828, o Belgrano y Pringles" enterkeyhint="search"></label>
+  <div class="geolinks"><button class="lnk" id="bGeo" type="button">📍 Usar mi ubicación</button><button class="lnk" id="bMapa" type="button">🗺️ Marcar en el mapa</button></div>
+  <small id="geoMsg" class="geomsg"></small>
+  <div class="mapin" id="mapWrap" hidden>
+   <p class="maphint" id="mapHint">Mové el mapa hasta que el pin quede en tu casa.</p>
+   <div class="mapbox"><div id="mapa"></div><div class="cpin" aria-hidden="true"></div></div>
+  </div>
+  <div class="envbox" id="envBox"></div>
  </div>
- <div class="tot"><span>Subtotal</span><span id="total">$0</span></div>
- <small id="envNote"></small>
+ <label>Tu nombre<input id="fNom" autocomplete="name" autocapitalize="words" placeholder="Para saber de quién es el pedido"></label>
+ <label><span>Aclaraciones <span class="opt">(opcional)</span></span><input id="fNota" placeholder="Timbre, color de la casa, sin aceitunas…"></label>
+ <p class="cot">¿Cómo pagás?</p>
+ <div class="seg2" role="radiogroup" aria-label="Pago"><button data-p="Transferencia" class="on" type="button">📲 Transferencia</button><button data-p="Efectivo" type="button">💵 Efectivo</button></div>
+ <div class="alias" id="aliasBox"><span>Cuando te confirmemos el total, transferí al alias <b id="aliasTx">CUEVACB.NX</b><br>a nombre de Martín Leandro Rodríguez</span><button type="button" id="aliasCp">Copiar</button></div>
+ <label id="vueltoBox"><span>¿Con cuánto pagás? <span class="opt">(para el vuelto)</span></span><input id="fVuelto" inputmode="numeric" placeholder="Ej.: 20000"></label>
+ <label class="age" id="ageBox" hidden><input type="checkbox" id="f18"><span></span></label>
+ <input type="hidden" id="fRef"><input type="hidden" id="fUbi">
+</div>
+</div>
+<div class="dfoot">
  <p class="coerr" id="coErr"></p>
- <a class="btn" id="send" target="_blank" rel="noopener" aria-disabled="true" href="#">Enviar pedido por WhatsApp</a><div class="nro" id="nro"></div></div>
+ <div class="tot"><span id="totL">Subtotal</span><span id="total">$0</span></div>
+ <small id="envNote"></small>
+ <a class="btn" id="send" target="_blank" rel="noopener" aria-disabled="true" href="#">Enviar pedido por WhatsApp</a><div class="nro" id="nro"></div>
+</div>
 </aside>
 <div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="Pizza mitad y mitad"><div class="mmbox">
  <h3>Mitad y mitad</h3><p>Pizza entera con dos gustos distintos. No vendemos media pizza sola.</p>
@@ -815,46 +809,52 @@ function lineas(){const L=[],emp={},BB=[];
 function coUpd(){document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e==CO.e));document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p==CO.p));
  const del=CO.e=='delivery';$('dirBox').style.display=del?'grid':'none';$('vueltoBox').style.display=CO.p=='Efectivo'?'':'none';$('aliasBox').style.display=CO.p=='Transferencia'?'':'none';
  const L=lineas(),sub=L.reduce((a,x)=>a+x.m,0),Ev=envio(PIN);CO.tot=sub;$('total').textContent=ar(sub);
- const envTxt={sinpin:MAP_OK===false?'Envío: a confirmar por WhatsApp.':'Envío: a confirmar. Marcá tu ubicación y te lo calculamos al toque.',lejos:`El pin quedó a ${kmTxt(Ev.km)} km del bar. Revisá que esté en tu casa.`,confirmar:'Envío: a confirmar (más de 5 km). Te lo pasamos por WhatsApp.',ok:`Envío (hasta ${kmTxt(Ev.tramo)} km): ${ar(Ev.precio)}`}[Ev.estado];
- $('envBox').textContent=envTxt;$('bMapa').textContent=PIN?'🗺️ Ver el mapa':'🗺️ Marcar en el mapa';
+ const envTxt={sinpin:'Envío: te lo confirmamos por WhatsApp.',lejos:`El pin quedó a ${kmTxt(Ev.km)} km del bar. Revisá que esté en tu casa.`,confirmar:'Envío: a confirmar (más de 5 km). Te lo pasamos por WhatsApp.',ok:`Envío (hasta ${kmTxt(Ev.tramo)} km): ${ar(Ev.precio)}`}[Ev.estado];
+ $('envBox').textContent=envTxt;$('envBox').hidden=!PIN&&!$('fDir').value.trim();$('bMapa').hidden=!$('mapWrap').hidden||MAP_OK===false;
  const conEnv=del&&Ev.estado==='ok';
- if(del)$('envNote').textContent=conEnv?`Total con envío: ${ar(sub+Ev.precio)}`:'Total: subtotal + envío a confirmar';else $('envNote').innerHTML=`Retirás en <a href="${CFG.maps}" target="_blank" rel="noopener" style="color:var(--gold)">Balcarce 1578</a>. Te avisamos cuando esté listo.`;
+ $('totL').textContent=conEnv?'Total':'Subtotal';$('total').textContent=ar(conEnv?sub+Ev.precio:sub);
+ if(del)$('envNote').textContent=conEnv?`Incluye envío de ${ar(Ev.precio)}`:'+ envío (se calcula con tu dirección)';else $('envNote').innerHTML=`Retirás en <a href="${CFG.maps}" target="_blank" rel="noopener" style="color:var(--gold)">Balcarce 1578</a>. Te avisamos cuando esté listo.`;
  const ab=abierto();$('cerrado').hidden=ab;$('cerrado').textContent=CFG.pausado?'Ahora no estamos tomando pedidos de delivery. Te esperamos de martes a domingo desde las 20 h 🍕':'Ahora no estamos tomando pedidos de delivery. Te esperamos de martes a domingo desde las 20 h 🍕';
  const conCv=CO.ks.some(k=>k.startsWith('cv')||k.startsWith('cp'));$('ageBox').hidden=true;
  const ks=CO.ks,nom=$('fNom').value.trim(),dir=$('fDir').value.trim(),v=$('fVuelto').value.replace(/\D/g,'');
- let err='';if(!ks.length)err='';else if(!nom)err='Poné tu nombre.';else if(del&&CFG.minimo&&sub<CFG.minimo)err=`El pedido mínimo para delivery es ${ar(CFG.minimo)} (sin contar el envío). Te faltan ${ar(CFG.minimo-sub)}.`;else if(del&&!dir)err='Escribí la dirección de entrega (calle y número o esquina).';
+ let err='';if(!ks.length)err='';else if(del&&CFG.minimo&&sub<CFG.minimo)err=`El pedido mínimo para delivery es ${ar(CFG.minimo)} (sin contar el envío). Te faltan ${ar(CFG.minimo-sub)}.`;else if(del&&!dir)err='Falta la dirección de entrega.';else if(!nom)err='Falta tu nombre.';
  $('coErr').textContent=CO.tried||(del&&ks.length&&CFG.minimo&&sub<CFG.minimo)?err:'';$('nro').textContent=ks.length?'Pedido '+NRO:'';
- const dirL=dir+($('fRef').value.trim()?' — '+$('fRef').value.trim():'');
+ const dirL=dir;
  const pg=CO.p=='Efectivo'?`Efectivo · paga con ${v?ar(+v):'a confirmar'}`:`Transferencia al alias ${CFG.alias} (mando el comprobante cuando me confirmen el total)`;
  const envL=Ev.estado==='ok'?`Envío (hasta ${kmTxt(Ev.tramo)} km): ${ar(Ev.precio)}`:Ev.estado==='sinpin'?'Envío: a confirmar (sin ubicación en el mapa)':'Envío: a confirmar (más de 5 km)';
  const msg=del?[`🛵 *PEDIDO DELIVERY · ${NRO}*`,'','*Productos*',...L.map(x=>`• ${x.t} — ${ar(x.m)}`),'',`Subtotal: ${ar(sub)}`,envL,conEnv?`*TOTAL: ${ar(sub+Ev.precio)}*`:`*TOTAL: ${ar(sub)} + envío*`,'',
-   `📍 Dirección: ${dirL}`,PIN?`🗺️ Ubicación${PIN.auto&&!PIN.ok?' (marcada sola, sin confirmar)':''}: https://maps.google.com/?q=${PIN.lat.toFixed(6)},${PIN.lng.toFixed(6)}`:'🗺️ Ubicación: sin marcar',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n')
+   `📍 Dirección: ${dirL}`,PIN?`🗺️ Ubicación${PIN.src==='auto'?' (según la dirección)':''}: https://maps.google.com/?q=${PIN.lat.toFixed(6)},${PIN.lng.toFixed(6)}`:'🗺️ Ubicación: sin marcar',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n')
   :[`🏃 *PEDIDO PARA RETIRAR · ${NRO}*`,'','*Productos*',...L.map(x=>`• ${x.t} — ${ar(x.m)}`),'',`*TOTAL: ${ar(sub)}*`,'',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n');
  const ok=ks.length&&!err&&ab,s=$('send');s.href=ok?'https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(msg):'#';s.setAttribute('aria-disabled',ok?'false':'true')}
-// mapa
-let map=null,mk=null,mapTry=false;
-function setPin(ll,center,auto,src){PIN={lat:+ll.lat,lng:+ll.lng,auto:!!auto,ok:!auto,src:src||(auto?'auto':'mapa')};if(!auto)$('dirOk').hidden=true;if(map){if(!mk){mk=L.marker(ll,{draggable:true,icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[24,24],iconAnchor:[4,24]})}).addTo(map);mk.on('dragend',()=>setPin(mk.getLatLng()))}else mk.setLatLng(ll);if(center)map.setView(ll,16)}coUpd()}
+// mapa: el pin queda fijo en el centro y el cliente mueve el mapa (como en las apps de delivery)
+let map=null,mapTry=false,progHasta=0;
+function setPin(ll,mover,auto,src){PIN={lat:+ll.lat,lng:+ll.lng,auto:!!auto,src:src||(auto?'auto':'mapa')};
+ if(map&&mover!==false){progHasta=Date.now()+900;map.setView([PIN.lat,PIN.lng],Math.max(map.getZoom(),(auto&&GEO.z)||16),{animate:false})}coUpd()}
 let MAP_OK=null;
-const sinMapa=()=>{MAP_OK=false;$('bMapa').hidden=true;$('mapWrap').hidden=true;if(!PIN)$('geoMsg').textContent='Si no podés marcar tu ubicación, no pasa nada: el envío te lo confirmamos por WhatsApp.';try{coUpd()}catch(e){}};
+const sinMapa=()=>{MAP_OK=false;$('bMapa').hidden=true;$('mapWrap').hidden=true;if(!PIN&&$('fDir').value.trim())$('geoMsg').textContent='El envío te lo confirmamos por WhatsApp.';try{coUpd()}catch(e){}};
 const showAlt=sinMapa;
 const TILES=['https://tile.openstreetmap.org/{z}/{x}/{y}.png','https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png'];let TILE=TILES[0];
 (()=>{if(typeof L==='undefined')return sinMapa();let i=0;const t=setTimeout(()=>{if(MAP_OK===null)sinMapa()},8000);
  const probe=()=>{const im=new Image();im.onload=()=>{clearTimeout(t);TILE=TILES[i];MAP_OK=true};im.onerror=()=>{if(++i<TILES.length)probe();else{clearTimeout(t);sinMapa()}};im.src=TILES[i].replace('{z}','14').replace('{x}','5402').replace('{y}','9934')};probe()})();
 function initMap(){if(map){map.invalidateSize();return}if(mapTry)return;mapTry=true;
- try{map=L.map('mapa',{scrollWheelZoom:false,dragging:!L.Browser.mobile}).setView([CFG.bar.lat,CFG.bar.lng],14);let fl=0,okT=0;
+ try{map=L.map('mapa',{scrollWheelZoom:'center',touchZoom:'center',doubleClickZoom:'center',zoomControl:true}).setView(PIN?[PIN.lat,PIN.lng]:[CFG.bar.lat,CFG.bar.lng],PIN?16:15);let fl=0,okT=0;
   L.tileLayer(TILE,{maxZoom:19,attribution:'© OpenStreetMap'+(TILE.includes('carto')?' · © CARTO':'')}).on('tileerror',()=>{if(++fl>3&&!okT)showAlt()}).on('tileload',()=>okT++).addTo(map);
-  L.marker([CFG.bar.lat,CFG.bar.lng],{icon:L.divIcon({className:'',html:'<div class="barpin" title="Cueva"></div>',iconSize:[20,20]})}).addTo(map);
-  map.on('click',e=>{setPin(e.latlng);if(L.Browser.mobile)map.panTo(e.latlng)});setTimeout(()=>{if(!okT)showAlt()},6000);if(PIN)setPin(PIN,true,PIN.auto&&!PIN.ok)}catch(e){map=null;$('mapa').style.display='none';showAlt()}}
-function mapAsk(on,tx){$('mapHint').textContent=on?(tx||'Si no es tu casa, tocá el lugar correcto o arrastrá el pin.'):'Tocá tu casa en el mapa o arrastrá el pin. Con + y − acercás o alejás.'}
-const openMap=()=>{if(MAP_OK===false)return sinMapa();mapAsk(!!(PIN&&PIN.auto&&!PIN.ok),GEO.tx);$('mapWrap').hidden=false;setTimeout(()=>{initMap();if(map){map.invalidateSize();map.setView(PIN?[PIN.lat,PIN.lng]:[CFG.bar.lat,CFG.bar.lng],PIN?((PIN.auto&&!PIN.ok&&GEO.z)||16):14)}$('mapWrap').scrollIntoView({block:'nearest',behavior:'smooth'})},60)};
-$('bMapa').onclick=openMap;
-$('bGeo').onclick=()=>{const m=$('geoMsg');if(!navigator.geolocation){m.textContent=MAP_OK===false?'Tu navegador no comparte la ubicación. El envío te lo confirmamos por WhatsApp.':'Tu navegador no comparte la ubicación. Tocá "Marcar en el mapa".';return}
- m.textContent='Buscando…';navigator.geolocation.getCurrentPosition(p=>{m.textContent='✓ Ubicación tomada. Revisá que el pin esté en tu casa.';setPin({lat:p.coords.latitude,lng:p.coords.longitude},true,false,'gps');openMap()},()=>{m.textContent=MAP_OK===false?'No pudimos leer tu ubicación. No pasa nada: el envío te lo confirmamos por WhatsApp.':'No pudimos leer tu ubicación. Tocá "Marcar en el mapa".'},{enableHighAccuracy:true,timeout:10000})};
-$('fUbi').oninput=()=>{const v=$('fUbi').value,m=v.match(/(-?\d{1,2}\.\d{3,})\s*[, ]+\s*(-?\d{1,3}\.\d{3,})/)||v.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||v.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);if(m)setPin({lat:+m[1],lng:+m[2]},true);else{PIN=null;coUpd()}};
+  L.marker([CFG.bar.lat,CFG.bar.lng],{interactive:false,icon:L.divIcon({className:'',html:'<div class="barpin" title="Cueva"></div>',iconSize:[20,20]})}).addTo(map);
+  const box=document.querySelector('.mapbox');
+  map.on('movestart',()=>{if(Date.now()>progHasta)box.classList.add('mv')});
+  map.on('moveend',()=>{box.classList.remove('mv');if(Date.now()<progHasta)return;const c=map.getCenter();setPin(c,false,false,PIN&&PIN.src==='gps'?'gps':'mapa');$('mapHint').textContent='✓ Listo. Si hace falta, seguí moviendo el mapa.'});
+  map.on('click',e=>map.panTo(e.latlng));
+  setTimeout(()=>{if(!okT)showAlt()},6000)}catch(e){map=null;showAlt()}}
+const openMap=()=>{if(MAP_OK===false)return sinMapa();$('mapWrap').hidden=false;$('bMapa').hidden=true;
+ setTimeout(()=>{initMap();if(map){map.invalidateSize();progHasta=Date.now()+900;map.setView(PIN?[PIN.lat,PIN.lng]:[CFG.bar.lat,CFG.bar.lng],PIN?((PIN.auto&&GEO.z)||16):15,{animate:false});}
+  const r=$('mapWrap').getBoundingClientRect(),fh=document.querySelector('.dfoot').getBoundingClientRect().top;if(r.bottom>fh||r.top<60)$('mapWrap').scrollIntoView({block:'center',behavior:'smooth'})},60)};
+$('bMapa').onclick=()=>{$('mapHint').textContent='Mové el mapa hasta que el pin quede en tu casa.';openMap()};
+$('bGeo').onclick=()=>{const m=$('geoMsg');if(!navigator.geolocation){m.textContent='Tu celular no comparte la ubicación. Escribí la dirección y la buscamos.';return}
+ m.textContent='Buscando dónde estás…';navigator.geolocation.getCurrentPosition(p=>{m.textContent='';setPin({lat:p.coords.latitude,lng:p.coords.longitude},true,false,'gps');$('mapHint').textContent='📍 Marcamos dónde estás. Si no es tu casa, mové el mapa.';openMap()},
+  ()=>{m.textContent='No pudimos leer tu ubicación. Escribí la dirección y la buscamos.'},{enableHighAccuracy:true,timeout:10000})};
 // dirección → pin automático (OpenStreetMap). Busca solo dentro de Villa Mercedes.
 const GEO={q:'',tx:'',busy:false};
 const VB='-65.56,-33.58,-65.36,-33.75';
-function confirmPin(){if(!PIN)return;PIN.ok=true;$('dirOk').hidden=true;$('geoMsg').textContent='✓ Ubicación confirmada.';mapAsk(false);coUpd()}
 async function nomi(q){const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&countrycodes=ar&bounded=1&accept-language=es&viewbox='+VB+'&q='+encodeURIComponent(q);
  const r=await fetch(u,{headers:{'Accept':'application/json'}});if(!r.ok)throw 0;const j=await r.json();return j[0]||null}
 async function nomiS(calle,num){const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&countrycodes=ar&bounded=1&accept-language=es&viewbox='+VB+'&city=Villa%20Mercedes&state=San%20Luis&street='+encodeURIComponent((num?num+' ':'')+calle);
@@ -879,25 +879,24 @@ async function geoBuscar(){const raw=$('fDir').value.trim();if(raw.length<4||raw
  const esq=limpio.match(/^(.+?)\s+(?:y|e|esq\.?|esquina|&|\/)\s+(.+)$/i)||limpio.match(/^(.+?)\s+(?:entre)\s+(.+?)(?:\s+y\s+.+)?$/i);
  if(esq&&!/^\D*\d/.test(esq[1].replace(/\D+$/,''))){ // "Calle A y Calle B" (o "esquina")
   try{r=await esquina(esq[1],esq[2])}catch(e){}
-  if(r){exacto=true;txt=`📍 Marcamos la esquina de ${esq[1]} y ${esq[2]}. ¿Está bien?`}
+  if(r){exacto=true;txt=`📍 ¿Es en esta esquina? Si no, mové el mapa hasta que el pin quede en tu casa.`}
  }
  if(!r){const base=esq?esq[1]:limpio,mN=base.match(/^(.*?\D)\s*(\d{1,5})\b/),num=mN?mN[2]:'',cal=(mN?mN[1]:base.replace(/\d+/g,'')).replace(/[,.]+$/,'').trim();
   try{if(cal)r=await nomiS(cal,num);if(!r&&num&&cal)r=await nomiS(cal,'');if(!r)r=await nomi(base+', Villa Mercedes, San Luis')}catch(e){}
   if(!r){try{r=await photon(base+' Villa Mercedes')}catch(e){}}
   if(r){exacto=!!(r.address&&r.address.house_number);calleR=(r.address&&r.address.road)||'';
-   txt=exacto?'📍 Te marcamos la dirección en el mapa. ¿Está bien?':calleR?`📍 Marcamos la calle ${calleR}. Mové el pin hasta tu casa o tocá "Sí, es acá".`:'📍 Marcamos la zona aproximada. Mové el pin hasta tu casa o tocá "Sí, es acá".'}}
+   txt=exacto?'📍 ¿Es acá? Si no, mové el mapa hasta que el pin quede en tu casa.':calleR?`📍 Encontramos la calle ${calleR}, no el número: mové el mapa hasta que el pin quede en tu casa.`:'📍 Esta es la zona: mové el mapa hasta que el pin quede en tu casa.'}}
  GEO.busy=false;if(GEO.again||$('fDir').value.trim()!==raw){GEO.again=false;return geoBuscar()}
- if(!r){m.textContent='No encontramos esa dirección en el mapa. Podés marcar tu casa tocando "Marcar en el mapa" (si no, el envío te lo confirmamos por WhatsApp).';return}
- GEO.tx=exacto?'Si no es tu casa, tocá el lugar correcto o arrastrá el pin.':'Mové el pin hasta tu casa: tocá el lugar o arrastralo.';GEO.z=exacto?17:16;
- setPin({lat:+r.lat,lng:+r.lon},true,true);$('dirOkTx').textContent=txt;$('dirOk').hidden=false;m.textContent='';
- if(MAP_OK!==false)openMap();else{PIN.ok=true;$('dirOk').hidden=true;coUpd()}}
+ if(!r){m.textContent=MAP_OK===false?'No encontramos esa dirección en el mapa. No pasa nada: el envío te lo confirmamos por WhatsApp.':'No la encontramos en el mapa. Tocá "Marcar en el mapa" y poné el pin en tu casa, o mandá el pedido igual y te confirmamos el envío.';return}
+ GEO.z=exacto?17:16;m.textContent='';
+ setPin({lat:+r.lat,lng:+r.lon},true,true);$('mapHint').textContent=txt;
+ if(MAP_OK!==false)openMap()}
 let geoT=null;
-$('fDir').addEventListener('input',()=>{clearTimeout(geoT);if(PIN&&PIN.src!=='gps'){PIN=null;$('dirOk').hidden=true;if(mk&&map){map.removeLayer(mk);mk=null}coUpd()}geoT=setTimeout(()=>{if(document.activeElement!==$('fDir'))geoBuscar()},1500)});
+$('fDir').addEventListener('input',()=>{clearTimeout(geoT);if(PIN&&PIN.src!=='gps'){PIN=null;$('mapWrap').hidden=true;coUpd()}$('geoMsg').textContent='';geoT=setTimeout(geoBuscar,1400)});
 $('fDir').addEventListener('change',()=>{clearTimeout(geoT);geoBuscar()});
 $('fDir').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('fDir').blur()}});
-$('dirSi').onclick=confirmPin;
 window.__cueva={envio,lineas,cart,CO,setPin,renderCart:()=>renderCart(),abierto,nroPedido};
-$('send').addEventListener('click',e=>{if($('send').getAttribute('aria-disabled')=='true'){e.preventDefault();if(!CO.ks.length)toast('Agregá algo al pedido');else if(!abierto())toast('Ahora no estamos tomando pedidos');else{CO.tried=true;coUpd();const f=!$('fNom').value.trim()?$('fNom'):(CO.e=='delivery'&&!$('fDir').value.trim()?$('fDir'):null);if(f){f.scrollIntoView({block:'center',behavior:'smooth'});f.focus()}}}else setTimeout(()=>{NRO=nroPedido();coUpd()},1500)});
+$('send').addEventListener('click',e=>{if($('send').getAttribute('aria-disabled')=='true'){e.preventDefault();if(!CO.ks.length)toast('Agregá algo al pedido');else if(!abierto())toast('Ahora no estamos tomando pedidos');else{CO.tried=true;coUpd();const f=CO.e=='delivery'&&!$('fDir').value.trim()?$('fDir'):(!$('fNom').value.trim()?$('fNom'):null);if(f){f.scrollIntoView({block:'center',behavior:'smooth'});f.focus()}}}else setTimeout(()=>{NRO=nroPedido();coUpd()},1500)});
 const saved=ls.get('cueva_cart');if(saved)Object.entries(saved).forEach(([k,v])=>{try{if(v>0&&info(k).x)cart[k]=v}catch(e){}});
 cvInit();$('f18').addEventListener('change',coUpd);
 renderCart();
@@ -937,7 +936,7 @@ const vv=window.visualViewport;const fx=()=>{const tb=document.querySelector('.t
 $('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.up){addItem(b.dataset.up);return}if(b.dataset.upgo!==undefined){document.body.classList.remove('open');$('llevar').scrollIntoView({behavior:'smooth'});return}cart[b.dataset.k]=Math.max(0,(cart[b.dataset.k]||0)+ +b.dataset.d);renderCart()};
 $('add').onclick=()=>{lastUser=Date.now();addItem('pz'+HW.cur)};
 $('eadd').onclick=()=>{lastUser=Date.now();addItem('em'+EW.cur+(emode=='d'?'-d':''))};
-function openCart(){document.body.classList.add('open');$('close').focus()}function closeCart(){document.body.classList.remove('open')}
+function openCart(){document.body.classList.add('open');$('close').focus();setTimeout(()=>{try{if(CO.e=='delivery'&&!PIN&&$('fDir').value.trim().length>3)geoBuscar()}catch(e){}},400)}function closeCart(){document.body.classList.remove('open')}
 $('cartBtn').onclick=openCart;$('openCart2').onclick=openCart;$('close').onclick=closeCart;$('scrim').onclick=closeCart;
 
 // mitad y mitad (precio por mitad = mitad del precio + $500, como en Fudo)
@@ -1025,12 +1024,5 @@ g('tapprev').onclick=()=>mgo(cur-1);g('tapnext').onclick=()=>mgo(cur+1);
  st.addEventListener('touchend',e=>{if(x0===null||!MOB)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)mgo(cur+(dx<0?1:-1))},{passive:true})}
 addEventListener('scroll',()=>{if(!MOB)upd()},{passive:true});addEventListener('resize',()=>{if(!MOB)upd()});MQ.addEventListener?MQ.addEventListener('change',mode):MQ.addListener(mode);mode();
 g('tapagain').onclick=()=>go(0);
-})();
-</script><script>
-(()=>{const v=document.getElementById('ivid'),cap=document.getElementById('icap');if(!v)return;let t;
- v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>v.duration-0.6)cap.classList.add('on')});
- v.addEventListener('ended',()=>{clearTimeout(t);t=setTimeout(()=>{v.classList.add('fade');setTimeout(()=>{cap.classList.remove('on');v.currentTime=0;v.play().catch(()=>{});v.classList.remove('fade')},650)},2600)});
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.2});io.observe(v);
- document.getElementById('iDeli').onclick=()=>{const b=document.getElementById('dsBtn');b&&b.click()};
 })();
 </script></body></html>
