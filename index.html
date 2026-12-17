@@ -559,9 +559,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  <div class="co">
   <div class="seg2" role="radiogroup" aria-label="Entrega"><button data-e="delivery" class="on" type="button">🛵 Delivery</button><button data-e="retiro" type="button">🏃 Retiro en el local</button></div>
   <label>Nombre<input id="fNom" autocomplete="name" placeholder="Tu nombre"></label>
-  <div id="dirBox" style="display:grid;gap:10px"><label>Dirección<input id="fDir" autocomplete="street-address" placeholder="Calle y número, barrio o manzana (obligatorio)" enterkeyhint="search"></label>
+  <div id="dirBox" style="display:grid;gap:10px"><label>Dirección<input id="fDir" autocomplete="street-address" placeholder="Calle y número, o esquina (ej.: Belgrano y Pringles)" enterkeyhint="search"></label>
   <label>Referencias<input id="fRef" placeholder="Timbre, color de la casa, portón…"></label>
-  <label style="margin-bottom:-4px">Marcá tu casa en el mapa <small style="font:600 12px Inter;color:var(--gold)">· obligatorio</small></label>
+  <label style="margin-bottom:-4px">Tu casa en el mapa <small style="font:600 12px Inter;color:var(--mut)">· se marca sola con la dirección</small></label>
   <div class="geobtns"><button class="geo" id="bGeo" type="button">📍 Usar mi ubicación</button><button class="geo" id="bMapa" type="button">🗺️ Marcar en el mapa</button></div>
   <div class="mapin" id="mapWrap" hidden><div class="dirok" id="dirOk" hidden><span id="dirOkTx"></span><button type="button" class="si" id="dirSi">Sí, es acá</button></div><div id="mapa"></div><small class="maphint" id="mapHint">Tocá tu casa en el mapa o arrastrá el pin.</small></div>
   <small id="geoMsg" style="font:500 12px Inter;color:var(--mut)"></small>
@@ -822,18 +822,18 @@ function coUpd(){document.querySelectorAll('[data-e]').forEach(b=>b.classList.to
  const ab=abierto();$('cerrado').hidden=ab;$('cerrado').textContent=CFG.pausado?'Ahora no estamos tomando pedidos de delivery. Te esperamos de martes a domingo desde las 20 h 🍕':'Ahora no estamos tomando pedidos de delivery. Te esperamos de martes a domingo desde las 20 h 🍕';
  const conCv=CO.ks.some(k=>k.startsWith('cv')||k.startsWith('cp'));$('ageBox').hidden=true;
  const ks=CO.ks,nom=$('fNom').value.trim(),dir=$('fDir').value.trim(),v=$('fVuelto').value.replace(/\D/g,'');
- let err='';if(!ks.length)err='';else if(!nom)err='Poné tu nombre.';else if(del&&CFG.minimo&&sub<CFG.minimo)err=`El pedido mínimo para delivery es ${ar(CFG.minimo)} (sin contar el envío). Te faltan ${ar(CFG.minimo-sub)}.`;else if(del&&!dir)err='Escribí la dirección de entrega (calle y número).';else if(del&&!PIN&&MAP_OK!==false)err='Marcá tu casa en el mapa o tocá "Usar mi ubicación". Así el repartidor llega directo.';else if(del&&PIN&&PIN.auto&&!PIN.ok)err='Confirmanos si la ubicación del mapa está bien (tocá "Sí, es acá").';else if(del&&Ev.estado==='lejos')err='Revisá el pin del mapa.';else if(CO.p=='Efectivo'&&!v)err='Decinos con cuánto pagás.';
+ let err='';if(!ks.length)err='';else if(!nom)err='Poné tu nombre.';else if(del&&CFG.minimo&&sub<CFG.minimo)err=`El pedido mínimo para delivery es ${ar(CFG.minimo)} (sin contar el envío). Te faltan ${ar(CFG.minimo-sub)}.`;else if(del&&!dir)err='Escribí la dirección de entrega (calle y número o esquina).';
  $('coErr').textContent=CO.tried||(del&&ks.length&&CFG.minimo&&sub<CFG.minimo)?err:'';$('nro').textContent=ks.length?'Pedido '+NRO:'';
  const dirL=dir+($('fRef').value.trim()?' — '+$('fRef').value.trim():'');
  const pg=CO.p=='Efectivo'?`Efectivo · paga con ${v?ar(+v):'a confirmar'}`:`Transferencia al alias ${CFG.alias} (mando el comprobante cuando me confirmen el total)`;
  const envL=Ev.estado==='ok'?`Envío (hasta ${kmTxt(Ev.tramo)} km): ${ar(Ev.precio)}`:Ev.estado==='sinpin'?'Envío: a confirmar (sin ubicación en el mapa)':'Envío: a confirmar (más de 5 km)';
  const msg=del?[`🛵 *PEDIDO DELIVERY · ${NRO}*`,'','*Productos*',...L.map(x=>`• ${x.t} — ${ar(x.m)}`),'',`Subtotal: ${ar(sub)}`,envL,conEnv?`*TOTAL: ${ar(sub+Ev.precio)}*`:`*TOTAL: ${ar(sub)} + envío*`,'',
-   `📍 Dirección: ${dirL}`,PIN?`🗺️ Ubicación: https://maps.google.com/?q=${PIN.lat.toFixed(6)},${PIN.lng.toFixed(6)}`:'🗺️ Ubicación: sin marcar',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n')
+   `📍 Dirección: ${dirL}`,PIN?`🗺️ Ubicación${PIN.auto&&!PIN.ok?' (marcada sola, sin confirmar)':''}: https://maps.google.com/?q=${PIN.lat.toFixed(6)},${PIN.lng.toFixed(6)}`:'🗺️ Ubicación: sin marcar',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n')
   :[`🏃 *PEDIDO PARA RETIRAR · ${NRO}*`,'','*Productos*',...L.map(x=>`• ${x.t} — ${ar(x.m)}`),'',`*TOTAL: ${ar(sub)}*`,'',`👤 Nombre: ${nom}`,`💳 Pago: ${pg}`,...($('fNota').value.trim()?[`📝 Aclaraciones: ${$('fNota').value.trim()}`]:[])].join('\n');
  const ok=ks.length&&!err&&ab,s=$('send');s.href=ok?'https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(msg):'#';s.setAttribute('aria-disabled',ok?'false':'true')}
 // mapa
 let map=null,mk=null,mapTry=false;
-function setPin(ll,center,auto){PIN={lat:+ll.lat,lng:+ll.lng,auto:!!auto,ok:!auto};if(!auto)$('dirOk').hidden=true;if(map){if(!mk){mk=L.marker(ll,{draggable:true,icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[24,24],iconAnchor:[4,24]})}).addTo(map);mk.on('dragend',()=>setPin(mk.getLatLng()))}else mk.setLatLng(ll);if(center)map.setView(ll,16)}coUpd()}
+function setPin(ll,center,auto,src){PIN={lat:+ll.lat,lng:+ll.lng,auto:!!auto,ok:!auto,src:src||(auto?'auto':'mapa')};if(!auto)$('dirOk').hidden=true;if(map){if(!mk){mk=L.marker(ll,{draggable:true,icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[24,24],iconAnchor:[4,24]})}).addTo(map);mk.on('dragend',()=>setPin(mk.getLatLng()))}else mk.setLatLng(ll);if(center)map.setView(ll,16)}coUpd()}
 let MAP_OK=null;
 const sinMapa=()=>{MAP_OK=false;$('bMapa').hidden=true;$('mapWrap').hidden=true;if(!PIN)$('geoMsg').textContent='Si no podés marcar tu ubicación, no pasa nada: el envío te lo confirmamos por WhatsApp.';try{coUpd()}catch(e){}};
 const showAlt=sinMapa;
@@ -849,7 +849,7 @@ function mapAsk(on,tx){$('mapHint').textContent=on?(tx||'Si no es tu casa, tocá
 const openMap=()=>{if(MAP_OK===false)return sinMapa();mapAsk(!!(PIN&&PIN.auto&&!PIN.ok),GEO.tx);$('mapWrap').hidden=false;setTimeout(()=>{initMap();if(map){map.invalidateSize();map.setView(PIN?[PIN.lat,PIN.lng]:[CFG.bar.lat,CFG.bar.lng],PIN?((PIN.auto&&!PIN.ok&&GEO.z)||16):14)}$('mapWrap').scrollIntoView({block:'nearest',behavior:'smooth'})},60)};
 $('bMapa').onclick=openMap;
 $('bGeo').onclick=()=>{const m=$('geoMsg');if(!navigator.geolocation){m.textContent=MAP_OK===false?'Tu navegador no comparte la ubicación. El envío te lo confirmamos por WhatsApp.':'Tu navegador no comparte la ubicación. Tocá "Marcar en el mapa".';return}
- m.textContent='Buscando…';navigator.geolocation.getCurrentPosition(p=>{m.textContent='✓ Ubicación tomada. Revisá que el pin esté en tu casa.';setPin({lat:p.coords.latitude,lng:p.coords.longitude},true);openMap()},()=>{m.textContent=MAP_OK===false?'No pudimos leer tu ubicación. No pasa nada: el envío te lo confirmamos por WhatsApp.':'No pudimos leer tu ubicación. Tocá "Marcar en el mapa".'},{enableHighAccuracy:true,timeout:10000})};
+ m.textContent='Buscando…';navigator.geolocation.getCurrentPosition(p=>{m.textContent='✓ Ubicación tomada. Revisá que el pin esté en tu casa.';setPin({lat:p.coords.latitude,lng:p.coords.longitude},true,false,'gps');openMap()},()=>{m.textContent=MAP_OK===false?'No pudimos leer tu ubicación. No pasa nada: el envío te lo confirmamos por WhatsApp.':'No pudimos leer tu ubicación. Tocá "Marcar en el mapa".'},{enableHighAccuracy:true,timeout:10000})};
 $('fUbi').oninput=()=>{const v=$('fUbi').value,m=v.match(/(-?\d{1,2}\.\d{3,})\s*[, ]+\s*(-?\d{1,3}\.\d{3,})/)||v.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||v.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);if(m)setPin({lat:+m[1],lng:+m[2]},true);else{PIN=null;coUpd()}};
 // dirección → pin automático (OpenStreetMap). Busca solo dentro de Villa Mercedes.
 const GEO={q:'',tx:'',busy:false};
@@ -861,30 +861,39 @@ async function nomiS(calle,num){const u='https://nominatim.openstreetmap.org/sea
  const r=await fetch(u,{headers:{'Accept':'application/json'}});if(!r.ok)throw 0;const j=await r.json();return j[0]&&j[0].address&&j[0].address.road?j[0]:null}
 async function photon(q){const r=await fetch('https://photon.komoot.io/api/?limit=1&lang=default&bbox=-65.56,-33.75,-65.36,-33.58&q='+encodeURIComponent(q));if(!r.ok)throw 0;const f=(await r.json()).features||[];
  return f[0]?{lat:f[0].geometry.coordinates[1],lon:f[0].geometry.coordinates[0],address:{house_number:f[0].properties.housenumber,road:f[0].properties.street||f[0].properties.name}}:null}
-async function geoBuscar(){const raw=$('fDir').value.trim();if(raw.length<4||raw===GEO.q||GEO.busy)return;if(PIN&&!PIN.auto)return; // no pisar un pin que puso el cliente
- GEO.q=raw;GEO.busy=true;const m=$('geoMsg');m.textContent='Buscando tu dirección en el mapa…';
- const limpio=raw.replace(/\b(entre|e\/)\b.*$/i,'').replace(/\b(b[°º]?|barrio)\s.*$/i,'').trim()||raw;
- const calle=limpio.replace(/\d+/g,'').replace(/\s+/g,' ').trim();
- const mN=limpio.match(/^(.*?\D)\s*(\d{1,5})\b/),num=mN?mN[2]:'',cal=(mN?mN[1]:calle).replace(/[,.]+$/,'').trim();
- let r=null,exacto=false;
- try{if(cal)r=await nomiS(cal,num);if(!r&&num&&cal)r=await nomiS(cal,'');if(!r)r=await nomi(limpio+', Villa Mercedes, San Luis')}catch(e){}
- if(!r){try{r=await photon(limpio+' Villa Mercedes')}catch(e){}}
- if(r)exacto=!!(r.address&&r.address.house_number);
- GEO.busy=false;if($('fDir').value.trim()!==raw)return geoBuscar();
- if(!r){m.textContent='No encontramos esa dirección en el mapa. Tocá "Marcar en el mapa" o "Usar mi ubicación".';return}
- const calleR=(r.address&&r.address.road)||'';
- GEO.tx=exacto?'Si no es tu casa, tocá el lugar correcto o arrastrá el pin.':calleR?`Encontramos la calle ${calleR}, pero no el número exacto: mové el pin hasta tu casa.`:'Marcamos la zona aproximada: mové el pin hasta tu casa.';GEO.z=exacto?17:16;
- setPin({lat:+r.lat,lng:+r.lon},true,true);
- $('dirOkTx').textContent=exacto?'📍 Te marcamos la dirección en el mapa. ¿Está bien?':calleR?`📍 Marcamos la calle ${calleR}. ¿Está bien o la movés hasta tu casa?`:'📍 Marcamos la zona aproximada. ¿Está bien o la movés hasta tu casa?';
- $('dirOk').hidden=false;m.textContent='';
+const sinAc=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function rxCalle(n){n=sinAc(n).replace(/^(av(enida)?\.?|calle|pje\.?|pasaje|bv\.?|boulevard)\s+/i,'').replace(/[^\w\s]/g,'').trim();
+ return n.replace(/[aeiou]/gi,c=>({a:'[aá]',e:'[eé]',i:'[ií]',o:'[oó]',u:'[uú]'})[c.toLowerCase()]).replace(/\s+/g,'.*')}
+async function esquina(a,b){const bb='(-33.75,-65.56,-33.58,-65.36)';
+ const q=`[out:json][timeout:12];way["highway"]["name"~"${rxCalle(a)}",i]${bb}->.a;way["highway"]["name"~"${rxCalle(b)}",i]${bb}->.b;node(w.a)(w.b);out 1;`;
+ const r=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q));if(!r.ok)throw 0;const j=await r.json();const n=(j.elements||[])[0];return n?{lat:n.lat,lon:n.lon}:null}
+async function geoBuscar(){const raw=$('fDir').value.trim();if(raw.length<4||raw===GEO.q)return;if(GEO.busy){GEO.again=true;return}
+ if(PIN&&PIN.src==='gps')return; // la ubicación del GPS es más precisa que la dirección escrita
+ GEO.q=raw;GEO.busy=true;GEO.again=false;const m=$('geoMsg');m.textContent='Buscando tu dirección en el mapa…';
+ const limpio=raw.replace(/\b(b[°º]?|barrio)\s.*$/i,'').replace(/,?\s*villa mercedes.*$/i,'').trim()||raw;
+ let r=null,exacto=false,txt='',calleR='';
+ const esq=limpio.match(/^(.+?)\s+(?:y|e|esq\.?|esquina|&|\/)\s+(.+)$/i)||limpio.match(/^(.+?)\s+(?:entre)\s+(.+?)(?:\s+y\s+.+)?$/i);
+ if(esq&&!/^\D*\d/.test(esq[1].replace(/\D+$/,''))){ // "Calle A y Calle B" (o "esquina")
+  try{r=await esquina(esq[1],esq[2])}catch(e){}
+  if(r){exacto=true;txt=`📍 Marcamos la esquina de ${esq[1]} y ${esq[2]}. ¿Está bien?`}
+ }
+ if(!r){const base=esq?esq[1]:limpio,mN=base.match(/^(.*?\D)\s*(\d{1,5})\b/),num=mN?mN[2]:'',cal=(mN?mN[1]:base.replace(/\d+/g,'')).replace(/[,.]+$/,'').trim();
+  try{if(cal)r=await nomiS(cal,num);if(!r&&num&&cal)r=await nomiS(cal,'');if(!r)r=await nomi(base+', Villa Mercedes, San Luis')}catch(e){}
+  if(!r){try{r=await photon(base+' Villa Mercedes')}catch(e){}}
+  if(r){exacto=!!(r.address&&r.address.house_number);calleR=(r.address&&r.address.road)||'';
+   txt=exacto?'📍 Te marcamos la dirección en el mapa. ¿Está bien?':calleR?`📍 Marcamos la calle ${calleR}. Mové el pin hasta tu casa o tocá "Sí, es acá".`:'📍 Marcamos la zona aproximada. Mové el pin hasta tu casa o tocá "Sí, es acá".'}}
+ GEO.busy=false;if(GEO.again||$('fDir').value.trim()!==raw){GEO.again=false;return geoBuscar()}
+ if(!r){m.textContent='No encontramos esa dirección en el mapa. Podés marcar tu casa tocando "Marcar en el mapa" (si no, el envío te lo confirmamos por WhatsApp).';return}
+ GEO.tx=exacto?'Si no es tu casa, tocá el lugar correcto o arrastrá el pin.':'Mové el pin hasta tu casa: tocá el lugar o arrastralo.';GEO.z=exacto?17:16;
+ setPin({lat:+r.lat,lng:+r.lon},true,true);$('dirOkTx').textContent=txt;$('dirOk').hidden=false;m.textContent='';
  if(MAP_OK!==false)openMap();else{PIN.ok=true;$('dirOk').hidden=true;coUpd()}}
 let geoT=null;
-$('fDir').addEventListener('input',()=>{clearTimeout(geoT);if(PIN&&PIN.auto){PIN=null;$('dirOk').hidden=true;if(mk&&map){map.removeLayer(mk);mk=null}coUpd()}geoT=setTimeout(()=>{if(document.activeElement!==$('fDir'))geoBuscar()},1500)});
+$('fDir').addEventListener('input',()=>{clearTimeout(geoT);if(PIN&&PIN.src!=='gps'){PIN=null;$('dirOk').hidden=true;if(mk&&map){map.removeLayer(mk);mk=null}coUpd()}geoT=setTimeout(()=>{if(document.activeElement!==$('fDir'))geoBuscar()},1500)});
 $('fDir').addEventListener('change',()=>{clearTimeout(geoT);geoBuscar()});
 $('fDir').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('fDir').blur()}});
 $('dirSi').onclick=confirmPin;
 window.__cueva={envio,lineas,cart,CO,setPin,renderCart:()=>renderCart(),abierto,nroPedido};
-$('send').addEventListener('click',e=>{if($('send').getAttribute('aria-disabled')=='true'){e.preventDefault();if(!CO.ks.length)toast('Agregá algo al pedido');else if(!abierto())toast('Ahora no estamos tomando pedidos');else{CO.tried=true;coUpd();(CO.e=='delivery'&&!$('fDir').value.trim()?$('fDir'):$('fNom')).focus()}}else setTimeout(()=>{NRO=nroPedido();coUpd()},1500)});
+$('send').addEventListener('click',e=>{if($('send').getAttribute('aria-disabled')=='true'){e.preventDefault();if(!CO.ks.length)toast('Agregá algo al pedido');else if(!abierto())toast('Ahora no estamos tomando pedidos');else{CO.tried=true;coUpd();const f=!$('fNom').value.trim()?$('fNom'):(CO.e=='delivery'&&!$('fDir').value.trim()?$('fDir'):null);if(f){f.scrollIntoView({block:'center',behavior:'smooth'});f.focus()}}}else setTimeout(()=>{NRO=nroPedido();coUpd()},1500)});
 const saved=ls.get('cueva_cart');if(saved)Object.entries(saved).forEach(([k,v])=>{try{if(v>0&&info(k).x)cart[k]=v}catch(e){}});
 cvInit();$('f18').addEventListener('change',coUpd);
 renderCart();
