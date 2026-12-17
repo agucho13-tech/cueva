@@ -892,7 +892,7 @@ async function geoBuscar(){const raw=$('fDir').value.trim();if(raw.length<4||raw
  setPin({lat:+r.lat,lng:+r.lon},true,true);$('mapHint').textContent=txt;
  if(MAP_OK!==false)openMap()}
 let geoT=null;
-$('fDir').addEventListener('input',()=>{clearTimeout(geoT);if(PIN&&PIN.src!=='gps'){PIN=null;$('mapWrap').hidden=true;coUpd()}$('geoMsg').textContent='';geoT=setTimeout(geoBuscar,1400)});
+$('fDir').addEventListener('input',()=>{clearTimeout(geoT);GEO.q='';if(PIN&&PIN.src!=='gps'){PIN=null;$('mapWrap').hidden=true;coUpd()}$('geoMsg').textContent='';geoT=setTimeout(geoBuscar,1400)});
 $('fDir').addEventListener('change',()=>{clearTimeout(geoT);geoBuscar()});
 $('fDir').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('fDir').blur()}});
 window.__cueva={envio,lineas,cart,CO,setPin,renderCart:()=>renderCart(),abierto,nroPedido};
