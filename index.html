@@ -445,6 +445,58 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  .cv .ds{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
  .cvbadges{display:none}
 }
+/* fotos grandes y visor (17/12) */
+.im[data-z],.eim{cursor:zoom-in;position:relative}
+.zi{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(10,8,7,.7);color:#fff;font:700 15px Inter;pointer-events:none}
+.zoom{position:fixed;inset:0;z-index:70;background:rgba(6,5,4,.94);display:none;align-items:center;justify-content:center;padding:16px}
+.zoom.on{display:flex}
+.zbox{width:min(560px,100%);max-height:100%;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px}
+.zbox img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.zb{padding:14px 18px 18px;display:grid;gap:6px}.zb h3{margin:0;font:800 20px Inter}.zb p{margin:0;color:var(--mut);font-size:15px;line-height:1.4}
+.zp{font:900 24px "Playfair Display",serif;color:var(--gold)}
+.za{display:flex;gap:10px;margin-top:6px}.za .btn{flex:1;justify-content:center}
+.btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold);box-shadow:none}
+.zx{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:71;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#1a130c;color:#fff;font-size:18px;cursor:pointer}
+@media(max-width:860px){
+ #allGrid{grid-template-columns:1fr 1fr;gap:12px}
+ #allGrid .item{flex-direction:column}
+ #allGrid .item .im{flex:none;aspect-ratio:1}
+ #allGrid .item .bd{padding:10px 12px 12px;gap:4px}
+ #allGrid .item h4{font-size:15px}
+ #allGrid .item .ds{font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+ #allGrid .item .row{flex-direction:column;align-items:stretch;gap:8px;margin-top:6px}
+ #allGrid .item .pr{font-size:20px}
+ #allGrid .item .row .btn,#allGrid .item .row button{width:100%;justify-content:center}
+ #elist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .erow{display:flex;flex-direction:column;gap:0;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2)}
+ .erow .eim{aspect-ratio:1}.erow .eim img{width:100%;height:100%;border-radius:0}
+ .erow>div:last-child{padding:10px 12px 12px}
+ .erow p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .erow .eb{flex-direction:column;gap:6px}.erow .eb button{text-align:center;padding:9px 6px;font-size:12.5px}
+ .promos{display:grid;grid-template-columns:1fr;overflow:visible;margin:0;padding:0;gap:16px}
+ .promo{flex:none}
+ .promo .im{aspect-ratio:4/5}
+ .promo .im img{object-position:50% 50%}
+}
+/* portada más compacta en el celu + mitad y mitad (17/12) */
+.mmcard{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;max-width:640px;margin:4px 0 22px;padding:14px 16px;border-radius:18px;border:1px solid var(--gold);background:linear-gradient(120deg,#2a1c0d,#17100a)}
+.mmci{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--gold);color:#1a1208;font:900 15px/0.95 Inter}
+.mmct b{display:block;font:800 16px Inter;color:var(--ink)}.mmct small{display:block;margin-top:3px;font:500 13px/1.35 Inter;color:var(--mut)}
+.mmcgo{font:800 14px Inter;color:var(--gold);white-space:nowrap}
+@media(max-width:860px){
+ .hero{min-height:0!important}
+ .hero .wrap{padding-top:calc(var(--navh,68px) + 58px)!important;padding-bottom:22px!important}
+ .stage{height:min(38vh,320px)!important}
+ .hero h1{font-size:clamp(38px,11vw,50px)!important;margin:4px 0 6px!important}
+ .hero .desc{font-size:15px!important;margin-bottom:12px!important}
+ .hero .scroll-hint{display:none}
+ .mmcard{grid-template-columns:auto 1fr;gap:12px}.mmcgo{grid-column:2;margin-top:-4px}
+}
+/* iPhone: que no se marque la página en azul al deslizar (17/12) */
+html{-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,#donde,#donde *,.alias b{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none}
 </style>
 </head><body>
 <nav id="nav"><div class="wrap">
@@ -474,7 +526,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  <button type="button" id="dsBtn">🛵 Pedir delivery</button>
 </div></div>
 <section id="todas"><div class="wrap">
- <p class="kick">Horno napolitano · masa de 24–48 h</p><h2>Pizzas</h2><p class="lead">Ordenadas por precio. Tocá "+ Agregar" y se suma a tu pedido. <button class="lnk" type="button" id="mmOpen2">½ + ½ Armar mitad y mitad</button></p>
+ <p class="kick">Horno napolitano · masa de 24–48 h</p><h2>Pizzas</h2><p class="lead">Ordenadas por precio. Tocá la foto para verla en grande.</p>
+ <button class="mmcard" type="button" id="mmOpen2"><span class="mmci">½<br>½</span><span class="mmct"><b>¿No te decidís? Pizza mitad y mitad</b><small>Elegí 2 gustos en la misma pizza. Pagás la mitad de cada una + $500 por mitad.</small></span><span class="mmcgo">Armar →</span></button>
  <div class="grid" id="allGrid"></div>
 </div></section>
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
@@ -616,6 +669,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  <div class="mmbtns"><button class="btn ghost" id="mmClose">Cancelar</button><button class="btn" id="mmAdd">Agregar al pedido</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Foto del producto"><button class="zx" id="zx" type="button" aria-label="Cerrar">✕</button><div class="zbox"><img id="zImg" alt=""><div class="zb"><h3 id="zT"></h3><p id="zD"></p><div class="zp" id="zP"></div><div class="za" id="zA"></div></div></div></div>
 <div class="tabbar" aria-label="Accesos rápidos"><a href="#top"><span class="i">🍕</span>Pizzas</a><a href="#cvgroups"><span class="i">🍺</span>Cerveza</a><button id="rvOpen2" type="button"><span class="i">📅</span>Reservar</button><button class="hot" id="cartBtn2" type="button"><span class="i">🛵</span>Pedir</button></div>
 <div class="mm rsv" id="rv" role="dialog" aria-modal="true" aria-label="Reservar mesa"><div class="mmbox">
  <h3 id="rTit">Reservá tu mesa</h3><p>Te confirmamos por WhatsApp.</p>
@@ -994,18 +1048,31 @@ $('mmAdd').onclick=()=>{const a=+$('mmS1').value,b=+$('mmS2').value;if(a===b)ret
 document.addEventListener('keydown',e=>{if(e.key==='Escape')mmClose()});
 
 // ---- todas las pizzas (grilla, de menor a mayor precio)
-$('allGrid').innerHTML=P.map((x,k)=>({x,k})).sort((a,b)=>a.x.p-b.x.p).map(({x,k})=>`<article class="item"><div class="im"><img src="${x.i}" alt="Pizza ${x.n}" loading="lazy"></div><div class="bd"><h4>${x.n}</h4><p class="ds">${x.d}</p><div class="row"><span class="pr">${fmt(x.p)}</span><button class="plus" data-pz="${k}">+ Agregar</button></div></div></article>`).join('');
+$('allGrid').innerHTML=P.map((x,k)=>({x,k})).sort((a,b)=>a.x.p-b.x.p).map(({x,k})=>`<article class="item"><div class="im" data-z="pz${k}"><img src="${x.i}" alt="Pizza ${x.n}" loading="lazy"><span class="zi" aria-hidden="true">⤢</span></div><div class="bd"><h4>${x.n}</h4><p class="ds">${x.d}</p><div class="row"><span class="pr">${fmt(x.p)}</span><button class="plus" data-pz="${k}">+ Agregar</button></div></div></article>`).join('');
 $('allGrid').onclick=e=>{const b=e.target.closest('[data-pz]');if(b)addItem('pz'+b.dataset.pz)};
 $('allOpen').onclick=()=>{lastUser=Date.now();$('todas').scrollIntoView({behavior:reduce?'auto':'smooth'})};
 $('mmOpen2').onclick=()=>$('mmOpen').click();
 // revisión 17/12: lista de empanadas, barra de categorías, muzza primero
-$('elist').innerHTML=E.map((x,k)=>`<div class="erow"><img src="${x.i}" alt="Empanada ${x.n}" loading="lazy"><div><h4>${x.n}</h4><p>${x.d}</p><div class="eb"><button type="button" data-eu="${k}">+ 1 unidad · ${fmt(x.p)}</button><button type="button" class="d" data-ed="${k}">+ Docena · ${fmt(x.doc)}</button></div></div></div>`).join('');
+$('elist').innerHTML=E.map((x,k)=>`<div class="erow"><div class="eim" data-z="em${k}"><img src="${x.i}" alt="Empanada ${x.n}" loading="lazy"><span class="zi" aria-hidden="true">⤢</span></div><div><h4>${x.n}</h4><p>${x.d}</p><div class="eb"><button type="button" data-eu="${k}">+ Unidad · ${fmt(x.p)}</button><button type="button" class="d" data-ed="${k}">+ Docena · ${fmt(x.doc)}</button></div></div></div>`).join('');
 $('elist').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.eu!=null)addItem('em'+b.dataset.eu);else if(b.dataset.ed!=null)addItem('em'+b.dataset.ed+'-d')};
 (()=>{const cb=$('catbar'),nav=$('nav');const setH=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');setH();addEventListener('resize',setH);
- const hero=$('top');const onS=()=>cb.classList.toggle('on',scrollY>hero.offsetHeight*0.6);addEventListener('scroll',onS,{passive:true});onS();
+ cb.classList.add('on');
  const links=[...cb.querySelectorAll('a')],ids=links.map(a=>a.dataset.c);
- const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('act',a.dataset.c===en.target.id));const a=links.find(a=>a.dataset.c===en.target.id);if(a&&cb.classList.contains('on'))cb.scrollTo({left:a.offsetLeft-14,behavior:'smooth'})}})},{rootMargin:'-45% 0px -50% 0px'});
- ids.forEach(id=>{const el=$(id);if(el)io.observe(el)})})();
+ let last='',raf=0;const upd=()=>{raf=0;const line=innerHeight*0.42;let cur='',best=-1e9;ids.forEach(id=>{const el=$(id);if(!el||el.hidden)return;const t=el.getBoundingClientRect().top;if(t<=line&&t>best){best=t;cur=id}});
+  if(cur!==last){last=cur;links.forEach(a=>a.classList.toggle('act',a.dataset.c===cur));const a=links.find(a=>a.dataset.c===cur);if(a&&cb.classList.contains('on'))cb.scrollTo({left:a.offsetLeft-14,behavior:'smooth'})}};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd()})();
+// visor de fotos: tocar una foto la muestra grande y nítida
+const hdSrc=i=>i.replace('img/','img/hd_');
+function openZoom(k){const t=k.slice(0,2),i=+k.slice(2),x=t==='pz'?P[i]:E[i];if(!x)return;
+ const im=$('zImg');im.src=x.i;const hd=new Image();hd.onload=()=>{if($('zoom').classList.contains('on'))im.src=hd.src};hd.src=hdSrc(x.i);
+ $('zT').textContent=(t==='pz'?'Pizza ':'Empanada de ')+(t==='pz'?x.n:x.n.toLowerCase());$('zD').textContent=x.d;
+ if(t==='pz'){$('zP').textContent=fmt(x.p);$('zA').innerHTML=`<button class="btn" type="button" data-zadd="pz${i}">+ Agregar al pedido</button>`}
+ else{$('zP').textContent=`${fmt(x.p)} la unidad · ${fmt(x.doc)} la docena`;$('zA').innerHTML=`<button class="btn ghost" type="button" data-zadd="em${i}">+ Unidad</button><button class="btn" type="button" data-zadd="em${i}-d">+ Docena</button>`}
+ $('zoom').classList.add('on');document.documentElement.style.overflow='hidden'}
+const closeZoom=()=>{$('zoom').classList.remove('on');document.documentElement.style.overflow=''};
+document.addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(z){e.preventDefault();openZoom(z.dataset.z)}});
+$('zoom').onclick=e=>{const a=e.target.closest('[data-zadd]');if(a){addItem(a.dataset.zadd);closeZoom();return}if(e.target.id==='zoom'||e.target.id==='zx')closeZoom()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('zoom').classList.contains('on'))closeZoom()});
 try{const mz=P.findIndex(x=>/muzzarella/i.test(x.n));if(mz>=0)HW.show(mz)}catch(e){}
 
 if(location.hash==='#todas'){$('todas').hidden=false}
