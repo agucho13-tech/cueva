@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: noche de bar, fuego y madera; pocas palabras, todo se pide en dos toques
-   IDEA: la boca del horno de barro: brasas que suben y la pala que gira sirviendo cada pizza
+   IDEA: la boca del horno napolitano: brasas que suben y la pala que gira sirviendo cada pizza
    PICTURE: rueda gigante de pizzas reales sobre fondo de la misma pizza desenfocada, con brasas en movimiento
    COLOUR and TYPE: negro Cueva, crema y dorado de marca + rojo brasa para pedir; Playfair Display 900 y Inter
    LAYOUT: portada a pantalla completa, cinta, horno, tragos en carrusel, pizza libre, delivery, ubicación */
@@ -401,7 +401,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 <header class="hero" id="top"><div class="bgs" id="bgs"></div><canvas id="embers"></canvas>
 <div class="wrap">
  <div class="txt">
-  <p class="kick">Pizza al estilo napolitano · horno de barro</p>
+  <p class="kick">Pizza al estilo napolitano · horno napolitano</p>
   <h1 id="name" aria-live="polite"></h1>
   <p class="desc" id="desc"></p>
   <div class="buy"><span class="price" id="price"></span><button class="btn" id="add">Agregar al pedido</button></div>
@@ -418,7 +418,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  <button type="button" id="dsBtn">🛵 Pedir delivery</button>
 </div></div>
 <section id="todas" hidden><div class="wrap">
- <p class="kick">Horno de barro · masa de 24–48 h</p><h2>Todas las pizzas</h2><p class="lead">Ordenadas por precio. Tocá "+ Agregar" y se suma a tu pedido.</p>
+ <p class="kick">Horno napolitano · masa de 24–48 h</p><h2>Todas las pizzas</h2><p class="lead">Ordenadas por precio. Tocá "+ Agregar" y se suma a tu pedido.</p>
  <div class="grid" id="allGrid"></div>
 </div></section>
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
@@ -440,7 +440,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 <section id="empanadas" class="emp bg4"><div class="ebg" id="ebg" aria-hidden="true"></div><div class="wrap">
  <div class="plat" id="estage"><div class="eword" id="eword" aria-hidden="true"></div><div class="tabla" id="tabla"><div class="ring6" id="ring6"></div><div class="center" id="ecenter"></div></div></div>
  <div class="txt">
-  <p class="kick">Empanadas al horno de barro</p>
+  <p class="kick">Empanadas al horno napolitano</p>
   <h2 class="ename" id="ename" aria-live="polite"></h2>
   <p class="desc" id="edesc"></p>
   <div class="seg big2" id="eseg"><button data-m="d" class="on">Docena</button><button data-m="u">Unidad</button></div>
@@ -492,10 +492,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 
 <section id="horno"><div class="wrap horno">
  <div class="ph rv"><img src="img/jarra.webp" alt="Pizza napolitana y jarra de cerveza en Cueva" loading="lazy"></div>
- <div class="rv"><h2>Del horno de barro a tu mesa</h2><p class="lead">Harina de fuerza, masa que madura con tiempo y un horno a leña que la cocina en un minuto y medio. Por eso el borde sale inflado y con puntitos quemados.</p>
+ <div class="rv"><h2>Del horno napolitano a tu mesa</h2><p class="lead">Harina de fuerza, masa que madura con tiempo y un horno napolitano que la cocina en un minuto y medio. Por eso el borde sale inflado y con puntitos quemados.</p>
   <div class="facts"><div class="fact"><b>24–48 h</b><p>de maduración de la masa: más liviana y fácil de digerir.</p></div>
   <div class="fact"><b>A mano</b><p>cada bollo se estira a mano, sin palo, para que el aire quede en el borde.</p></div>
-  <div class="fact"><b>60–90 s</b><p>en el horno de barro a leña. Sale y va directo a la mesa.</p></div></div></div>
+  <div class="fact"><b>60–90 s</b><p>en el horno napolitano. Sale y va directo a la mesa.</p></div></div></div>
 </div></section>
 
 <section id="delivery" class="deli"><div class="wrap">
@@ -601,7 +601,7 @@ E.forEach((x,k)=>ALL['em'+k]={n:'Empanada de '+x.n.toLowerCase(),p:x.p,doc:x.doc
 
 // horno con fuego adentro (pizzas y empanadas)
 const dpr=Math.min(2,devicePixelRatio||1);
-function Oven(pf,k=1.6){const st=$(pf+'stage');st.insertAdjacentHTML('afterbegin','<img class="ovenimg" src="img/horno.webp" alt="Horno a leña encendido"><canvas class="mfire"></canvas>');
+function Oven(pf,k=1.6){const st=$(pf+'stage');st.insertAdjacentHTML('afterbegin','<img class="ovenimg" src="img/horno.webp" alt="Horno napolitano encendido"><canvas class="mfire"></canvas>');
  const im=st.querySelector('.ovenimg'),cv=st.querySelector('.mfire'),cx=cv.getContext('2d');let FL=[],B=0,bw=100,bh=60,tm;
  function sizer(w,h){const Wo=w<600?w*1.75:Math.min(w*k,h*2.05),Ho=Wo*752/1344,S=Wo*.30;return{S,place:cy=>{const L=w/2-.499*Wo,T=cy-.605*Ho;
   im.style.width=Wo+'px';im.style.left=L+'px';im.style.top=T+'px';bw=.387*Wo;bh=.40*Ho;
@@ -668,7 +668,7 @@ function tick(){cx.clearRect(0,0,cv.width,cv.height);for(const e of EM){e.y-=e.v
  if(e.y<-10)Object.assign(e,spawn())}requestAnimationFrame(tick)}
 if(!reduce)tick();
 // cinta, órbita, nav, revelado
-const words=['Horno de barro','10 canillas que van rotando','Pizza libre','Tragos de autor','Delivery','Villa Mercedes'];
+const words=['Horno napolitano','10 canillas que van rotando','Pizza libre','Tragos de autor','Delivery','Villa Mercedes'];
 $('mq').innerHTML=[...words,...words].map(w=>`<span>${w} ·</span>`).join('');
 $('orbit').innerHTML=P.map((x,k)=>{const a=k*(360/P.length)*Math.PI/180;return `<img src="${x.i}" alt="" style="left:${37+37*Math.sin(a)}%;top:${37-37*Math.cos(a)}%">`}).join('');
 addEventListener('scroll',()=>$('nav').classList.toggle('solid',scrollY>40),{passive:true});
