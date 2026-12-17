@@ -851,7 +851,7 @@ function initMap(){if(map){map.invalidateSize();return}if(mapTry)return;mapTry=t
   L.marker([CFG.bar.lat,CFG.bar.lng],{icon:L.divIcon({className:'',html:'<div class="barpin" title="Cueva"></div>',iconSize:[20,20]})}).addTo(map);
   map.on('click',e=>setPin(e.latlng));setTimeout(()=>{if(!okT)showAlt()},6000);if(PIN)setPin(PIN,true,PIN.auto&&!PIN.ok)}catch(e){map=null;$('mapa').style.display='none';showAlt()}}
 function mapAsk(on,tx){$('mmHead').classList.toggle('ask',on);$('mmHeadB').textContent=on?'¿Está bien esta ubicación?':'Tocá tu casa en el mapa';$('mmHeadS').textContent=on?(tx||'Si no es tu casa, tocá el lugar correcto o arrastrá el pin.'):'Podés arrastrar el pin hasta tu puerta.';$('mapOk').textContent=on?'Sí, es acá':'Listo'}
-const openMap=()=>{if(MAP_OK===false)return sinMapa();mapAsk(!!(PIN&&PIN.auto&&!PIN.ok),GEO.tx);$('mapModal').classList.add('on');setTimeout(()=>{initMap();if(map){map.invalidateSize();if(PIN)map.setView([PIN.lat,PIN.lng],16)}},60)};
+const openMap=()=>{if(MAP_OK===false)return sinMapa();mapAsk(!!(PIN&&PIN.auto&&!PIN.ok),GEO.tx);$('mapModal').classList.add('on');setTimeout(()=>{initMap();if(map){map.invalidateSize();if(PIN)map.setView([PIN.lat,PIN.lng],(PIN.auto&&!PIN.ok&&GEO.z)||16)}},60)};
 $('bMapa').onclick=openMap;$('mapOk').onclick=()=>{if(PIN&&PIN.auto&&!PIN.ok)confirmPin();$('mapModal').classList.remove('on')};
 $('bGeo').onclick=()=>{const m=$('geoMsg');if(!navigator.geolocation){m.textContent=MAP_OK===false?'Tu navegador no comparte la ubicación. El envío te lo confirmamos por WhatsApp.':'Tu navegador no comparte la ubicación. Tocá "Marcar en el mapa".';return}
  m.textContent='Buscando…';navigator.geolocation.getCurrentPosition(p=>{m.textContent='✓ Ubicación tomada. Si querés revisarla, tocá "Ver / mover pin".';setPin({lat:p.coords.latitude,lng:p.coords.longitude},true)},()=>{m.textContent=MAP_OK===false?'No pudimos leer tu ubicación. No pasa nada: el envío te lo confirmamos por WhatsApp.':'No pudimos leer tu ubicación. Tocá "Marcar en el mapa".'},{enableHighAccuracy:true,timeout:10000})};
@@ -862,22 +862,25 @@ const VB='-65.56,-33.58,-65.36,-33.75';
 function confirmPin(){if(!PIN)return;PIN.ok=true;$('dirOk').hidden=true;$('geoMsg').textContent='✓ Ubicación confirmada.';mapAsk(false);coUpd()}
 async function nomi(q){const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&countrycodes=ar&bounded=1&accept-language=es&viewbox='+VB+'&q='+encodeURIComponent(q);
  const r=await fetch(u,{headers:{'Accept':'application/json'}});if(!r.ok)throw 0;const j=await r.json();return j[0]||null}
+async function nomiS(calle,num){const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&countrycodes=ar&bounded=1&accept-language=es&viewbox='+VB+'&city=Villa%20Mercedes&state=San%20Luis&street='+encodeURIComponent((num?num+' ':'')+calle);
+ const r=await fetch(u,{headers:{'Accept':'application/json'}});if(!r.ok)throw 0;const j=await r.json();return j[0]&&j[0].address&&j[0].address.road?j[0]:null}
 async function photon(q){const r=await fetch('https://photon.komoot.io/api/?limit=1&lang=default&bbox=-65.56,-33.75,-65.36,-33.58&q='+encodeURIComponent(q));if(!r.ok)throw 0;const f=(await r.json()).features||[];
  return f[0]?{lat:f[0].geometry.coordinates[1],lon:f[0].geometry.coordinates[0],address:{house_number:f[0].properties.housenumber,road:f[0].properties.street||f[0].properties.name}}:null}
 async function geoBuscar(){const raw=$('fDir').value.trim();if(raw.length<4||raw===GEO.q||GEO.busy)return;if(PIN&&!PIN.auto)return; // no pisar un pin que puso el cliente
  GEO.q=raw;GEO.busy=true;const m=$('geoMsg');m.textContent='Buscando tu dirección en el mapa…';
  const limpio=raw.replace(/\b(entre|e\/)\b.*$/i,'').replace(/\b(b[°º]?|barrio)\s.*$/i,'').trim()||raw;
  const calle=limpio.replace(/\d+/g,'').replace(/\s+/g,' ').trim();
+ const mN=limpio.match(/^(.*?\D)\s*(\d{1,5})\b/),num=mN?mN[2]:'',cal=(mN?mN[1]:calle).replace(/[,.]+$/,'').trim();
  let r=null,exacto=false;
- try{r=await nomi(limpio+', Villa Mercedes, San Luis');if(!r)r=await photon(limpio+' Villa Mercedes')}catch(e){try{r=await photon(limpio+' Villa Mercedes')}catch(e2){}}
+ try{if(cal)r=await nomiS(cal,num);if(!r&&num&&cal)r=await nomiS(cal,'');if(!r)r=await nomi(limpio+', Villa Mercedes, San Luis')}catch(e){}
+ if(!r){try{r=await photon(limpio+' Villa Mercedes')}catch(e){}}
  if(r)exacto=!!(r.address&&r.address.house_number);
- if(!r&&calle&&calle!==limpio){try{r=await nomi(calle+', Villa Mercedes, San Luis')}catch(e){}}
  GEO.busy=false;if($('fDir').value.trim()!==raw)return geoBuscar();
  if(!r){m.textContent='No encontramos esa dirección en el mapa. Tocá "Marcar en el mapa" o "Usar mi ubicación".';return}
- const calleR=(r.address&&r.address.road)||'tu dirección';
- GEO.tx=exacto?'Si no es tu casa, tocá el lugar correcto o arrastrá el pin.':`Encontramos la calle ${calleR}, pero no el número exacto: mové el pin hasta tu casa.`;
+ const calleR=(r.address&&r.address.road)||'';
+ GEO.tx=exacto?'Si no es tu casa, tocá el lugar correcto o arrastrá el pin.':calleR?`Encontramos la calle ${calleR}, pero no el número exacto: mové el pin hasta tu casa.`:'Marcamos la zona aproximada: mové el pin hasta tu casa.';GEO.z=exacto?17:16;
  setPin({lat:+r.lat,lng:+r.lon},true,true);
- $('dirOkTx').textContent=exacto?'📍 Te marcamos la dirección en el mapa. ¿Está bien?':`📍 Marcamos la calle ${calleR}. ¿Está bien o la movés hasta tu casa?`;
+ $('dirOkTx').textContent=exacto?'📍 Te marcamos la dirección en el mapa. ¿Está bien?':calleR?`📍 Marcamos la calle ${calleR}. ¿Está bien o la movés hasta tu casa?`:'📍 Marcamos la zona aproximada. ¿Está bien o la movés hasta tu casa?';
  $('dirOk').hidden=false;m.textContent='';
  if(MAP_OK!==false)openMap()}
 let geoT=null;
