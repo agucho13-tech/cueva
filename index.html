@@ -985,7 +985,7 @@ g('tapagain').onclick=()=>go(0);
 })();
 </script><script>
 (()=>{const N=61,cv=document.getElementById('icv'),cx=cv.getContext('2d'),sec=document.getElementById('intro'),cap=document.getElementById('icap'),hint=document.getElementById('ihint'),bar=document.getElementById('ibar');
- const imgs=[],red=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=-1,want=0,raf=0;
+ const imgs=[],red=false;let cur=-1,want=0,raf=0;
  const src=i=>'img/hero_f'+String(i+1).padStart(3,'0')+'.webp';
  function draw(i){const im=imgs[i];if(!im||!im.complete||!im.naturalWidth){for(let j=i;j>=0;j--){const b=imgs[j];if(b&&b.complete&&b.naturalWidth){cx.drawImage(b,0,0,640,640);return}}return}cx.drawImage(im,0,0,640,640);cur=i}
  function load(i){if(imgs[i])return;const im=new Image();im.decoding='async';im.src=src(i);im.onload=()=>{if(i===want)draw(i)};imgs[i]=im}
