@@ -754,8 +754,8 @@ function renderCV(){if(!CVON)return;$('llevar').hidden=false;$('navLlevar').hidd
  const pzOpts=[MUZ,NAP].map(k=>`<option value="${k}">${P[k].n}</option>`).join('');
  const empOpts=E.map((e,k)=>({e,k})).filter(o=>!/osobuco/i.test(o.e.n)).map(o=>`<option value="${o.k}">${o.e.n}</option>`).join('');
  $('promos').innerHTML=[
-  {id:'cp1',img:'img/combo_pizza.webp',t:'Pizza + 1 L de cerveza clásica',d:'Muzzarella o napolitana + botella de 1 L de Light Lager o Amber Lager.',p:CV.combo.pz,sel:`<label>Pizza<select data-s="p">${pzOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`},
-  {id:'cp3',img:'img/combo_empanadas.webp',t:'Docena de empanadas + 1 L de cerveza clásica',d:'12 empanadas del mismo gusto + botella de 1 L de Light Lager o Amber Lager.',p:CV.combo.em,sel:`<label>Empanadas<select data-s="e">${empOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`}
+  {id:'cp1',img:'img/combo_pizza.webp',t:'Pizza + 1 L de cerveza clásica',d:'Muzzarella o napolitana + botella de 1 L de Light Lager, Honey o Amber Lager.',p:CV.combo.pz,sel:`<label>Pizza<select data-s="p">${pzOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`},
+  {id:'cp3',img:'img/combo_empanadas.webp',t:'Docena de empanadas + 1 L de cerveza clásica',d:'12 empanadas del mismo gusto + botella de 1 L de Light Lager, Honey o Amber Lager.',p:CV.combo.em,sel:`<label>Empanadas<select data-s="e">${empOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`}
  ].map(o=>`<article class="promo" data-p="${o.id}"><div class="im"><img src="${o.img}" alt="${o.t}" loading="lazy"></div><div class="bd"><h4>${o.t}</h4><p class="ds">${o.d}</p><div class="pp"><b data-pp>${ar(o.p)}</b></div>${o.sel}<button class="btn" data-addp>Agregar combo</button></div></article>`).join('');
  const G=[['Clásica','Clásicas','cerveza sola · 1 L con botella incluida'],['Lupulada','Lupuladas','con aroma a lúpulo, frutales y amargas'],['Fuerte','Fuertes','con más cuerpo y alcohol']];
  $('cvgroups').innerHTML=G.map(([t,h,sub])=>{const it=CV.estilos.map((x,k)=>({x,k})).filter(o=>o.x.t===t&&o.x.hay);if(!it.length)return'';
@@ -765,8 +765,17 @@ function promoKey(card){const id=card.dataset.p,v=n=>card.querySelector(`[data-s
 function cvInit(){if(!CVON)return;renderCV();
   $('llevar').addEventListener('click',e=>{const a=e.target.closest('[data-addp]');if(a){addItem(promoKey(a.closest('.promo')));return}const b=e.target.closest('[data-add]');if(b)addItem(b.dataset.add)})}
 function cvUpsell(ks){if(!CVON||!ks.length)return'';const food=ks.some(k=>/^(pz|mm|em)/.test(k)),beer=ks.some(k=>/^(cv|cp)/.test(k));if(!food||beer)return'';
- const C=clas(),o=C.find(o=>/amber/i.test(o.x.n))||C[0];if(!o)return'';
- return `<div class="upsell"><p>🍺 ¿Le sumás cerveza? Mirá los combos con 1 L de cerveza clásica.</p><div class="ub"><button type="button" class="g" data-upgo>Ver combos</button></div></div>`}
+ const C=clas();if(!C.length)return'';const chips=f=>C.map(o=>`<button type="button" ${f(o.k)}>${o.x.n}</button>`).join('');
+ // 1) tiene muzza o napolitana: la pasa a combo (no agrega otra pizza)
+ const pz=ks.find(k=>/^pz\d+$/.test(k)&&[MUZ,P.findIndex(x=>/napolitana/i.test(x.n))].includes(+k.slice(2)));
+ if(pz){const i=+pz.slice(2),dif=CV.combo.pz-P[i].p;
+  return `<div class="upsell"><p>🍺 Sumale 1 L de cerveza a tu ${P[i].n.toLowerCase()} por <b>${ar(dif)}</b> más (suelto sale ${ar(cvP(C[0].x))}). ¿Cuál querés?</p><div class="ub">${chips(k=>`data-swap="${pz}|cp1-${i}-${k}"`)}</div></div>`}
+ // 2) tiene una docena (no osobuco): la pasa a combo
+ const em=ks.find(k=>/^em\d+-d$/.test(k)&&!/osobuco/i.test(E[+k.slice(2,-2)].n));
+ if(em){const i=+em.slice(2,-2),dif=CV.combo.em-E[i].doc;
+  return `<div class="upsell"><p>🍺 Sumale 1 L de cerveza a tu docena por <b>${ar(dif)}</b> más (suelto sale ${ar(cvP(C[0].x))}). ¿Cuál querés?</p><div class="ub">${chips(k=>`data-swap="${em}|cp3-${i}-${k}"`)}</div></div>`}
+ // 3) otra comida: litro suelto
+ return `<div class="upsell"><p>🍺 ¿Le sumás 1 L de cerveza clásica? ${ar(cvP(C[0].x))} con botella incluida.</p><div class="ub">${chips(k=>`data-up="cv${k}"`)}</div></div>`}
 $('cats').addEventListener('click',e=>{const sg=e.target.closest('.seg button');if(sg){const it=sg.closest('.item');mode[it.dataset.id]=sg.dataset.m;it.outerHTML=card(ALL[it.dataset.id]);return}
  const b=e.target.closest('[data-add]');if(b){const x=ALL[b.dataset.add],d=x.doc!=null&&(mode[x.id]||'d')=='d';addItem(x.id+(d?'-d':''))}});
 // pedido
@@ -933,7 +942,7 @@ const vv=window.visualViewport;const fx=()=>{const tb=document.querySelector('.t
  $('rvOpen').onclick=()=>op();$('rvOpen2').onclick=()=>op();$('rvClose').onclick=cl_;$('rv').addEventListener('click',e=>{if(e.target.id=='rv')cl_()});
  addEventListener('keydown',e=>{if(e.key=='Escape')cl_()});
 })();
-$('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.up){addItem(b.dataset.up);return}if(b.dataset.upgo!==undefined){document.body.classList.remove('open');$('llevar').scrollIntoView({behavior:'smooth'});return}cart[b.dataset.k]=Math.max(0,(cart[b.dataset.k]||0)+ +b.dataset.d);renderCart()};
+$('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.up){addItem(b.dataset.up);return}if(b.dataset.swap){const[f,t]=b.dataset.swap.split('|');cart[f]=Math.max(0,(cart[f]||0)-1);cart[t]=(cart[t]||0)+1;renderCart();toast('Listo: '+info(t).n);return}if(b.dataset.upgo!==undefined){document.body.classList.remove('open');$('llevar').scrollIntoView({behavior:'smooth'});return}cart[b.dataset.k]=Math.max(0,(cart[b.dataset.k]||0)+ +b.dataset.d);renderCart()};
 $('add').onclick=()=>{lastUser=Date.now();addItem('pz'+HW.cur)};
 $('eadd').onclick=()=>{lastUser=Date.now();addItem('em'+EW.cur+(emode=='d'?'-d':''))};
 function openCart(){document.body.classList.add('open');$('close').focus();setTimeout(()=>{try{if(CO.e=='delivery'&&!PIN&&$('fDir').value.trim().length>3)geoBuscar()}catch(e){}},400)}function closeCart(){document.body.classList.remove('open')}
