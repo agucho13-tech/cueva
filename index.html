@@ -800,11 +800,11 @@ M.forEach(c=>c.it.forEach(x=>ALL[x.id]=x));
 // ---- cerveza para llevar (botella PET 1 L). Precio = recarga de Fudo + CV.envase
 const CV={activo:true,envase:1500,img:'img/',
  estilos:[
-  {n:'Light Lager',t:'Clásica',r:8000,img:'b_light',c:'#f3d36a',a:4.5,d:'Rubia, liviana y muy refrescante.',hay:true},
+  {n:'Light Lager',t:'Clásica',r:8000,img:'b_light',c:'#f3d36a',a:4.5,d:'Rubia, liviana y muy refrescante.',hay:false},
   {n:'German Pils',t:'Clásica',r:8000,img:'b_light',c:'#efc23f',a:5,d:'Rubia alemana, limpia y seca, con aroma floral.',hay:false},
   {n:'Honey',t:'Clásica',r:8000,img:'b_honey',c:'#e09a2a',a:5.5,d:'Con miel: dulce y suave, nada amarga.',hay:true},
-  {n:'Amber Lager',t:'Clásica',r:8000,img:'b_amber',c:'#8e3414',a:5,d:'Roja y liviana, con notas a caramelo.',hay:true},
-  {n:'Session IPA',t:'Lupulada',r:10000,img:'b_session',c:'#eeb43c',a:5,d:'Tropical, liviana y fresca, amargor suave.',hay:true},
+  {n:'Amber Lager',t:'Clásica',r:8000,img:'b_amber',c:'#8e3414',a:5,d:'Roja y liviana, con notas a caramelo.',hay:false},
+  {n:'Session IPA',t:'Lupulada',r:10000,img:'b_session',c:'#eeb43c',a:5,d:'Tropical, liviana y fresca, amargor suave.',hay:false},
   {n:'Mosaic APA',t:'Lupulada',r:10000,img:'b_apa',c:'#cf7a24',a:5.8,d:'Explosión frutal de lúpulo Mosaic, amargor moderado y final seco.',hay:true},
   {n:'Hazy IPA',t:'Lupulada',r:11000,img:'b_hazy',c:'#f2a733',a:5,d:'Turbia, sabe a jugo de frutas tropicales.',hay:false},
   {n:'American IPA',t:'Lupulada',r:11000,img:'b_aipa',c:'#de8f2c',a:7,d:'Cítrica y tropical, con amargor bien marcado.',hay:true},
@@ -842,8 +842,8 @@ function renderCV(){if(!CVON)return;$('llevar').hidden=false;$('navLlevar').hidd
  const pzOpts=[MUZ,NAP].map(k=>`<option value="${k}">${P[k].n}</option>`).join('');
  const empOpts=E.map((e,k)=>({e,k})).filter(o=>!/osobuco/i.test(o.e.n)).map(o=>`<option value="${o.k}">${o.e.n}</option>`).join('');
  $('promos').innerHTML=[
-  {id:'cp1',img:'img/combo_pizza.webp',t:'Pizza + 1 L de cerveza clásica',d:'Muzzarella o napolitana + botella de 1 L de Light Lager, Honey o Amber Lager.',p:CV.combo.pz,sel:`<label>Pizza<select data-s="p">${pzOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`},
-  {id:'cp3',img:'img/combo_empanadas.webp',t:'Docena de empanadas + 1 L de cerveza clásica',d:'12 empanadas del mismo gusto + botella de 1 L de Light Lager, Honey o Amber Lager.',p:CV.combo.em,sel:`<label>Empanadas<select data-s="e">${empOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`}
+  {id:'cp1',img:'img/combo_pizza.webp',t:'Pizza + 1 L de cerveza clásica',d:'Muzzarella o napolitana + botella de 1 L de cerveza clásica.',p:CV.combo.pz,sel:`<label>Pizza<select data-s="p">${pzOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`},
+  {id:'cp3',img:'img/combo_empanadas.webp',t:'Docena de empanadas + 1 L de cerveza clásica',d:'12 empanadas del mismo gusto + botella de 1 L de cerveza clásica.',p:CV.combo.em,sel:`<label>Empanadas<select data-s="e">${empOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`}
  ].map(o=>`<article class="promo" data-p="${o.id}"><div class="im"><img src="${o.img}" alt="${o.t}" loading="lazy"></div><div class="bd"><h4>${o.t}</h4><p class="ds">${o.d}</p><div class="pp"><b data-pp>${ar(o.p)}</b></div>${o.sel}<button class="btn" data-addp>Agregar combo</button></div></article>`).join('');
  const G=[['Clásica','Clásicas','cerveza sola · 1 L con botella incluida'],['Lupulada','Lupuladas','con aroma a lúpulo, frutales y amargas'],['Fuerte','Fuertes','con más cuerpo y alcohol']];
  $('cvgroups').innerHTML=G.map(([t,h,sub])=>{const it=CV.estilos.map((x,k)=>({x,k})).filter(o=>o.x.t===t&&o.x.hay);if(!it.length)return'';
@@ -1091,7 +1091,7 @@ renderCart();
 
 // canillas
 (()=>{
-const B=[
+const B0=[
  {n:'Light Lager',a:4.5,i:12,t:'Clásica',c:'#f3d36a',f:'#fdf8ea',d:'Rubia, liviana y muy refrescante, casi sin amargor. La puerta de entrada a la artesanal.',p:'papas, empanadas y cualquier pizza',img:'b_light'},
  {n:'German Pils',a:5,i:30,t:'Clásica',c:'#efc23f',f:'#fdf8ea',d:'Rubia alemana, limpia y seca, con aroma floral a lúpulo y un amargor rico al final.',p:'muzzarella, napolitana y fugazzeta',img:'b_light'},
  {n:'Session IPA',a:5,i:20,t:'Lupulada',c:'#eeb43c',f:'#fbf4e2',d:'Una IPA fácil: aroma a frutas tropicales, liviana y fresca, con amargor suave.',p:'mediterránea y serrana',img:'b_session'},
@@ -1103,7 +1103,9 @@ const B=[
  {n:'Barleywine',a:10,i:40,t:'Fuerte',c:'#6e1f0c',f:'#e8d2ae',d:'Inglesa, fuerte y con mucho cuerpo: caramelo oscuro, nueces y alcohol cálido. Para tomar despacio.',p:'una charla larga',img:'b_barley'},
  {n:'Imperial Stout',a:null,i:null,t:'Fuerte',c:'#1b0d06',f:'#c9a07a',d:'Negra e intensa: café, chocolate, frutas secas y dulce de leche. Una muerte dulce para tomar despacio.',p:'el postre',img:'b_stout'}
 ];
-const N=B.length,sec=document.getElementById('cervezas'),bg=document.getElementById('tapbg'),tx=document.getElementById('taptx'),rail=document.getElementById('rail'),fr=document.getElementById('frame');
+// canillas sin stock (20/12): se ocultan del carrusel
+const SIN=['Light Lager','Amber Lager','Session IPA','German Pils','Hazy IPA'];
+const B=B0.filter(b=>!SIN.includes(b.n));const N=B.length,sec=document.getElementById('cervezas'),bg=document.getElementById('tapbg'),tx=document.getElementById('taptx'),rail=document.getElementById('rail'),fr=document.getElementById('frame');
 const g=id=>document.getElementById(id);
 const cg=document.createElement('div');cg.className='cg';bg.appendChild(cg);
 const imgs={},bks={};B.forEach(b=>{if(b.img){const im=new Image();im.src='img/'+b.img+'.webp';im.alt='Pinta de '+b.n+' en Cueva';im.decoding='async';fr.insertBefore(im,g('ph0'));imgs[b.img]=im;
