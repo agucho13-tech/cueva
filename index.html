@@ -675,7 +675,7 @@ img{-webkit-user-drag:none}
  <h3 id="rTit">Reservá tu mesa</h3><p>Te confirmamos por WhatsApp.</p>
  <div class="co">
   <div class="rtipo" role="tablist"><button type="button" id="rtM" class="on">🍺 Mesa</button><button type="button" id="rtP">🍕 Pizza libre</button></div>
-  <div class="rpl" id="rPL" hidden>Pizza libre <b>los domingos</b>: todas las variedades, una atrás de otra. <b>$16.000</b> por persona · menores de 12 <b>$7.000</b> · hasta 3 años no pagan.</div>
+  <div class="rpl" id="rPL" hidden>Pizza libre <b>los domingos</b>: todas las variedades, una atrás de otra. <b>$16.000</b> por persona · menores de 12 <b>$8.000</b> · hasta 3 años no pagan.</div>
   <div class="row2"><label>Día<input type="date" id="rDia"></label><label>Hora<select id="rHora"><option>20:00</option><option>20:30</option><option selected>21:00</option><option>21:30</option><option>22:00</option><option>22:30</option></select></label></div>
   <div class="row2"><label><span id="rPerL">Personas</span><select id="rPer"></select></label><label id="rMenL" hidden>Menores de 12<select id="rMen"></select></label></div>
   <label>Nombre<input id="rNom" placeholder="Tu nombre"></label>
@@ -813,7 +813,7 @@ const CV={activo:true,envase:1500,img:'img/',
  ],
  // ahorro de cada promo sobre la suma de los productos sueltos
  promos:{pz:1500,l2:1000,em:2000},
- combo:{pz:22000,em:23500}
+ combo:{pz:23000,em:24500}
 };
 const CVON=CV.activo||['#cerveza','#prueba'].includes(location.hash);
 const cvP=x=>x.r+CV.envase;
@@ -1005,7 +1005,7 @@ const vv=window.visualViewport;const fx=()=>{const tb=document.querySelector('.t
 (()=>{const d=new Date();const iso=x=>new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
  $('rDia').value=iso(d);$('rDia').min=iso(d);$('rPer').innerHTML=Array.from({length:20},(_,i)=>`<option${i==3?' selected':''}>${i+1}</option>`).join('');
  $('rMen').innerHTML=Array.from({length:11},(_,i)=>`<option>${i}</option>`).join('');
- const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],PL=16000,PLM=7000,fm=n=>'$'+n.toLocaleString('es-AR');
+ const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],PL=16000,PLM=8000,fm=n=>'$'+n.toLocaleString('es-AR');
  let tipo='m',diaMesa=iso(d);
  const domingo=()=>{const x=new Date();x.setDate(x.getDate()+((7-x.getDay())%7));return iso(x)};
  function setTipo(t){tipo=t;const pl=t=='p';$('rtM').classList.toggle('on',!pl);$('rtP').classList.toggle('on',pl);$('rPL').hidden=!pl;$('rMenL').hidden=!pl;$('rTot').hidden=!pl;
