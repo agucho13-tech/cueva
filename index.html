@@ -708,8 +708,8 @@ const P=[
 ['Cueva','Muzzarella, mortadela, pistachos y salsa verde. La de la casa.',19000,'09_pizza_cueva'],
 ['Muzzarella','Muzzarella y lluvia de orégano.',14000,'10_muzzarella']].map(a=>({n:a[0],d:a[1],p:a[2],i:'img/'+a[3]+'.webp'}));
 const $=id=>document.getElementById(id),fmt=n=>'$'+n.toLocaleString('es-AR'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const E=[['Carne','Picadillo de carne, aceitunas y huevo.',1600,16000,'em_carne'],['Caprese','Muzzarella, tomate en cubos y albahaca.',1600,16000,'em_caprese'],
- ['Fugazzeta','Cebolla caramelizada, muzzarella y orégano.',1600,16000,'em_fugazzeta'],['Jamón y queso','Jamón cocido y queso.',1600,16000,'em_jyq'],['Pollo al verdeo','Pollo, cebolla, cebolla de verdeo y morrón.',1600,16000,'em_pollo'],['Osobuco','Osobuco braseado y cortado a cuchillo.',2300,23000,'em_osobuco']]
+const E=[['Carne','Picadillo de carne, aceitunas y huevo.',1800,18000,'em_carne'],['Caprese','Muzzarella, tomate en cubos y albahaca.',1800,18000,'em_caprese'],
+ ['Fugazzeta','Cebolla caramelizada, muzzarella y orégano.',1800,18000,'em_fugazzeta'],['Jamón y queso','Jamón cocido y queso.',1800,18000,'em_jyq'],['Pollo al verdeo','Pollo, cebolla, cebolla de verdeo y morrón.',1800,18000,'em_pollo'],['Osobuco','Osobuco braseado y cortado a cuchillo.',2300,23000,'em_osobuco']]
  .map(a=>({n:a[0],d:a[1],p:a[2],doc:a[3],i:'img/'+a[4]+'.webp'}));
 const ALL={};P.forEach((x,k)=>ALL['pz'+k]={n:'Pizza '+x.n,p:x.p,i:x.i});
 E.forEach((x,k)=>ALL['em'+k]={n:'Empanada de '+x.n.toLowerCase(),p:x.p,doc:x.doc,i:x.i});
