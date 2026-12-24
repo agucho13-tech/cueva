@@ -813,13 +813,14 @@ const CV={activo:true,envase:1500,img:'img/',
  ],
  // ahorro de cada promo sobre la suma de los productos sueltos
  promos:{pz:1500,l2:1000,em:2000},
- combo:{pz:23000,em:25000}
+ combo:{pz:24000,em:25000}
 };
 const CVON=CV.activo||['#cerveza','#prueba'].includes(location.hash);
 const cvP=x=>x.r+CV.envase;
 const cvImg=x=>x.img?CV.img+x.img+'.webp':null;
 CV.estilos.forEach((x,k)=>ALL['cv'+k]={n:`${x.n} · 1 L (botella incluida)`,p:cvP(x),i:cvImg(x),cv:1});
 const MUZ=P.findIndex(x=>/muzzarella/i.test(x.n));
+const PZC=()=>['muzzarella','napolitana','fugazzeta','calabresa','mediterr'].map(n=>P.findIndex(x=>x.n.toLowerCase().includes(n))).filter(i=>i>=0);
 const clas=()=>CV.estilos.map((x,k)=>({x,k})).filter(o=>o.x.t==='Clásica'&&o.x.hay);
 function cpInfo(key){const a=key.split('-'),tp=a[0];
  if(tp==='cp1'){const b=CV.estilos[+a[2]],pz=P[+a[1]];return{x:{i:'img/combo_pizza.webp'},n:`Combo pizza ${pz.n.toLowerCase()} + 1 L ${b.n}`,p:CV.combo.pz}}
@@ -839,10 +840,10 @@ function cvOpts(list,sel){return list.map(o=>`<option value="${o.k}"${o.k==sel?'
 function renderCV(){if(!CVON)return;$('llevar').hidden=false;$('navLlevar').hidden=false;
  const C=clas(),c0=(C.find(o=>/amber/i.test(o.x.n))||C[0]||{k:0}).k,pz=P[MUZ];
  const NAP=P.findIndex(x=>/napolitana/i.test(x.n));
- const pzOpts=[MUZ,NAP].map(k=>`<option value="${k}">${P[k].n}</option>`).join('');
+ const pzOpts=PZC().map(k=>`<option value="${k}">${P[k].n}</option>`).join('');
  const empOpts=E.map((e,k)=>({e,k})).filter(o=>!/osobuco/i.test(o.e.n)).map(o=>`<option value="${o.k}">${o.e.n}</option>`).join('');
  $('promos').innerHTML=[
-  {id:'cp1',img:'img/combo_pizza.webp',t:'Pizza + 1 L de cerveza clásica',d:'Muzzarella o napolitana + botella de 1 L de cerveza clásica.',p:CV.combo.pz,sel:`<label>Pizza<select data-s="p">${pzOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`},
+  {id:'cp1',img:'img/combo_pizza.webp',t:'Pizza + 1 L de cerveza clásica',d:'Muzzarella, napolitana, fugazzeta, calabresa o mediterránea + botella de 1 L de cerveza clásica (botella incluida).',p:CV.combo.pz,sel:`<label>Pizza<select data-s="p">${pzOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`},
   {id:'cp3',img:'img/combo_empanadas.webp',t:'Docena de empanadas + 1 L de cerveza clásica',d:'12 empanadas del mismo gusto + botella de 1 L de cerveza clásica.',p:CV.combo.em,sel:`<label>Empanadas<select data-s="e">${empOpts}</select></label><label>Cerveza<select data-s="b">${cvOpts(C,c0)}</select></label>`}
  ].map(o=>`<article class="promo" data-p="${o.id}"><div class="im"><img src="${o.img}" alt="${o.t}" loading="lazy"></div><div class="bd"><h4>${o.t}</h4><p class="ds">${o.d}</p><div class="pp"><b data-pp>${ar(o.p)}</b></div>${o.sel}<button class="btn" data-addp>Agregar combo</button></div></article>`).join('');
  const G=[['Clásica','Clásicas','cerveza sola · 1 L con botella incluida'],['Lupulada','Lupuladas','con aroma a lúpulo, frutales y amargas'],['Fuerte','Fuertes','con más cuerpo y alcohol']];
@@ -854,8 +855,8 @@ function cvInit(){if(!CVON)return;renderCV();
   $('llevar').addEventListener('click',e=>{const a=e.target.closest('[data-addp]');if(a){addItem(promoKey(a.closest('.promo')));return}const b=e.target.closest('[data-add]');if(b)addItem(b.dataset.add)})}
 function cvUpsell(ks){if(!CVON||!ks.length)return'';const food=ks.some(k=>/^(pz|mm|em)/.test(k)),beer=ks.some(k=>/^(cv|cp)/.test(k));if(!food||beer)return'';
  const C=clas();if(!C.length)return'';const chips=f=>C.map(o=>`<button type="button" ${f(o.k)}>${o.x.n}</button>`).join('');
- // 1) tiene muzza o napolitana: la pasa a combo (no agrega otra pizza)
- const pz=ks.find(k=>/^pz\d+$/.test(k)&&[MUZ,P.findIndex(x=>/napolitana/i.test(x.n))].includes(+k.slice(2)));
+ // 1) tiene una pizza del combo (napo, fuga, calabresa, mediterránea): la pasa a combo (no agrega otra pizza)
+ const pz=ks.find(k=>/^pz\d+$/.test(k)&&PZC().filter(i=>i!==MUZ).includes(+k.slice(2)));
  if(pz){const i=+pz.slice(2),dif=CV.combo.pz-P[i].p;
   return `<div class="upsell"><p>🍺 Sumale 1 L de cerveza a tu ${P[i].n.toLowerCase()} por <b>${ar(dif)}</b> más (suelto sale ${ar(cvP(C[0].x))}). ¿Cuál querés?</p><div class="ub">${chips(k=>`data-swap="${pz}|cp1-${i}-${k}"`)}</div></div>`}
  // 2) tiene una docena (no osobuco): la pasa a combo
