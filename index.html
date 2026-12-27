@@ -250,10 +250,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .rail button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* ---- cerveza para llevar ---- */
-#llevar{padding:70px 0 70px;background:radial-gradient(120% 70% at 50% 0,#2a1a0b 0,#0d0906 60%),#0d0906;border-top:1px solid var(--line);scroll-margin-top:70px}
-#llevar .kick{color:var(--gold);font:700 13px Inter;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
-#llevar h2{font:900 clamp(40px,6vw,64px)/1 "Playfair Display",serif;margin:0 0 12px}
-#llevar .lead{color:var(--mut);font-size:17px;max-width:620px;margin:0 0 22px;line-height:1.5}
+#llevar,#cerveza{padding:70px 0 70px;background:radial-gradient(120% 70% at 50% 0,#2a1a0b 0,#0d0906 60%),#0d0906;border-top:1px solid var(--line);scroll-margin-top:70px}
+#llevar .kick,#cerveza .kick{color:var(--gold);font:700 13px Inter;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
+#llevar h2,#cerveza h2{font:900 clamp(40px,6vw,64px)/1 "Playfair Display",serif;margin:0 0 12px}
+#llevar .lead,#cerveza .lead{color:var(--mut);font-size:17px;max-width:620px;margin:0 0 22px;line-height:1.5}
 .cvbadges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
 .cvbadges span{font:600 13px Inter;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#140f09;color:#efe4d0}
 .cvh3{font:900 26px "Playfair Display",serif;margin:30px 0 14px;display:flex;align-items:baseline;gap:12px}
@@ -297,7 +297,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .age{display:flex!important;gap:10px;align-items:flex-start;font:600 13px/1.4 Inter!important;color:#f0e4cf!important;border:1px solid #4b3720;border-radius:12px;padding:10px 12px;background:#1a120a}
 .age input{width:20px;height:20px;margin:0;accent-color:var(--gold);flex:0 0 auto}
 @media(max-width:820px){
- #llevar{padding:70px 0 60px}
+ #llevar,#cerveza{padding:70px 0 60px}
  .promos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
  .promos::-webkit-scrollbar{display:none}
  .promo{flex:0 0 84%;scroll-snap-align:center}
@@ -431,7 +431,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
  .catbar.on{transform:none;opacity:1}
  .catbar a{flex:none;color:var(--ink);text-decoration:none;font:600 14px Inter;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#1a130c}
  .catbar a.act{background:var(--gold);color:#1a1208;border-color:var(--gold)}
- section,#todas,#cvgroups,#carta{scroll-margin-top:122px}
+ section,#todas,#cerveza,#carta{scroll-margin-top:122px}
  #empanadas .plat,#empanadas .txt{display:none}
  #empanadas .elist{display:block;position:relative;z-index:2}
  #empanadas .ebg{display:none}
@@ -507,10 +507,10 @@ img{-webkit-user-drag:none}
 </head><body>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#top"><img src="img/logo.png" alt="Cueva Craft Beer"></a>
-<div class="links"><a href="#top">Pizzas</a><a href="#llevar" id="navLlevar" hidden>Combos</a><a href="#empanadas">Empanadas</a><a href="#carta">Bebidas</a><a href="#cervezas">Cervezas</a><a href="#tragos">Tragos</a><a href="#libre">Pizza libre</a><a href="#horno">El horno</a><a href="#donde">Dónde estamos</a></div>
+<div class="links"><a href="#llevar" id="navLlevar" hidden>Combos</a><a href="#todas">Pizzas</a><a href="#empanadas">Empanadas</a><a href="#cerveza">Cerveza 1 L</a><a href="#carta">Bebidas</a><a href="#cervezas">Canillas</a><a href="#tragos">Tragos</a><a href="#libre">Pizza libre</a><a href="#horno">El horno</a><a href="#donde">Dónde estamos</a></div>
 <button class="cartbtn ghostbtn" id="rvOpen" type="button" style="margin-right:8px">Reservar</button><button class="cartbtn" id="cartBtn">Tu pedido<b id="badge">0</b></button>
 </div></nav>
-<div class="catbar" id="catbar" aria-label="Ir a"><a href="#todas" data-c="todas">🍕 Pizzas</a><a href="#llevar" data-c="llevar">🍺 Combos</a><a href="#empanadas" data-c="empanadas">🥟 Empanadas</a><a href="#carta" data-c="carta">🥤 Bebidas</a><a href="#cvgroups" data-c="cvgroups">🍻 Cerveza 1 L</a></div>
+<div class="catbar" id="catbar" aria-label="Ir a"><a href="#llevar" data-c="llevar">🍺 Combos</a><a href="#todas" data-c="todas">🍕 Pizzas</a><a href="#empanadas" data-c="empanadas">🥟 Empanadas</a><a href="#cerveza" data-c="cerveza">🍻 Cerveza 1 L</a><a href="#carta" data-c="carta">🥤 Bebidas</a></div>
 
 <header class="hero" id="top"><div class="bgs" id="bgs"></div><canvas id="embers"></canvas>
 <div class="wrap">
@@ -531,6 +531,13 @@ img{-webkit-user-drag:none}
  <p><span class="st" id="dsSt"><i></i><span id="dsStT">Delivery</span></span><span id="dsTx">Martes a domingo desde las 20 h · envío desde <b>$2.500</b> · pedido mínimo <b>$13.000</b></span></p>
  <button type="button" id="dsBtn">🛵 Pedir delivery</button>
 </div></div>
+<section id="llevar" hidden><div class="wrap">
+ <p class="kick">Para llevar o delivery</p>
+ <h2>Combos 🍺</h2>
+ <p class="lead">Pizza o docena de empanadas con 1 litro de cerveza tirada, llenada en el momento.</p>
+ <div class="cvbadges"><span>🍺 Botella de 1 L incluida</span><span>❄️ Llenada en el momento</span><span>♻️ Recargala en el bar</span></div>
+  <div class="promos" id="promos"></div>
+</div></section>
 <section id="todas"><div class="wrap">
  <p class="kick">Horno napolitano · masa de 24–48 h</p><h2>Pizzas</h2><p class="lead">Ordenadas por precio. Tocá la foto para verla en grande.</p>
  <button class="mmcard" type="button" id="mmOpen2"><span class="mmci">½<br>½</span><span class="mmct"><b>¿No te decidís? Pizza mitad y mitad</b><small>Elegí 2 gustos en la misma pizza. Pagás la mitad de cada una + $500 por mitad.</small></span><span class="mmcgo">Armar →</span></button>
@@ -538,20 +545,6 @@ img{-webkit-user-drag:none}
 </div></section>
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
 
-<section id="llevar" hidden><div class="wrap">
- <p class="kick">Para llevar o delivery</p>
- <h2>Combos y cerveza 🍺</h2>
- <p class="lead">Pizza o empanadas con 1 litro de cerveza tirada, llenada en el momento. También podés pedir la cerveza sola.</p>
- <div class="cvbadges"><span>🍺 Botella de 1 L incluida</span><span>❄️ Llenada en el momento</span><span>♻️ Recargala en el bar</span></div>
-  <div class="promos" id="promos"></div>
- <div id="cvgroups"></div>
- <details class="cvhowd"><summary>¿Cómo funciona la botella?</summary><div class="cvhow">
-  <div><b>1 · Elegí tu combo</b>Sumalo al pedido. Llega con el delivery o lo retirás en el local.</div>
-  <div><b>2 · Tomala fresca</b>Guardala en la heladera y tomala dentro de las 72 h, que es cuando mejor está.</div>
-  <div><b>3 · Volvé a recargar</b>Traé tu botella al bar y te la llenamos al precio de recarga: clásicas $8.000 el litro.</div>
- </div></details>
- <p class="cvlegal">Beber con moderación. Prohibida su venta a menores de 18 años.</p>
-</div></section>
 <section id="empanadas" class="emp bg4"><div class="ebg" id="ebg" aria-hidden="true"></div><div class="wrap">
  <div class="plat" id="estage"><div class="eword" id="eword" aria-hidden="true"></div><div class="tabla" id="tabla"><div class="ring6" id="ring6"></div><div class="center" id="ecenter"></div></div></div>
  <div class="txt">
@@ -564,6 +557,19 @@ img{-webkit-user-drag:none}
  </div>
  <div class="elist"><p class="kick">Empanadas al horno napolitano</p><h2>Empanadas</h2><p class="lead">Por unidad, o por docena del mismo gusto.</p><div id="elist"></div></div>
 </div></section>
+<section id="cerveza" hidden><div class="wrap">
+ <p class="kick">Para llevar o delivery</p>
+ <h2>Cerveza 1 L 🍻</h2>
+ <p class="lead">Tirada y llenada en el momento, con la botella incluida.</p>
+ <div id="cvgroups"></div>
+ <details class="cvhowd"><summary>¿Cómo funciona la botella?</summary><div class="cvhow">
+  <div><b>1 · Elegí tu combo</b>Sumalo al pedido. Llega con el delivery o lo retirás en el local.</div>
+  <div><b>2 · Tomala fresca</b>Guardala en la heladera y tomala dentro de las 72 h, que es cuando mejor está.</div>
+  <div><b>3 · Volvé a recargar</b>Traé tu botella al bar y te la llenamos al precio de recarga: clásicas $8.000 el litro.</div>
+ </div></details>
+ <p class="cvlegal">Beber con moderación. Prohibida su venta a menores de 18 años.</p>
+</div></section>
+
 <section id="carta"><div class="wrap">
  <h2 class="rv">Bebidas</h2><p class="lead rv">Para sumar al pedido.</p>
  <div id="cats"></div>
@@ -676,7 +682,7 @@ img{-webkit-user-drag:none}
 </div></div>
 <div class="toast" id="toast"></div>
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Foto del producto"><button class="zx" id="zx" type="button" aria-label="Cerrar">✕</button><div class="zbox"><img id="zImg" alt=""><div class="zb"><h3 id="zT"></h3><p id="zD"></p><div class="zp" id="zP"></div><div class="za" id="zA"></div></div></div></div>
-<div class="tabbar" aria-label="Accesos rápidos"><a href="#top"><span class="i">🍕</span>Pizzas</a><a href="#cvgroups"><span class="i">🍺</span>Cerveza</a><button id="rvOpen2" type="button"><span class="i">📅</span>Reservar</button><button class="hot" id="cartBtn2" type="button"><span class="i">🛵</span>Pedir</button></div>
+<div class="tabbar" aria-label="Accesos rápidos"><a href="#top"><span class="i">🍕</span>Pizzas</a><a href="#cerveza"><span class="i">🍺</span>Cerveza</a><button id="rvOpen2" type="button"><span class="i">📅</span>Reservar</button><button class="hot" id="cartBtn2" type="button"><span class="i">🛵</span>Pedir</button></div>
 <div class="mm rsv" id="rv" role="dialog" aria-modal="true" aria-label="Reservar mesa"><div class="mmbox">
  <h3 id="rTit">Reservá tu mesa</h3><p>Te confirmamos por WhatsApp.</p>
  <div class="co">
@@ -843,7 +849,7 @@ renderMenu();
 
 // ---- render cerveza para llevar
 function cvOpts(list,sel){return list.map(o=>`<option value="${o.k}"${o.k==sel?' selected':''}>${o.x.n}</option>`).join('')}
-function renderCV(){if(!CVON)return;$('llevar').hidden=false;$('navLlevar').hidden=false;
+function renderCV(){if(!CVON)return;$('llevar').hidden=false;$('cerveza').hidden=false;$('navLlevar').hidden=false;
  const C=clas(),c0=(C.find(o=>/amber/i.test(o.x.n))||C[0]||{k:0}).k,pz=P[MUZ];
  const NAP=P.findIndex(x=>/napolitana/i.test(x.n));
  const pzOpts=PZC().map(k=>`<option value="${k}">${P[k].n}</option>`).join('');
@@ -858,7 +864,8 @@ function renderCV(){if(!CVON)return;$('llevar').hidden=false;$('navLlevar').hidd
 function promoKey(card){const id=card.dataset.p,v=n=>card.querySelector(`[data-s="${n}"]`).value;
  return id==='cp1'?`cp1-${v('p')}-${v('b')}`:id==='cp2'?`cp2-${v('b')}-${v('b2')}`:`cp3-${v('e')}-${v('b')}`}
 function cvInit(){if(!CVON)return;renderCV();
-  $('llevar').addEventListener('click',e=>{const a=e.target.closest('[data-addp]');if(a){addItem(promoKey(a.closest('.promo')));return}const b=e.target.closest('[data-add]');if(b)addItem(b.dataset.add)})}
+  $('llevar').addEventListener('click',e=>{const a=e.target.closest('[data-addp]');if(a){addItem(promoKey(a.closest('.promo')));return}const b=e.target.closest('[data-add]');if(b)addItem(b.dataset.add)});
+  $('cerveza').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)addItem(b.dataset.add)})}
 // ¿este renglón se puede pasar a combo? devuelve cuánto más paga y la clave del combo (sin la cerveza)
 function cvElig(k){if(!CVON)return null;const C=clas();if(!C.length)return null;const suelto=cvP(C[0].x);
  if(/^pz\d+$/.test(k)){const i=+k.slice(2);if(i!==MUZ&&PZC().includes(i)){const d=CV.combo.pz-P[i].p;if(d<suelto)return{d,base:`cp1-${i}-`}}}
