@@ -853,17 +853,18 @@ function promoKey(card){const id=card.dataset.p,v=n=>card.querySelector(`[data-s
  return id==='cp1'?`cp1-${v('p')}-${v('b')}`:id==='cp2'?`cp2-${v('b')}-${v('b2')}`:`cp3-${v('e')}-${v('b')}`}
 function cvInit(){if(!CVON)return;renderCV();
   $('llevar').addEventListener('click',e=>{const a=e.target.closest('[data-addp]');if(a){addItem(promoKey(a.closest('.promo')));return}const b=e.target.closest('[data-add]');if(b)addItem(b.dataset.add)})}
-function cvUpsell(ks){if(!CVON||!ks.length)return'';const food=ks.some(k=>/^(pz|mm|em)/.test(k)),beer=ks.some(k=>/^(cv|cp)/.test(k));if(!food||beer)return'';
+function cvUpsell(ks){if(!CVON||!ks.length)return'';const food=ks.some(k=>/^(pz|mm|em)/.test(k)),beer=ks.some(k=>/^(cv|cp)/.test(k));if(!food)return'';
  const C=clas();if(!C.length)return'';const chips=f=>C.map(o=>`<button type="button" ${f(o.k)}>${o.x.n}</button>`).join('');
  // 1) tiene una pizza del combo (napo, fuga, calabresa, mediterránea): la pasa a combo (no agrega otra pizza)
- const pz=ks.find(k=>/^pz\d+$/.test(k)&&PZC().filter(i=>i!==MUZ).includes(+k.slice(2)));
+ const suelto=cvP(C[0].x);const pz=ks.find(k=>/^pz\d+$/.test(k)&&PZC().filter(i=>i!==MUZ).includes(+k.slice(2))&&CV.combo.pz-P[+k.slice(2)].p<suelto);
  if(pz){const i=+pz.slice(2),dif=CV.combo.pz-P[i].p;
   return `<div class="upsell"><p>🍺 Sumale 1 L de cerveza a tu ${P[i].n.toLowerCase()} por <b>${ar(dif)}</b> más (suelto sale ${ar(cvP(C[0].x))}). ¿Cuál querés?</p><div class="ub">${chips(k=>`data-swap="${pz}|cp1-${i}-${k}"`)}</div></div>`}
  // 2) tiene una docena (no osobuco): la pasa a combo
- const em=ks.find(k=>/^em\d+-d$/.test(k)&&!/osobuco/i.test(E[+k.slice(2,-2)].n));
+ const em=ks.find(k=>/^em\d+-d$/.test(k)&&!/osobuco/i.test(E[+k.slice(2,-2)].n)&&CV.combo.em-E[+k.slice(2,-2)].doc<suelto);
  if(em){const i=+em.slice(2,-2),dif=CV.combo.em-E[i].doc;
   return `<div class="upsell"><p>🍺 Sumale 1 L de cerveza a tu docena por <b>${ar(dif)}</b> más (suelto sale ${ar(cvP(C[0].x))}). ¿Cuál querés?</p><div class="ub">${chips(k=>`data-swap="${em}|cp3-${i}-${k}"`)}</div></div>`}
- // 3) otra comida: litro suelto
+ // 3) otra comida y todavía sin cerveza: litro suelto
+ if(beer)return'';
  return `<div class="upsell"><p>🍺 ¿Le sumás 1 L de cerveza clásica? ${ar(cvP(C[0].x))} con botella incluida.</p><div class="ub">${chips(k=>`data-up="cv${k}"`)}</div></div>`}
 $('cats').addEventListener('click',e=>{const sg=e.target.closest('.seg button');if(sg){const it=sg.closest('.item');mode[it.dataset.id]=sg.dataset.m;it.outerHTML=card(ALL[it.dataset.id]);return}
  const b=e.target.closest('[data-add]');if(b){const x=ALL[b.dataset.add],d=x.doc!=null&&(mode[x.id]||'d')=='d';addItem(x.id+(d?'-d':''))}});
